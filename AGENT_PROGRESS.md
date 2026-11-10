@@ -411,3 +411,27 @@ blind to model behaviour.
   matched, 0 mismatches, 0 ambiguous), refresh parity, test-split hash test.
 - Check by hand: labels and notes for the 14 uncertain documents, especially
   `nscale_related_party_s1_2026`, which has six expected edges.
+
+## 9. Re-examine the five remaining uncertain labels: done, no label changed
+
+I searched all 617 cached filings and re-read the sources. No source settles any
+of the five, so none was resolved. Two are in the test split and could not have
+been edited anyway; for those, a change after scoring would invalidate the score.
+
+| Document | Split | Finding | Action |
+|---|---|---|---|
+| `microsoft_openai_2023` | test | Microsoft 10-Qs state "net recognized losses on equity method investments, including OpenAI" (for example 0000950170-24-118967). That is accounting treatment of the whole position, and it does not identify the instrument of the January 2023 tranche. | Logged only |
+| `oracle_openai_2024` | test | No cached filing from any company mentions Oracle and OpenAI within one sentence. The contractual payer stays unknown. | Logged only |
+| `oracle_openai_2025` | dev | Same: Oracle's filings never name OpenAI or Stargate. | Unchanged |
+| `nvidia_openai_2025` | dev | Nvidia 10-K 0001045810-26-000021, February 2026: "We are finalizing an investment and partnership agreement with OpenAI." The instrument is unstated, and it confirms no definitive agreement five months after the letter of intent. | Unchanged |
+| `nscale_nvidia_warrants` | dev | S-1 0001193125-26-395475: "In consideration for the warrants, NVIDIA agreed to guarantee up to $860,340,000 of our obligations under the lease agreement for the facility in Ward County, Texas." The sentence settles the facts but not the label. See below. | Unchanged |
+
+The Nscale sentence exposes a convention conflict that needs your decision. Warrants
+go from Nscale to Nvidia in exchange for a guarantee from Nvidia to Nscale, so value
+moves both ways. The reviewed ledger records Nvidia -> Nscale (financial support),
+while the same taxonomy records AMD -> OpenAI (issuer -> holder), and the extraction
+prompts say issuer -> beneficiary. Under the issuer rule this edge would be
+Nscale -> Nvidia. I did not pick one, because that is a methodology choice.
+
+- Verified: full suite, `eval --validate-only`, refresh parity. No gold label touched.
+- Check by hand: decide the warrant direction convention above.
