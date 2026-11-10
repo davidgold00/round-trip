@@ -435,3 +435,17 @@ Nscale -> Nvidia. I did not pick one, because that is a methodology choice.
 
 - Verified: full suite, `eval --validate-only`, refresh parity. No gold label touched.
 - Check by hand: decide the warrant direction convention above.
+
+## 12. CI job: done
+
+- Added `.github/workflows/agent-ci.yml`: full test suite, `eval --validate-only
+  --strict-ledger`. It only runs when you push or open a PR. It never installs
+  Ollama or calls a model. Full git history is fetched for the parity test.
+- Added `tests/deal_agent/test_rules_baseline.py`, which reruns the rules extractor
+  and fails unless counts match the committed `eval/baselines/rules.json`.
+- Regenerated the rules baselines for the 49-document corpus: all documents 8 true
+  positives, 35 false positives, 47 false negatives (18.6% precision, 8/43; 14.5%
+  recall, 8/55). Certain-only: 3, 15, 28.
+- Last night's gate for this item was the missing full-length passages, closed by item 7.
+- Verified: full suite, validate-only, parity. The workflow itself cannot run until pushed.
+- Check by hand: the first run on GitHub after you push.

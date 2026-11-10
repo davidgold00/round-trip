@@ -4,10 +4,10 @@
   "cassette_sha256": null,
   "extractor": "rules",
   "status": "complete",
-  "generated": "2026-11-09T07:48:13.837183+00:00",
-  "run_id": "af0f9c4760ad456ea86b34179efb7321",
+  "generated": "2026-11-10T06:03:25.415322+00:00",
+  "run_id": "7ba60fdd49884027b8754308ee05c0d2",
   "model": "original-rules",
-  "manifest_sha256": "a80c6c97b7f64b6744563b000811cefa64e9ce56976f52c8ba60288ed9e15d9c",
+  "manifest_sha256": "2fd5abd2f168c39daaa0bcf10f2d750d381bf11db8ded29d71e022d5e81cf0ff",
   "prompt_version": null,
   "prompt_hashes": {},
   "settings": {
@@ -47,29 +47,41 @@
     "min_entities": 2,
     "confidence_warning_threshold": 0.7
   },
-  "scored_documents": 25,
-  "scored_positives": 17,
-  "scored_negatives": 8,
-  "documents": 25,
-  "positives": 17,
-  "negatives": 8,
-  "uncertain": 5,
+  "split": null,
+  "timing": {
+    "total_wall_seconds": 1.403,
+    "median_seconds_per_document": 0.001,
+    "mean_seconds_per_document": 0.019
+  },
+  "scored_documents": 49,
+  "scored_positives": 35,
+  "scored_negatives": 14,
+  "documents": 49,
+  "positives": 35,
+  "negatives": 14,
+  "uncertain": 14,
   "exclude_uncertain": false,
   "metrics": {
-    "triage_precision": 1.0,
-    "triage_recall": 0.4117647058823529,
-    "edge_precision": 0.15384615384615385,
-    "edge_recall": 0.11764705882352941,
-    "amount_accuracy": 1.0,
-    "numeric_amount_accuracy": 1.0,
-    "verification_pass_rate": 0.5384615384615384,
+    "triage_precision": 0.9473684210526315,
+    "triage_recall": 0.5142857142857142,
+    "edge_precision": 0.18604651162790697,
+    "edge_recall": 0.14545454545454545,
+    "amount_accuracy": 0.5,
+    "numeric_amount_accuracy": 0.5714285714285714,
+    "verification_pass_rate": 0.813953488372093,
     "counts": {
-      "edge_tp": 2,
-      "edge_fp": 11,
-      "edge_fn": 15,
-      "amounts_scored": 2,
-      "numeric_amounts_scored": 2,
-      "predictions": 13
+      "triage_tp": 18,
+      "triage_fp": 1,
+      "triage_fn": 17,
+      "edge_tp": 8,
+      "edge_fp": 35,
+      "edge_fn": 47,
+      "amounts_correct": 4,
+      "amounts_scored": 8,
+      "numeric_amounts_correct": 4,
+      "numeric_amounts_scored": 7,
+      "verification_passed": 35,
+      "predictions": 43
     }
   },
   "ledger_check": {
@@ -113,6 +125,96 @@
         "document": "nscale_nvidia_warrants",
         "edge_index": 0,
         "ledger_edge_id": "nvidia__nscale__warrants__20260918"
+      },
+      {
+        "document": "amazon_openai_8k_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "amazon__openai__equity_investment__20260227"
+      },
+      {
+        "document": "nebius_meta_6k_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "meta__nebius__cloud_capacity_contract__20260316"
+      },
+      {
+        "document": "nebius_nvidia_warrant_6k_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "nvidia__nebius__warrants__20260311"
+      },
+      {
+        "document": "broadcom_google_anthropic_8k_2026",
+        "edge_index": 1,
+        "ledger_edge_id": "anthropic__broadcom__purchase_commitment__20260406"
+      },
+      {
+        "document": "microsoft_openai_subsequent_10q_2025",
+        "edge_index": 0,
+        "ledger_edge_id": "openai__microsoft__cloud_capacity_contract__20251029"
+      },
+      {
+        "document": "microsoft_openai_subsequent_10q_2025",
+        "edge_index": 1,
+        "ledger_edge_id": "microsoft__openai__equity_investment__20251029"
+      },
+      {
+        "document": "amd_openai_10k_2026",
+        "edge_index": 1,
+        "ledger_edge_id": "amd__openai__warrants__20260204"
+      },
+      {
+        "document": "amd_warrants_10q_2026",
+        "edge_index": 1,
+        "ledger_edge_id": "amd__meta__warrants__20260506"
+      },
+      {
+        "document": "coreweave_nvidia_equity_10q_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "nvidia__coreweave__equity_investment__20260131"
+      },
+      {
+        "document": "coreweave_customer_commitments_10q_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "openai__coreweave__cloud_capacity_contract__20260812"
+      },
+      {
+        "document": "coreweave_customer_commitments_10q_2026",
+        "edge_index": 1,
+        "ledger_edge_id": "meta__coreweave__cloud_capacity_contract__20260812"
+      },
+      {
+        "document": "nvidia_investments_10q_2025",
+        "edge_index": 0,
+        "ledger_edge_id": "nvidia__anthropic__equity_investment__20251119"
+      },
+      {
+        "document": "nvidia_openai_guarantee_10q_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "nvidia__openai__loan_or_guarantee__20260826"
+      },
+      {
+        "document": "aws_commitment_expansions_10q_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "openai__amazon__cloud_capacity_contract__20260731"
+      },
+      {
+        "document": "aws_commitment_expansions_10q_2026",
+        "edge_index": 1,
+        "ledger_edge_id": "anthropic__amazon__cloud_capacity_contract__20260731"
+      },
+      {
+        "document": "nebius_commercial_424b5_2025",
+        "edge_index": 0,
+        "ledger_edge_id": "meta__nebius__cloud_capacity_contract__20251112"
+      },
+      {
+        "document": "nscale_nvidia_convertible_s1_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "nvidia__nscale__convertible_or_debt__20260915"
+      },
+      {
+        "document": "coreweave_nvidia_msa_proxy_2026",
+        "edge_index": 0,
+        "ledger_edge_id": "nvidia__coreweave__cloud_capacity_contract__20260422"
       }
     ],
     "mismatches": [],
@@ -153,6 +255,86 @@
       {
         "document": "nvidia_coreweave_2025",
         "edge_index": 0
+      },
+      {
+        "document": "amazon_openai_8k_2026",
+        "edge_index": 1
+      },
+      {
+        "document": "amazon_openai_8k_2026",
+        "edge_index": 2
+      },
+      {
+        "document": "nebius_meta_6k_2026",
+        "edge_index": 1
+      },
+      {
+        "document": "amd_meta_8k_2026",
+        "edge_index": 0
+      },
+      {
+        "document": "amd_meta_8k_2026",
+        "edge_index": 1
+      },
+      {
+        "document": "broadcom_google_anthropic_8k_2026",
+        "edge_index": 0
+      },
+      {
+        "document": "nscale_related_party_s1_2026",
+        "edge_index": 0
+      },
+      {
+        "document": "nscale_related_party_s1_2026",
+        "edge_index": 1
+      },
+      {
+        "document": "nscale_related_party_s1_2026",
+        "edge_index": 2
+      },
+      {
+        "document": "nscale_related_party_s1_2026",
+        "edge_index": 3
+      },
+      {
+        "document": "nscale_related_party_s1_2026",
+        "edge_index": 4
+      },
+      {
+        "document": "nscale_related_party_s1_2026",
+        "edge_index": 5
+      },
+      {
+        "document": "amd_openai_10k_2026",
+        "edge_index": 0
+      },
+      {
+        "document": "amd_warrants_10q_2026",
+        "edge_index": 0
+      },
+      {
+        "document": "nvidia_investments_10q_2025",
+        "edge_index": 1
+      },
+      {
+        "document": "amazon_anthropic_financing_10q_2026",
+        "edge_index": 0
+      },
+      {
+        "document": "amazon_anthropic_financing_10q_2026",
+        "edge_index": 1
+      },
+      {
+        "document": "amazon_anthropic_financing_10q_2026",
+        "edge_index": 2
+      },
+      {
+        "document": "amazon_anthropic_financing_10q_2026",
+        "edge_index": 3
+      },
+      {
+        "document": "nebius_commercial_424b5_2025",
+        "edge_index": 1
       }
     ]
   },
@@ -161,6 +343,7 @@
   "records": [
     {
       "id": "microsoft_openai_2019",
+      "seconds": 0.002,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": true,
@@ -276,6 +459,7 @@
     },
     {
       "id": "microsoft_openai_2023",
+      "seconds": 0.0,
       "label_uncertain": true,
       "gold_relevant": true,
       "triaged_in": false,
@@ -299,6 +483,7 @@
     },
     {
       "id": "nvidia_openai_2025",
+      "seconds": 0.001,
       "label_uncertain": true,
       "gold_relevant": true,
       "triaged_in": true,
@@ -383,6 +568,7 @@
     },
     {
       "id": "amazon_anthropic_2023",
+      "seconds": 0.002,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": true,
@@ -467,6 +653,7 @@
     },
     {
       "id": "amazon_anthropic_2024",
+      "seconds": 0.002,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": true,
@@ -551,6 +738,7 @@
     },
     {
       "id": "coreweave_openai_2025",
+      "seconds": 0.001,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": true,
@@ -635,6 +823,7 @@
     },
     {
       "id": "amd_openai_chips_2025",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": false,
@@ -658,6 +847,7 @@
     },
     {
       "id": "oracle_openai_2024",
+      "seconds": 0.0,
       "label_uncertain": true,
       "gold_relevant": true,
       "triaged_in": false,
@@ -681,6 +871,7 @@
     },
     {
       "id": "oracle_openai_2025",
+      "seconds": 0.0,
       "label_uncertain": true,
       "gold_relevant": true,
       "triaged_in": false,
@@ -704,6 +895,7 @@
     },
     {
       "id": "coreweave_meta_2026",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": false,
@@ -727,6 +919,7 @@
     },
     {
       "id": "nvidia_coreweave_2025",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": false,
@@ -750,6 +943,7 @@
     },
     {
       "id": "amd_openai_warrant_2025",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": false,
@@ -773,6 +967,7 @@
     },
     {
       "id": "negative_frontier_forum",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": false,
       "triaged_in": false,
@@ -781,6 +976,7 @@
     },
     {
       "id": "negative_mlcommons",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": false,
       "triaged_in": false,
@@ -789,6 +985,7 @@
     },
     {
       "id": "negative_stanford_safety",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": false,
       "triaged_in": false,
@@ -797,6 +994,7 @@
     },
     {
       "id": "negative_triton_users",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": false,
       "triaged_in": false,
@@ -805,6 +1003,7 @@
     },
     {
       "id": "negative_regulation",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": false,
       "triaged_in": false,
@@ -813,6 +1012,7 @@
     },
     {
       "id": "amd_anthropic_equity_2026",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": true,
@@ -866,6 +1066,7 @@
     },
     {
       "id": "amd_anthropic_chips_2026",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": false,
@@ -889,6 +1090,7 @@
     },
     {
       "id": "nscale_anthropic_2026",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": false,
@@ -912,6 +1114,7 @@
     },
     {
       "id": "nscale_microsoft_2026",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": true,
       "triaged_in": false,
@@ -935,6 +1138,7 @@
     },
     {
       "id": "nscale_nvidia_warrants",
+      "seconds": 0.0,
       "label_uncertain": true,
       "gold_relevant": true,
       "triaged_in": true,
@@ -988,6 +1192,7 @@
     },
     {
       "id": "negative_ftc_merger_list",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": false,
       "triaged_in": false,
@@ -996,6 +1201,7 @@
     },
     {
       "id": "negative_ftc_merger_challenges",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": false,
       "triaged_in": false,
@@ -1004,11 +1210,1664 @@
     },
     {
       "id": "negative_ftc_privacy_penalties",
+      "seconds": 0.0,
       "label_uncertain": false,
       "gold_relevant": false,
       "triaged_in": false,
       "expected": [],
       "predicted": []
+    },
+    {
+      "id": "amazon_openai_8k_2026",
+      "seconds": 0.024,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "Amazon",
+          "target_entity": "OpenAI",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 35000000000.0,
+          "amount_text": "$35.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-02-27",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_8k.htm",
+          "evidence_quote": "Amazon Sub agreed to purchase shares of OpenAI\u2019s Series C Preferred Stock (the \u201cCommitment Shares\u201d) with an aggregate purchase price of $35.0 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Amazon",
+          "target_entity": "OpenAI",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 15000000000.0,
+          "amount_text": "$15.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-02-27",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_8k.htm",
+          "evidence_quote": "agreement to invest $15.0 billion in OpenAI\u2019s Series C Preferred Stock in connection with OpenAI\u2019s current funding round",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "OpenAI",
+          "target_entity": "Amazon",
+          "deal_type": "cloud_services_contract",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-02-27",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_8k.htm",
+          "evidence_quote": "a commercial arrangement primarily for the provision of Amazon Web Services (\u201cAWS\u201d) cloud services to OpenAI",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Amazon",
+            "target_entity": "OpenAI",
+            "deal_type": "debt_or_loan",
+            "consideration_type": "unknown",
+            "amount_usd": 35000000000.0,
+            "amount_text": "$35.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-02-27",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_8k.htm",
+            "evidence_quote": "CLOSURE. 3 ITEM 8.01. OTHER EVENTS. 3 ITEM 9.01. FINANCIAL STATEMENTS AND EXHIBITS. 3 SIGNATURES 4 EXHIBIT 10.1 EXHIBIT 99.1 2 Table of Contents ITEM 1.01. ENTRY INTO A MATERIAL DEFINITIVE AGREEMENT. On February 27, 2026, Amazon.com NV Investment Holdings LLC (\u201cAmazon Sub\u201d), a wholly-owned subsidiary of Amazon.com, Inc. (the \u201cCompany\u201d), entered into an equity commitment letter agreement (the \u201cLetter Agreement\u201d) with OpenAI Group PBC (\u201cOpenAI\u201d), pursuant to which Amazon Sub agreed to purchase shares of OpenAI\u2019s Series C Preferred Stock (the \u201cCommitment Shares\u201d) with an aggregate purchase price of $35.0 billion (the \u201cCommitment Amount\u201d). In connection therewith, the Company guaranteed the obligations of Amazon Sub. Amazon Sub may, in its sole discretion, elect to purchase all or any portion of the Commitment Shares at any time and from ",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Amazon",
+            "target_node": "OpenAI",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Amazon",
+            "target_entity": "OpenAI",
+            "deal_type": "equity_investment",
+            "consideration_type": "unknown",
+            "amount_usd": 15000000000.0,
+            "amount_text": "$15.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-02-27",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926021050/tm267374d1_8k.htm",
+            "evidence_quote": "aded at the same effective price per share as the Series C Preferred Stock price. The parties\u2019 obligations under the Letter Agreement will terminate if Amazon Sub has not invested the Commitment Amount by December 31, 2028, which date may accelerate under certain circumstances. The investment provided for under the Letter Agreement is separate from and in addition to Amazon Sub\u2019s agreement to invest $15.0 billion in OpenAI\u2019s Series C Preferred Stock in connection with OpenAI\u2019s current funding round, which Amazon Sub is obligated to purchase on March 31, 2026, subject to certain closing conditions. The foregoing description of the Letter Agreement is qualified in its entirety by the terms of the Letter Agreement, which is filed hereto as Exhibit 10.1. ITEM 7.01. REGULATION FD DISCLOSURE. On February 27, 2026, the Company issued a press",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Amazon",
+            "target_node": "OpenAI",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nebius_meta_6k_2026",
+      "seconds": 0.006,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": false,
+      "expected": [
+        {
+          "source_entity": "Meta",
+          "target_entity": "Nebius",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 12000000000.0,
+          "amount_text": "$12 billion",
+          "term_or_duration": "5 years",
+          "announced_date": "2026-03-16",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926027886/tm268879d1_6k.htm",
+          "evidence_quote": "These Orders have a total contract value of $12 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Meta",
+          "target_entity": "Nebius",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 15000000000.0,
+          "amount_text": "$15 billion",
+          "term_or_duration": "5 years",
+          "announced_date": "2026-03-16",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926027886/tm268879d1_6k.htm",
+          "evidence_quote": "This Order has a potential total contract value of up to $15 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "id": "nebius_nvidia_warrant_6k_2026",
+      "seconds": 0.013,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Nebius",
+          "deal_type": "warrants_or_options",
+          "consideration_type": "unknown",
+          "amount_usd": 2000000000.0,
+          "amount_text": "approximately $2 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-03-11",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926026163/tm268532d1_6k.htm",
+          "evidence_quote": "a pre-funded Class A ordinary shares purchase warrant (the \u201cWarrant\u201d) in a private placement for aggregate gross proceeds of approximately $2 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Nebius",
+            "target_entity": "Nvidia",
+            "deal_type": "warrants_or_options",
+            "consideration_type": "unknown",
+            "amount_usd": 2000000000.0,
+            "amount_text": "$2 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-03-11",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926026163/tm268532d1_6k.htm",
+            "evidence_quote": "ne Number, Including Area Code, of Registrant\u2019s Principal Executive Offices) Indicate by check mark whether the registrant files or will file annual reports under cover of Form 20-F or Form 40-F. Form 20-F x Form 40-F \u00a8 Private Placement of Pre-Funded Warrant On March 11, 2026 (the \u201cIssue Date\u201d), Nebius Group N.V. (the \u201cCompany\u201d) entered into a securities purchase agreement (the \u201cSecurities Purchase Agreement\u201d) with NVIDIA Corporation (the \u201cPurchaser\u201d). Pursuant to the Securities Purchase Agreement, the Company agreed to sell (the \u201cPrivate Placement\u201d) a pre-funded Class A ordinary shares purchase warrant (the \u201cWarrant\u201d) in a private placement for aggregate gross proceeds of approximately $2 billion. The Warrant is exercisable at a purchase price of $0.0001 per Class A ordinary share (the \u201cExercise Price\u201d) to purchase an aggregate of 2",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nebius",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "amd_meta_8k_2026",
+      "seconds": 0.017,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": false,
+      "expected": [
+        {
+          "source_entity": "AMD",
+          "target_entity": "Meta",
+          "deal_type": "warrants_or_options",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-02-24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/amd-20260223.htm",
+          "evidence_quote": "AMD issued to Meta a performance-based warrant (the \u201cWarrant\u201d) to purchase up to an aggregate of 160 million shares of common stock of AMD",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Meta",
+          "target_entity": "AMD",
+          "deal_type": "chip_purchase",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-02-24",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000045/amd-20260223.htm",
+          "evidence_quote": "Meta agreed to a binding commitment under the Agreement to purchase (directly or through its affiliates, or indirectly through authorized third parties (\u201cAuthorized Purchasers\u201d)) the initial one (1) gigawatt equivalent of certain AMD Instinct GPU products",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "id": "broadcom_google_anthropic_8k_2026",
+      "seconds": 0.012,
+      "label_uncertain": true,
+      "gold_relevant": true,
+      "triaged_in": false,
+      "expected": [
+        {
+          "source_entity": "Alphabet",
+          "target_entity": "Broadcom",
+          "deal_type": "chip_purchase",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-04-06",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm",
+          "evidence_quote": "a Long Term Agreement for Broadcom to develop and supply custom Tensor Processing Units (\u201cTPUs\u201d) for Google\u2019s future generations of TPUs",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Anthropic",
+          "target_entity": "Broadcom",
+          "deal_type": "chip_purchase",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-04-06",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm",
+          "evidence_quote": "Anthropic, beginning in 2027, will access through Broadcom approximately 3.5 gigawatts as part of the multiple gigawatts of next generation TPU-based AI compute capacity committed by Anthropic",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "id": "microsoft_openai_subsequent_10q_2025",
+      "seconds": 0.005,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "OpenAI",
+          "target_entity": "Microsoft",
+          "deal_type": "cloud_services_contract",
+          "consideration_type": "unknown",
+          "amount_usd": 250000000000.0,
+          "amount_text": "$ 250 billion",
+          "term_or_duration": null,
+          "announced_date": "2025-10-29",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm",
+          "evidence_quote": "OpenAI has contracted to purchase an incremental $ 250 billion of Azure services",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Microsoft",
+          "target_entity": "OpenAI",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 13000000000.0,
+          "amount_text": "$ 13 billion",
+          "term_or_duration": null,
+          "announced_date": "2025-10-29",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm",
+          "evidence_quote": "our $ 13 billion of total funding commitments to OpenAI as an investment under the equity method of accounting",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Microsoft",
+            "target_entity": "OpenAI",
+            "deal_type": "equity_investment",
+            "consideration_type": "unknown",
+            "amount_usd": 250000000000.0,
+            "amount_text": "$ 250 billion",
+            "term_or_duration": null,
+            "announced_date": "2025-10-29",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm",
+            "evidence_quote": "OpenAI that extends our partnership and continues to build on our shared vision to advance artificial intelligence responsibly and make its benefits broadly accessible. Additionally, OpenAI has formed a public benefit corporation (\u201cPBC\u201d) and completed a recapitalization. As a result of the recapitalization, Microsoft holds approximately 27 percent in the PBC on an as-converted diluted basis. Under the new agreement, OpenAI has contracted to purchase an incremental $ 250 billion of Azure services, and Microsoft will no longer have a right of first refusal to be OpenAI's compute provider. We will continue to account for our $ 13 billion of total funding commitments to OpenAI as an investment under the equity method of accounting. Under the equity method of accounting, the impact of changes in our proportionate ownership will be recogniz",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Microsoft",
+            "target_node": "OpenAI",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nscale_related_party_s1_2026",
+      "seconds": 0.193,
+      "label_uncertain": true,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Nscale",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 1200000000.0,
+          "amount_text": "$1.2 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-09-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+          "evidence_quote": "Under the NVIDIA MSA and related order forms, we provide reserved GPU cluster capacity with initial service terms ranging from 12 to 48 months, for an aggregate amount of $1.2 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Nscale",
+          "deal_type": "warrants_or_options",
+          "consideration_type": "unknown",
+          "amount_usd": 60000000.0,
+          "amount_text": "$60,000,000",
+          "term_or_duration": null,
+          "announced_date": "2026-09-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+          "evidence_quote": "NVIDIA received warrants to acquire up to 9,476,700 of our Series B preferred shares with an aggregate value of $60,000,000",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Nscale",
+          "deal_type": "debt_or_loan",
+          "consideration_type": "unknown",
+          "amount_usd": 860340000.0,
+          "amount_text": "$860,340,000",
+          "term_or_duration": null,
+          "announced_date": "2026-09-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+          "evidence_quote": "NVIDIA agreed to guarantee up to $860,340,000 of our obligations under the lease agreement for the facility in Ward County, Texas",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Nscale",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 300000000.0,
+          "amount_text": "$300,000,000",
+          "term_or_duration": null,
+          "announced_date": "2026-09-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+          "evidence_quote": "SAFE, with a principal amount of $300,000,000, converted into 16,346,160 Series C-3 preferred shares in the Company",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Nscale",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 477399382.46,
+          "amount_text": "$477,399,382.46",
+          "term_or_duration": null,
+          "announced_date": "2026-09-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+          "evidence_quote": "NVIDIA subscribed for 23,410,920 Series C-4 preferred shares in the Company at the Series C Subscription Price for an aggregate subscription price of $477,399,382.46",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Nscale",
+          "deal_type": "debt_or_loan",
+          "consideration_type": "unknown",
+          "amount_usd": 1000000000.0,
+          "amount_text": "$1.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-09-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+          "evidence_quote": "a further $1.0 billion of unsecured convertible loan notes or Non-Voting Shares (as applicable) that will be issued in the NVIDIA Sale",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Nvidia",
+            "target_entity": "Nscale",
+            "deal_type": "cloud_services_contract",
+            "consideration_type": "unknown",
+            "amount_usd": 1200000000.0,
+            "amount_text": "$1.2 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": " with Aker that the capital of Midco as described in the foregoing paragraphs be collapsed and cease to exist immediately prior to this offering. Transactions with NVIDIA In July 2025, we entered into a master cloud services agreement with NVIDIA Corporation (the \u201cNVIDIA MSA\u201d), pursuant to which we provide GPU cloud computing services across data center locations in Iceland, the United Kingdom, and Norway. Under the NVIDIA MSA and related order forms, we provide reserved GPU cluster capacity with initial service terms ranging from 12 to 48 months, for an aggregate amount of $1.2 billion. On September 16, 2025, we announced a UK AI infrastructure commitment in partnership with NVIDIA, Microsoft, and Open AI to establish Stargate UK, an overarching infrastructure platform designed to deploy OpenAI\u2019s technology in the United Kingdom, wit",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nvidia",
+            "target_node": "Nscale",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Nvidia",
+            "deal_type": "warrants_or_options",
+            "consideration_type": "unknown",
+            "amount_usd": 1200000000.0,
+            "amount_text": "$1.2 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "NVIDIA MSA\u201d), pursuant to which we provide GPU cloud computing services across data center locations in Iceland, the United Kingdom, and Norway. Under the NVIDIA MSA and related order forms, we provide reserved GPU cluster capacity with initial service terms ranging from 12 to 48 months, for an aggregate amount of $1.2 billion. On September 16, 2025, we announced a UK AI infrastructure commitment in partnership with NVIDIA, Microsoft, and Open AI to establish Stargate UK, an overarching infrastructure platform designed to deploy OpenAI\u2019s technology in the United Kingdom, with a particular focus on sovereign workloads. In April 2026, OpenAI withdrew from the Stargate UK partnership. On October 14, 2025, we issued a warrant instrument to NVIDIA in connection with a net lease agreement for a facility in Ward County Texas. As a result of ",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Microsoft",
+            "deal_type": "warrants_or_options",
+            "consideration_type": "unknown",
+            "amount_usd": 1200000000.0,
+            "amount_text": "$1.2 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "SA\u201d), pursuant to which we provide GPU cloud computing services across data center locations in Iceland, the United Kingdom, and Norway. Under the NVIDIA MSA and related order forms, we provide reserved GPU cluster capacity with initial service terms ranging from 12 to 48 months, for an aggregate amount of $1.2 billion. On September 16, 2025, we announced a UK AI infrastructure commitment in partnership with NVIDIA, Microsoft, and Open AI to establish Stargate UK, an overarching infrastructure platform designed to deploy OpenAI\u2019s technology in the United Kingdom, with a particular focus on sovereign workloads. In April 2026, OpenAI withdrew from the Stargate UK partnership. On October 14, 2025, we issued a warrant instrument to NVIDIA in connection with a net lease agreement for a facility in Ward County Texas. As a result of its partici",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Microsoft",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "OpenAI",
+            "deal_type": "warrants_or_options",
+            "consideration_type": "unknown",
+            "amount_usd": 1200000000.0,
+            "amount_text": "$1.2 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "e United Kingdom, and Norway. Under the NVIDIA MSA and related order forms, we provide reserved GPU cluster capacity with initial service terms ranging from 12 to 48 months, for an aggregate amount of $1.2 billion. On September 16, 2025, we announced a UK AI infrastructure commitment in partnership with NVIDIA, Microsoft, and Open AI to establish Stargate UK, an overarching infrastructure platform designed to deploy OpenAI\u2019s technology in the United Kingdom, with a particular focus on sovereign workloads. In April 2026, OpenAI withdrew from the Stargate UK partnership. On October 14, 2025, we issued a warrant instrument to NVIDIA in connection with a net lease agreement for a facility in Ward County Texas. As a result of its participation in the Series B Financing, NVIDIA became a holder of greater than 5% of our outstanding share cap",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "OpenAI",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Nvidia",
+            "deal_type": "warrants_or_options",
+            "consideration_type": "unknown",
+            "amount_usd": 60000000.0,
+            "amount_text": "$60,000,000, ",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "on. On September 16, 2025, we announced a UK AI infrastructure commitment in partnership with NVIDIA, Microsoft, and Open AI to establish Stargate UK, an overarching infrastructure platform designed to deploy OpenAI\u2019s technology in the United Kingdom, with a particular focus on sovereign workloads. In April 2026, OpenAI withdrew from the Stargate UK partnership. On October 14, 2025, we issued a warrant instrument to NVIDIA in connection with a net lease agreement for a facility in Ward County Texas. As a result of its participation in the Series B Financing, NVIDIA became a holder of greater than 5% of our outstanding share capital. Pursuant to the warrant instrument, NVIDIA received warrants to acquire up to 9,476,700 of our Series B preferred shares with an aggregate value of $60,000,000, based on the Series B price per share, and a",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Nvidia",
+            "deal_type": "warrants_or_options",
+            "consideration_type": "unknown",
+            "amount_usd": 860340000.0,
+            "amount_text": "$860,340,000 ",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "er warrant share. In consideration for the warrants, NVIDIA agreed to guarantee up to $860,340,000 of our obligations under the lease agreement for the facility in Ward County, Texas. Concurrently, we issued warrant instruments for an additional number of our Series B preferred shares, the number of which (i) can only be finally determined and (ii) are contingently exercisable, should we default on a lease for which NVIDIA serves as the guarantor, and these default warrants will remain outstanding following the offering, Non-Voting Shares would be issued upon any exercise of the warrants issued to NVIDIA. In connection with the Series C Financing and pursuant to a follow-on agreement entered into between, among others, NVIDIA, Sandton and the Company on March 9, 2026 (the \u201cFollow-on Subscription Agreement\u201d), at Series C Completion, NV",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Nvidia",
+            "deal_type": "warrants_or_options",
+            "consideration_type": "unknown",
+            "amount_usd": 300000000.0,
+            "amount_text": "$300,000,000, ",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "oncurrently, we issued warrant instruments for an additional number of our Series B preferred shares, the number of which (i) can only be finally determined and (ii) are contingently exercisable, should we default on a lease for which NVIDIA serves as the guarantor, and these default warrants will remain outstanding following the offering, Non-Voting Shares would be issued upon any exercise of the warrants issued to NVIDIA. In connection with the Series C Financing and pursuant to a follow-on agreement entered into between, among others, NVIDIA, Sandton and the Company on March 9, 2026 (the \u201cFollow-on Subscription Agreement\u201d), at Series C Completion, NVIDIA\u2019s SAFE, with a principal amount of $300,000,000, converted into 16,346,160 Series C-3 preferred shares in the Company at the SAFE Conversion Price, which were issued at Series C Co",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Nvidia",
+            "deal_type": "debt_or_loan",
+            "consideration_type": "unknown",
+            "amount_usd": 300000000.0,
+            "amount_text": "$300,000,000, ",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "reement entered into between, among others, NVIDIA, Sandton and the Company on March 9, 2026 (the \u201cFollow-on Subscription Agreement\u201d), at Series C Completion, NVIDIA\u2019s SAFE, with a principal amount of $300,000,000, converted into 16,346,160 Series C-3 preferred shares in the Company at the SAFE Conversion Price, which were issued at Series C Completion. Additionally, pursuant to the Follow-on Subscription Agreement, NVIDIA subscribed for 23,410,920 Series C-4 preferred shares in the Company at the Series C Subscription Price for an aggregate subscription price of $477,399,382.46, which were issued at Series C Completion. On September 15, 2026, we entered into a Subscription Agreement for subscriptions in the Convertible Loan Notes and a further $1.0 billion of unsecured convertible loan notes or Non-Voting Shares (as applicable) that ",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Nvidia",
+            "deal_type": "debt_or_loan",
+            "consideration_type": "unknown",
+            "amount_usd": 477399382.46,
+            "amount_text": "$477,399,382.46",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": ",920 Series C-4 preferred shares in the Company at the Series C Subscription Price for an aggregate subscription price of $477,399,382.46, which were issued at Series C Completion. On September 15, 2026, we entered into a Subscription Agreement for subscriptions in the Convertible Loan Notes and a further $1.0 billion of unsecured convertible loan notes or Non-Voting Shares (as applicable) that will be issued in the NVIDIA Sale. The Convertible Loan Notes are convertible into ordinary shares (or Non-Voting Shares in the case of NVIDIA) automatically upon completion of this offering. The NVIDIA Sale will close on or around November 16, 2026. If the NVIDIA Sale closes before the effectiveness of the registration statement of which this prospectus forms a part, it will be satisfied by the issue of additional unsecured convertible loan no",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Nvidia",
+            "deal_type": "debt_or_loan",
+            "consideration_type": "unknown",
+            "amount_usd": 1000000000.0,
+            "amount_text": "$1.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "etion. On September 15, 2026, we entered into a Subscription Agreement for subscriptions in the Convertible Loan Notes and a further $1.0 billion of unsecured convertible loan notes or Non-Voting Shares (as applicable) that will be issued in the NVIDIA Sale. The Convertible Loan Notes are convertible into ordinary shares (or Non-Voting Shares in the case of NVIDIA) automatically upon completion of this offering. The NVIDIA Sale will close on or around November 16, 2026. If the NVIDIA Sale closes before the effectiveness of the registration statement of which this prospectus forms a part, it will be satisfied by the issue of additional unsecured convertible loan notes (which automatically convert into Non-Voting Shares upon completion of this offering); if it closes on or after 145 Table of Contents effectiveness of the registration st",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "amd_openai_10k_2026",
+      "seconds": 0.605,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "OpenAI",
+          "target_entity": "AMD",
+          "deal_type": "chip_purchase",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-02-04",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+          "evidence_quote": "a product purchase agreement with OpenAI OpCo, LLC, (OpenAI) to deploy 6 gigawatts of AMD GPUs",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "AMD",
+          "target_entity": "OpenAI",
+          "deal_type": "warrants_or_options",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-02-04",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+          "evidence_quote": "we issued to OpenAI a warrant to purchase up to an aggregate of 160 million shares of AMD\u2019s common stock at an exercise price of $0.01 per share",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "AMD",
+            "target_entity": "Intel",
+            "deal_type": "warrants_or_options",
+            "consideration_type": "unknown",
+            "amount_usd": 450000000.0,
+            "amount_text": "$450 million",
+            "term_or_duration": null,
+            "announced_date": "2026-02-04",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+            "evidence_quote": "se price adjustments, and 1.2 million shares of Sanmina common stock. We are eligible to receive additional contingent cash consideration of up to $450 million from Sanmina to the extent certain conditions are met. Sanmina will also be our preferred partner for manufacturing capabilities in building complex AI solutions. Following the close of the sale of the ZT Manufacturing Business to Sanmina, we retained certain intellectual property and former employees of ZT Systems (ZT Design Business) and settled the contingent consideration liability with the former ZT shareholders and warrant holders. In October 2025, we entered into a product purchase agreement with OpenAI OpCo, LLC, (OpenAI) to deploy 6 gigawatts of AMD GPUs, with the deployment of the first gigawatt of capacity powered by our AMD Instinct MI450 series products. Concurren",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": false,
+            "errors": [
+              "unknown target entity: Intel"
+            ],
+            "source_node": "AMD",
+            "target_node": null,
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "amd_warrants_10q_2026",
+      "seconds": 0.002,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": false,
+      "expected": [
+        {
+          "source_entity": "AMD",
+          "target_entity": "OpenAI",
+          "deal_type": "warrants_or_options",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-05-06",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000076/amd-20260328.htm",
+          "evidence_quote": "the Company issued warrants to OpenAI OpCo, LLC (OpenAI) and Meta Platforms, Inc. (Meta)",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "AMD",
+          "target_entity": "Meta",
+          "deal_type": "warrants_or_options",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-05-06",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000076/amd-20260328.htm",
+          "evidence_quote": "the Company issued warrants to OpenAI OpCo, LLC (OpenAI) and Meta Platforms, Inc. (Meta)",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "id": "coreweave_nvidia_equity_10q_2026",
+      "seconds": 0.001,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": false,
+      "expected": [
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "CoreWeave",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 2000000000.0,
+          "amount_text": "$2.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-08-12",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+          "evidence_quote": "we entered into a securities purchase agreement with NVIDIA Corporation for a private placement of approximately 23 million shares of our Class A common stock at a purchase price of $87.20 per share, for aggregate gross proceeds of $2.0 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "id": "coreweave_customer_commitments_10q_2026",
+      "seconds": 0.006,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "OpenAI",
+          "target_entity": "CoreWeave",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 6500000000.0,
+          "amount_text": "$6.5 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-08-12",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+          "evidence_quote": "OpenAI committed to pay us up to approximately $6.5 billion through May 31, 2031",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Meta",
+          "target_entity": "CoreWeave",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 21000000000.0,
+          "amount_text": "$21.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-08-12",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+          "evidence_quote": "Meta Platforms, Inc. (\u201cMeta\u201d) initially committed to pay us up to approximately $21.0 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "OpenAI",
+            "target_entity": "CoreWeave",
+            "deal_type": "chip_purchase",
+            "consideration_type": "unknown",
+            "amount_usd": 6500000000.0,
+            "amount_text": "$6.5 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-08-12",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+            "evidence_quote": "In May 2025, we entered into a master services agreement with OpenAI OpCo, LLC (\"OpenAI\") and in September 2025, we entered into an order form under this master services agreement pursuant to which OpenAI committed to pay us up to approximately $6.5 billion through May 31, 2031 and, as a result, we expect OpenAI to be a significant customer in future periods. Similarly, in March 2026, we entered into an order form under an existing master services agreement pursuant to which Meta Pla",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "OpenAI",
+            "target_node": "CoreWeave",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Meta",
+            "target_entity": "CoreWeave",
+            "deal_type": "chip_purchase",
+            "consideration_type": "unknown",
+            "amount_usd": 6500000000.0,
+            "amount_text": "$6.5 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-08-12",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+            "evidence_quote": "h OpenAI OpCo, LLC (\"OpenAI\") and in September 2025, we entered into an order form under this master services agreement pursuant to which OpenAI committed to pay us up to approximately $6.5 billion through May 31, 2031 and, as a result, we expect OpenAI to be a significant customer in future periods. Similarly, in March 2026, we entered into an order form under an existing master services agreement pursuant to which Meta Platforms, Inc. (\u201cMeta\u201d) initially committed to pay us up to approximately $21.0 billion (inclusive of access to new computing capacity through December 20, 2032 and the exercise of an existing option to access additional computing capacity through April 10, 2032) and, as a result, we also expect Meta to be a significant customer in future periods.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Meta",
+            "target_node": "CoreWeave",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Meta",
+            "target_entity": "CoreWeave",
+            "deal_type": "chip_purchase",
+            "consideration_type": "unknown",
+            "amount_usd": 21000000000.0,
+            "amount_text": "$21.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-08-12",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+            "evidence_quote": "imilarly, in March 2026, we entered into an order form under an existing master services agreement pursuant to which Meta Platforms, Inc. (\u201cMeta\u201d) initially committed to pay us up to approximately $21.0 billion (inclusive of access to new computing capacity through December 20, 2032 and the exercise of an existing option to access additional computing capacity through April 10, 2032) and, as a result, we also expect Meta to be a significant customer in future periods.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Meta",
+            "target_node": "CoreWeave",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia_investments_10q_2025",
+      "seconds": 0.003,
+      "label_uncertain": true,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Anthropic",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 10000000000.0,
+          "amount_text": "$10 billion",
+          "term_or_duration": null,
+          "announced_date": "2025-11-19",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
+          "evidence_quote": "we entered into an agreement, subject to certain closing conditions, to invest up to $10 billion in Anthropic",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "OpenAI",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2025-11-19",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
+          "evidence_quote": "we entered into a letter of intent with an opportunity to invest in OpenAI",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Nvidia",
+            "target_entity": "Intel",
+            "deal_type": "equity_investment",
+            "consideration_type": "unknown",
+            "amount_usd": 5000000000.0,
+            "amount_text": "$5 billion",
+            "term_or_duration": null,
+            "announced_date": "2025-11-19",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
+            "evidence_quote": "We expect to continue investing in strategic partnerships. In the third quarter of fiscal year 2026, we committed to invest $5 billion in Intel Corporation, subject to regulatory approval, and we entered into a letter of intent with an opportunity to invest in OpenAI. In November 2025, we entered into an agreement, subject to certain closing conditions, to invest up to $10 billion in Anthropic. There is no assurance that any investment will be completed on expected terms, if at all.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": false,
+            "errors": [
+              "unknown target entity: Intel"
+            ],
+            "source_node": "Nvidia",
+            "target_node": null,
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nvidia",
+            "target_entity": "OpenAI",
+            "deal_type": "equity_investment",
+            "consideration_type": "unknown",
+            "amount_usd": 5000000000.0,
+            "amount_text": "$5 billion",
+            "term_or_duration": null,
+            "announced_date": "2025-11-19",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
+            "evidence_quote": "We expect to continue investing in strategic partnerships. In the third quarter of fiscal year 2026, we committed to invest $5 billion in Intel Corporation, subject to regulatory approval, and we entered into a letter of intent with an opportunity to invest in OpenAI. In November 2025, we entered into an agreement, subject to certain closing conditions, to invest up to $10 billion in Anthropic. There is no assurance that any investment will be completed on expected terms, if at all.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nvidia",
+            "target_node": "OpenAI",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Nvidia",
+            "target_entity": "Anthropic",
+            "deal_type": "equity_investment",
+            "consideration_type": "unknown",
+            "amount_usd": 5000000000.0,
+            "amount_text": "$5 billion",
+            "term_or_duration": null,
+            "announced_date": "2025-11-19",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
+            "evidence_quote": "We expect to continue investing in strategic partnerships. In the third quarter of fiscal year 2026, we committed to invest $5 billion in Intel Corporation, subject to regulatory approval, and we entered into a letter of intent with an opportunity to invest in OpenAI. In November 2025, we entered into an agreement, subject to certain closing conditions, to invest up to $10 billion in Anthropic. There is no assurance that any investment will be completed on expected terms, if at all.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nvidia",
+            "target_node": "Anthropic",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia_openai_guarantee_10q_2026",
+      "seconds": 0.004,
+      "label_uncertain": true,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "OpenAI",
+          "deal_type": "debt_or_loan",
+          "consideration_type": "unknown",
+          "amount_usd": 105000000000.0,
+          "amount_text": "$ 105 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-08-26",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+          "evidence_quote": "we entered into guarantees, capped at a total of $ 105 billion, to provide credit support on a land, power, and shell buildout with affiliates of SB Energy Corp. (SB Energy) on behalf of a customer, an affiliate of OpenAI Group PBC",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Nvidia",
+            "target_entity": "OpenAI",
+            "deal_type": "debt_or_loan",
+            "consideration_type": "unknown",
+            "amount_usd": 105000000000.0,
+            "amount_text": "$ 105 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-08-26",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm",
+            "evidence_quote": "SB Energy Corp. guarantees \u2013 In August 2026, we entered into guarantees, capped at a total of $ 105 billion, to provide credit support on a land, power, and shell buildout with affiliates of SB Energy Corp. (SB Energy) on behalf of a customer, an affiliate of OpenAI Group PBC (OpenAI), related to leases for approximately 4.25 gigawatts of IT load in the aggregate at SB Energy\u2019s PORTS Technology Campus in Pike County, Ohio. Each guarantee generally becomes effective upon commencement of the applicable lease, with corresponding guarantee amounts increasing, as each of the nine phases of data center construction is completed, the first of which is expected in fiscal year 2029. Our",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nvidia",
+            "target_node": "OpenAI",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "amazon_anthropic_financing_10q_2026",
+      "seconds": 0.007,
+      "label_uncertain": true,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "Amazon",
+          "target_entity": "Anthropic",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 5000000000.0,
+          "amount_text": "$ 5.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-07-31",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+          "evidence_quote": "we invested $ 5.0 billion in Anthropic Series G nonvoting preferred stock",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Amazon",
+          "target_entity": "Anthropic",
+          "deal_type": "equity_investment",
+          "consideration_type": "unknown",
+          "amount_usd": 5000000000.0,
+          "amount_text": "$ 5.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-07-31",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+          "evidence_quote": "investing $ 5.0 billion in Anthropic Series H nonvoting preferred stock",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Amazon",
+          "target_entity": "Anthropic",
+          "deal_type": "gpu_backed_financing",
+          "consideration_type": "unknown",
+          "amount_usd": 20000000000.0,
+          "amount_text": "$ 20.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-07-31",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+          "evidence_quote": "a financing arrangement to make available to Anthropic an aggregate facility not to exceed $ 20.0 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Anthropic",
+          "target_entity": "Amazon",
+          "deal_type": "cloud_services_contract",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-07-31",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+          "evidence_quote": "We also amended our commercial arrangement primarily for the provision of AWS cloud services",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Amazon",
+            "target_entity": "Anthropic",
+            "deal_type": "equity_investment",
+            "consideration_type": "unknown",
+            "amount_usd": 5000000000.0,
+            "amount_text": "$ 5.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-07-31",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+            "evidence_quote": "In Q2 2026, we invested $ 5.0 billion in Anthropic Series G nonvoting preferred stock. We also amended our commercial arrangement primarily for the provision of AWS cloud services, which includes contractual obligations related to the performance of AWS chips. Additionally, we entered into a financing arrangement to make available to Anthropic an aggregate facility not to exceed $ 20.0 billion that will expire 30 months after an Anthropic liquidity event, including ",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Amazon",
+            "target_node": "Anthropic",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Amazon",
+            "target_entity": "Anthropic",
+            "deal_type": "debt_or_loan",
+            "consideration_type": "unknown",
+            "amount_usd": 5000000000.0,
+            "amount_text": "$ 5.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-07-31",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+            "evidence_quote": "e invested $ 5.0 billion in Anthropic Series G nonvoting preferred stock. We also amended our commercial arrangement primarily for the provision of AWS cloud services, which includes contractual obligations related to the performance of AWS chips. Additionally, we entered into a financing arrangement to make available to Anthropic an aggregate facility not to exceed $ 20.0 billion that will expire 30 months after an Anthropic liquidity event, including an initial public offering (\u201cIPO\u201d). At inception, there is no amount available to be drawn against and as we reach certain delivery milestones of compute capacity under the amended commercial arrangement, amounts under this facility are made available for Anthropic to draw upon at its discretion. Draws against the facility will be in the form of new Anthropic convertible notes or, after an",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Amazon",
+            "target_node": "Anthropic",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Amazon",
+            "target_entity": "Anthropic",
+            "deal_type": "debt_or_loan",
+            "consideration_type": "unknown",
+            "amount_usd": 20000000000.0,
+            "amount_text": "$ 20.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-07-31",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+            "evidence_quote": "angement to make available to Anthropic an aggregate facility not to exceed $ 20.0 billion that will expire 30 months after an Anthropic liquidity event, including an initial public offering (\u201cIPO\u201d). At inception, there is no amount available to be drawn against and as we reach certain delivery milestones of compute capacity under the amended commercial arrangement, amounts under this facility are made available for Anthropic to draw upon at its discretion. Draws against the facility will be in the form of new Anthropic convertible notes or, after an IPO or other liquidity event and subject to our ownership cap, Anthropic common stock, which will be issued to us in exchange for cash. Under this financing arrangement, in Q2 2026, we exercised our option to participate in subsequent Anthropic equity financings by investing $ 5.0 billion in",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Amazon",
+            "target_node": "Anthropic",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aws_commitment_expansions_10q_2026",
+      "seconds": 0.002,
+      "label_uncertain": true,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "OpenAI",
+          "target_entity": "Amazon",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 100000000000.0,
+          "amount_text": "$ 100.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-07-31",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+          "evidence_quote": "an expansion of the existing $ 38.0 billion multi-year commitment and commercial arrangement with OpenAI by $ 100.0 billion over 8.0 years",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Anthropic",
+          "target_entity": "Amazon",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 100000000000.0,
+          "amount_text": "$ 100.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-07-31",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+          "evidence_quote": "AWS and Anthropic announced an expansion of the strategic collaboration and existing multi-year commitment by more than $ 100.0 billion over 10.0 years",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "OpenAI",
+            "target_entity": "Amazon",
+            "deal_type": "chip_purchase",
+            "consideration_type": "unknown",
+            "amount_usd": 38000000000.0,
+            "amount_text": "$ 38.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-07-31",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+            "evidence_quote": "In Q1 2026, AWS and OpenAI Group PBC (\u201cOpenAI\u201d) announced an expansion of the existing $ 38.0 billion multi-year commitment and commercial arrangement with OpenAI by $ 100.0 billion over 8.0 years, which includes contractual obligations related to the performance of AWS chips. In Q2 2026, AWS and Anthropic announced an expansion of the strategic collaboration and existing multi-year commitment by more than $ 100.0 billion over 10.0 years, whi",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "OpenAI",
+            "target_node": "Amazon",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Anthropic",
+            "target_entity": "Amazon",
+            "deal_type": "chip_purchase",
+            "consideration_type": "unknown",
+            "amount_usd": 38000000000.0,
+            "amount_text": "$ 38.0 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-07-31",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+            "evidence_quote": "In Q1 2026, AWS and OpenAI Group PBC (\u201cOpenAI\u201d) announced an expansion of the existing $ 38.0 billion multi-year commitment and commercial arrangement with OpenAI by $ 100.0 billion over 8.0 years, which includes contractual obligations related to the performance of AWS chips. In Q2 2026, AWS and Anthropic announced an expansion of the strategic collaboration and existing multi-year commitment by more than $ 100.0 billion over 10.0 years, which includes contractual obligations related to the performance of AWS chips.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Anthropic",
+            "target_node": "Amazon",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nebius_commercial_424b5_2025",
+      "seconds": 0.004,
+      "label_uncertain": false,
+      "gold_relevant": true,
+      "triaged_in": false,
+      "expected": [
+        {
+          "source_entity": "Meta",
+          "target_entity": "Nebius",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 2900000000.0,
+          "amount_text": "approximately $2.9 billion",
+          "term_or_duration": null,
+          "announced_date": "2025-11-12",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465925110025/tm2530771-1_424b5.htm",
+          "evidence_quote": "The total contract value is approximately $2.9 billion",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        },
+        {
+          "source_entity": "Microsoft",
+          "target_entity": "Nebius",
+          "deal_type": "compute_purchase_commitment",
+          "consideration_type": "unknown",
+          "amount_usd": 17400000000.0,
+          "amount_text": "about $17.4 billion",
+          "term_or_duration": null,
+          "announced_date": "2025-11-12",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465925110025/tm2530771-1_424b5.htm",
+          "evidence_quote": "the total contract value is about $17.4 billion through 2031",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "id": "nscale_nvidia_convertible_s1_2026",
+      "seconds": 0.002,
+      "label_uncertain": true,
+      "gold_relevant": true,
+      "triaged_in": true,
+      "expected": [
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "Nscale",
+          "deal_type": "debt_or_loan",
+          "consideration_type": "unknown",
+          "amount_usd": 1000000000.0,
+          "amount_text": "$1.0 billion",
+          "term_or_duration": null,
+          "announced_date": "2026-09-18",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+          "evidence_quote": "a further $1.0 billion of unsecured convertible loan notes or Non-Voting Shares (as applicable) that will be issued to NVIDIA",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Nscale",
+            "target_entity": "Nvidia",
+            "deal_type": "debt_or_loan",
+            "consideration_type": "unknown",
+            "amount_usd": 3100000000.0,
+            "amount_text": "$3.1 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-09-18",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-20260918.htm",
+            "evidence_quote": "On September 15, 2026, we entered into a Subscription Agreement for subscriptions in an aggregate principal amount of a minimum of $3.1 billion, comprising of $2.1 billion of unsecured convertible loan notes (the \u201cConvertible Loan Notes\u201d) and a further $1.0 billion of unsecured convertible loan notes or Non-Voting Shares (as applicable) that will be issued to NVIDIA (the \u201cNVIDIA Sale\u201d) . The Convertible Loan Notes are convertible into ordinary shares (or Non-Voting Shares in the case of NVIDIA) automatically upon completion of this offering.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Nscale",
+            "target_node": "Nvidia",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "coreweave_nvidia_msa_proxy_2026",
+      "seconds": 0.002,
+      "label_uncertain": true,
+      "gold_relevant": true,
+      "triaged_in": false,
+      "expected": [
+        {
+          "source_entity": "Nvidia",
+          "target_entity": "CoreWeave",
+          "deal_type": "cloud_services_contract",
+          "consideration_type": "unknown",
+          "amount_usd": null,
+          "amount_text": "",
+          "term_or_duration": null,
+          "announced_date": "2026-04-22",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
+          "evidence_quote": "we entered into a Master Services Agreement (the \u201cMaster Services Agreement\u201d) with NVIDIA pursuant to which we provide NVIDIA with our infrastructure and platform services through fulfillment of order forms submitted to us by NVIDIA",
+          "confidence": 1.0,
+          "rationale": "Gold label from primary filing text; see label_notes for uncertainties."
+        }
+      ],
+      "predicted": []
+    },
+    {
+      "id": "neg_alphabet_peers_proxy_2026",
+      "seconds": 0.003,
+      "label_uncertain": false,
+      "gold_relevant": false,
+      "triaged_in": false,
+      "expected": [],
+      "predicted": []
+    },
+    {
+      "id": "neg_broadcom_peers_proxy_2024",
+      "seconds": 0.002,
+      "label_uncertain": false,
+      "gold_relevant": false,
+      "triaged_in": false,
+      "expected": [],
+      "predicted": []
+    },
+    {
+      "id": "neg_amd_vmware_peers_proxy_2025",
+      "seconds": 0.001,
+      "label_uncertain": false,
+      "gold_relevant": false,
+      "triaged_in": false,
+      "expected": [],
+      "predicted": []
+    },
+    {
+      "id": "neg_nscale_warrant_inputs_s1_2026",
+      "seconds": 0.001,
+      "label_uncertain": false,
+      "gold_relevant": false,
+      "triaged_in": false,
+      "expected": [],
+      "predicted": []
+    },
+    {
+      "id": "neg_nscale_stargate_uk_s1_2026",
+      "seconds": 0.001,
+      "label_uncertain": false,
+      "gold_relevant": false,
+      "triaged_in": false,
+      "expected": [],
+      "predicted": []
+    },
+    {
+      "id": "neg_amazon_carrying_value_10q_2026",
+      "seconds": 0.003,
+      "label_uncertain": true,
+      "gold_relevant": false,
+      "triaged_in": true,
+      "expected": [],
+      "predicted": [
+        {
+          "deal": {
+            "source_entity": "Amazon",
+            "target_entity": "Anthropic",
+            "deal_type": "equity_investment",
+            "consideration_type": "unknown",
+            "amount_usd": 16200000000.0,
+            "amount_text": "$ 16.2 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-07-31",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+            "evidence_quote": "As of December 31, 2025 and June 30, 2026, equity investments in private companies not accounted for under the equity-method, which primarily relate to nonvoting preferred stock in Anthropic and preferred stock in OpenAI, had a carrying value of $ 16.2 billion and $ 122.3 billion, with adjustments for observable changes in prices or impairments representing Level 3 fair value measurements recognized in \u201cOther income (expense), net\u201d on our consolidated statements of operations.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Amazon",
+            "target_node": "Anthropic",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        },
+        {
+          "deal": {
+            "source_entity": "Amazon",
+            "target_entity": "OpenAI",
+            "deal_type": "equity_investment",
+            "consideration_type": "unknown",
+            "amount_usd": 16200000000.0,
+            "amount_text": "$ 16.2 billion",
+            "term_or_duration": null,
+            "announced_date": "2026-07-31",
+            "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+            "evidence_quote": "As of December 31, 2025 and June 30, 2026, equity investments in private companies not accounted for under the equity-method, which primarily relate to nonvoting preferred stock in Anthropic and preferred stock in OpenAI, had a carrying value of $ 16.2 billion and $ 122.3 billion, with adjustments for observable changes in prices or impairments representing Level 3 fair value measurements recognized in \u201cOther income (expense), net\u201d on our consolidated statements of operations.",
+            "confidence": 0.0,
+            "rationale": "direction guessed by family rule; verify before promoting"
+          },
+          "verification": {
+            "passed": true,
+            "errors": [],
+            "source_node": "Amazon",
+            "target_node": "OpenAI",
+            "checks": [
+              "verbatim_quote",
+              "USD_amount",
+              "known_nodes",
+              "entities_in_text_or_filer_metadata",
+              "source_url"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
