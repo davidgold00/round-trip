@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "frozen_on": "2026-11-10",
+  "method": "Seeded search over source-overlap groups for the assignment closest to a 44% test share in every stratum. Made before any model run. Uses manifest strata and groups only.",
+  "seed": 20261110,
+  "trials": 200000,
+  "policy": "Prompt and configuration tuning may only look at dev results. Test is scored once per final configuration. New gold documents join dev only. Editing a test label, or its text, fails the integrity hash.",
+  "groups": {
+    "amd_openai_2025": [
+      "amd_openai_chips_2025",
+      "amd_openai_warrant_2025"
+    ],
+    "amd_anthropic_2026_release": [
+      "amd_anthropic_equity_2026",
+      "amd_anthropic_chips_2026"
+    ],
+    "nscale_s1_2026": [
+      "nscale_anthropic_2026",
+      "nscale_microsoft_2026",
+      "nscale_nvidia_warrants"
+    ],
+    "amazon_anthropic_notes": [
+      "amazon_anthropic_2023",
+      "amazon_anthropic_2024"
+    ]
+  },
+  "documents_at_freeze": 25,
+  "test_fraction_at_freeze": 0.4,
+  "strata_at_freeze": {
+    "dev": {
+      "certain_positive": 7,
+      "hard_negative": 2,
+      "easy_negative": 3,
+      "uncertain": 3
+    },
+    "test": {
+      "certain_positive": 5,
+      "uncertain": 2,
+      "easy_negative": 2,
+      "hard_negative": 1
+    }
+  },
+  "dev_ids": [
+    "amazon_anthropic_2023",
+    "amazon_anthropic_2024",
+    "amd_openai_chips_2025",
+    "amd_openai_warrant_2025",
+    "coreweave_meta_2026",
+    "negative_ftc_merger_challenges",
+    "negative_ftc_merger_list",
+    "negative_mlcommons",
+    "negative_regulation",
+    "negative_stanford_safety",
+    "nscale_anthropic_2026",
+    "nscale_microsoft_2026",
+    "nscale_nvidia_warrants",
+    "nvidia_openai_2025",
+    "oracle_openai_2025"
+  ],
+  "test_ids": [
+    "amd_anthropic_chips_2026",
+    "amd_anthropic_equity_2026",
+    "coreweave_openai_2025",
+    "microsoft_openai_2019",
+    "microsoft_openai_2023",
+    "negative_frontier_forum",
+    "negative_ftc_privacy_penalties",
+    "negative_triton_users",
+    "nvidia_coreweave_2025",
+    "oracle_openai_2024"
+  ],
+  "test_manifest_sha256": "28dd06d237ea924f4981e52b59742641b370c470c5a608cd8ac8e2aa7816470a"
+}

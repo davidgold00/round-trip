@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import json
 import math
+import statistics
+import time
 from collections import defaultdict
 from pathlib import Path
 
+from . import splits as split_rules
 from .io import atomic_write
 from .models import Deal, parse_json
 from .trace import digest, stamp
@@ -83,11 +86,17 @@ def score(records: list[dict], resolver, tolerance=0.001) -> dict:
         "numeric_amount_accuracy": ratio(numeric_correct, numeric_count),
         "verification_pass_rate": ratio(passes, predictions),
         "counts": {
+            "triage_tp": triage_tp,
+            "triage_fp": triage_fp,
+            "triage_fn": triage_fn,
             "edge_tp": edge_tp,
             "edge_fp": edge_fp,
             "edge_fn": edge_fn,
+            "amounts_correct": amount_correct,
             "amounts_scored": matched,
+            "numeric_amounts_correct": numeric_correct,
             "numeric_amounts_scored": numeric_count,
+            "verification_passed": passes,
             "predictions": predictions,
         },
     }
@@ -101,13 +110,32 @@ def evaluate(
     validate_only=False,
     exclude_uncertain=False,
     extractor="llm",
+    split=None,
 ):
     manifest_path = directory / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
+    selected = split_rules.select(manifest, directory, split)
+    active_prompts = (
+        {p.name: digest(p.read_bytes())
+         for p in (Path(__file__).parent / "prompts" / pipeline.agent.get("prompt_version", "v1")).glob("*.txt")}
+        if extractor == "llm" else {}
+    )
+    run_settings = {
+        k: pipeline.agent[k]
+        for k in ("chunk_chars", "chunk_overlap", "num_ctx", "keywords", "min_entities",
+                  "confidence_warning_threshold")
+    }
+    test_key = None
+    if split == "test" and not validate_only:
+        test_key = split_rules.fingerprint(extractor, pipeline.provider.model, active_prompts,
+                                           run_settings, pipeline.agent["aliases"])
+        split_rules.guard_test_scoring(directory, test_key, getattr(pipeline.provider, "mode", "ollama"),
+                                       getattr(pipeline.provider, "cassette_sha256", None))
     from .gold_ledger import check_gold_ledger
     ledger_check = check_gold_ledger(manifest["documents"], pipeline.cfg, pipeline.resolver)
     records, errors, label_failures = [], [], []
-    for item in manifest["documents"]:
+    wall_started = time.perf_counter()
+    for item in (manifest["documents"] if validate_only else selected):
         text = (directory / item["text_file"]).read_text()
         if digest(text) != item["sha256"]:
             raise ValueError(f"Gold source hash mismatch: {item['id']}")
@@ -128,10 +156,13 @@ def evaluate(
         if exclude_uncertain and item.get("label_uncertain"):
             continue
         # No labels, ids or expected entity pairs are sent to the model.
+        started = time.perf_counter()
         result = pipeline.process_text(text, meta)
+        seconds = time.perf_counter() - started
         records.append(
             {
                 "id": item["id"],
+                "seconds": round(seconds, 3),
                 "label_uncertain": item["label_uncertain"],
                 "gold_relevant": item["relevant"],
                 "triaged_in": result["relevant"],
@@ -158,20 +189,13 @@ def evaluate(
         "model": pipeline.provider.model,
         "manifest_sha256": digest(manifest_path.read_bytes()),
         "prompt_version": pipeline.agent.get("prompt_version", "v1") if extractor == "llm" else None,
-        "prompt_hashes": {
-            p.name: digest(p.read_bytes())
-            for p in ((Path(__file__).parent / "prompts" / pipeline.agent.get("prompt_version", "v1")).glob("*.txt") if extractor == "llm" else [])
-        },
-        "settings": {
-            k: pipeline.agent[k]
-            for k in (
-                "chunk_chars",
-                "chunk_overlap",
-                "num_ctx",
-                "keywords",
-                "min_entities",
-                "confidence_warning_threshold",
-            )
+        "prompt_hashes": active_prompts,
+        "settings": run_settings,
+        "split": split,
+        "timing": {
+            "total_wall_seconds": round(time.perf_counter() - wall_started, 3),
+            "median_seconds_per_document": round(statistics.median(r["seconds"] for r in records), 3) if records else None,
+            "mean_seconds_per_document": round(statistics.fmean(r["seconds"] for r in records), 3) if records else None,
         },
         "scored_documents": len(records),
         "scored_positives": sum(row["gold_relevant"] for row in records),
@@ -196,7 +220,7 @@ def evaluate(
         f"Gold corpus: {report['positives']} positive and {report['negatives']} negative documents; "
         f"{report['uncertain']} uncertain labels. {len(label_failures)} structural label failures.",
         "",
-        f"Scored inputs after uncertainty policy: {len(records)} documents. Validate-only does not run an extractor.",
+        f"Split: {split or 'all documents'}. Scored inputs after uncertainty policy: {len(records)} documents. Validate-only does not run an extractor.",
         "",
         "The corpus contains short, attributed excerpts, not full filings. It is a small smoke benchmark; "
         "scores do not establish full-document or out-of-time accuracy. Uncertain labels remain identified in manifest.json.",
@@ -245,6 +269,8 @@ def evaluate(
     lines += [f"- {entry}" for entry in ledger_check["mismatches"] + ledger_check["ambiguous"]]
     atomic_write(output, "\n".join(lines).rstrip() + "\n")
     atomic_write(output.with_suffix(".json"), json.dumps(report, indent=2))
+    if test_key and status == "complete":
+        split_rules.record_test_score(directory, test_key, report)
     pipeline.trace.event(
         "eval.report", {"manifest_sha256": report["manifest_sha256"]}, report
     )

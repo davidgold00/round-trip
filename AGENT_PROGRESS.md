@@ -348,3 +348,37 @@ Python compilation, diff whitespace and introduced em-dash checks pass.
 - The user explicitly gated P5 on completion of every earlier item. Item 5 still
   lacks three full-length primary-source passages, so this gate is not satisfied.
   No workflow was added or enabled. Revisit after the corpus coverage gap is closed.
+
+---
+
+# Night 2 progress (2026-11-10)
+
+Environment note for every item below: all commands ran from a new, gitignored
+`.venv` (Python 3.12.3, exact pins from `requirements.txt`). The default Anaconda
+Python 3.13 has older packages and fails `test_replay` on the untouched branch,
+because replay hashes pydantic's JSON schema and pydantic 2.10.3 serializes it
+differently from the pinned 2.12.4. In the pinned environment the untouched
+branch passed 171 of 171 tests.
+
+## 1. Freeze a held-out test split: done
+
+- `eval/gold/splits.json`: 15 dev and 10 test documents (40%). Made before any
+  model call, by a seeded search (`eval/gold/make_split.py`, seed 20261110) that
+  uses manifest strata and source-overlap groups only. Documents from one source
+  or one arrangement stay together, so test text cannot leak in by duplication.
+- Test contains 5 certain positives, 2 uncertain, 2 easy negatives, 1 hard negative.
+  Dev contains 7, 3, 3, 2 of the same strata.
+- Test subset SHA-256 `28dd06d237ea924f4981e52b59742641b370c470c5a608cd8ac8e2aa7816470a`
+  covers every test manifest entry plus its source text bytes.
+- `tests/deal_agent/test_splits.py` holds the frozen hash and ids as literals, so
+  editing the manifest and `splits.json` together still fails. It also proves that
+  a changed label, changed text or unassigned document is detected.
+- Added `eval --split dev|test` and `bench --split dev`. `bench` refuses test.
+  `eval --split test` refuses a second live score of the same configuration,
+  logged in `eval/gold/test_score_log.jsonl`; replaying its own cassette is allowed.
+- Reports now show counts beside every percentage, plus per-document latency and
+  total wall time. Existing count keys are unchanged; new keys are additive.
+- Consequence to know: item 8 adds documents to dev only, so test's share of the
+  corpus falls below 40% after the freeze. The 40% applied at the freeze.
+- Verified: full suite (179 passed), `eval --validate-only`, refresh parity test.
+- Check by hand: `eval/gold/splits.json` membership looks sensible to you.

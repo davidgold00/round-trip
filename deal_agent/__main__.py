@@ -157,10 +157,12 @@ def parser():
     evaluate.add_argument("--strict-ledger", action="store_true", help="Fail on ledger mismatches or ambiguous source matches")
     evaluate.add_argument("--extractor", choices=["llm", "rules"], default="llm")
     evaluate.add_argument("--exclude-uncertain", action="store_true")
+    evaluate.add_argument("--split", choices=["dev", "test"], help="Score one frozen gold split; test is scored once per configuration")
     bench = sub.add_parser("bench", help="Preflight, record local models and compare against rules")
     bench.add_argument("--models", nargs="+")
     bench.add_argument("--prompt-versions", nargs="+", choices=["v1", "v2"])
     bench.add_argument("--exclude-uncertain", action="store_true")
+    bench.add_argument("--split", choices=["dev"], help="Restrict to the frozen dev split")
     bench.add_argument("--output", type=Path)
     imp = sub.add_parser(
         "import-file", help="Cache an already downloaded source for an offline run"
@@ -221,7 +223,7 @@ def main(argv=None):
         return 0
     if args.command == "bench":
         from .benchmark import benchmark
-        return benchmark(cfg, models=args.models, prompt_versions=args.prompt_versions, exclude_uncertain=args.exclude_uncertain, output=args.output)
+        return benchmark(cfg, models=args.models, prompt_versions=args.prompt_versions, exclude_uncertain=args.exclude_uncertain, output=args.output, split=args.split)
     if args.command == "eval":
         # Eval cannot enqueue to production state, even accidentally.
         from .evaluate import evaluate
@@ -242,6 +244,7 @@ def main(argv=None):
                     validate_only=args.validate_only,
                     exclude_uncertain=args.exclude_uncertain,
                     extractor=args.extractor,
+                    split=args.split,
                 )
                 print(
                     encode(
