@@ -382,3 +382,32 @@ branch passed 171 of 171 tests.
   corpus falls below 40% after the freeze. The 40% applied at the freeze.
 - Verified: full suite (179 passed), `eval --validate-only`, refresh parity test.
 - Check by hand: `eval/gold/splits.json` membership looks sensible to you.
+
+## 7 and 8. Full-length passages and dev expansion to 49 documents: done
+
+Done before the first model run, on purpose, so that every new label was written
+blind to model behaviour.
+- Added 24 dev-only documents with `eval/gold/add_dev_cases.py` (kept for provenance).
+  Every text and quote is cut by character position from the cached primary filing;
+  nothing is retyped. Each entry has URL, accession number and SHA-256.
+- Item 7: seven are complete filings or whole sections (`full_length: true`), which
+  meets the "at least 3". They include the Amazon 8-K Item 1.01, a Microsoft 10-Q
+  subsequent-event note and complete Nebius 6-Ks. `nscale_related_party_s1_2026` is
+  17,079 characters and spans two chunks, with untracked Aker, Arkon and Sandton
+  transactions as distractors. Nothing was stitched.
+- Item 8: totals are 49 documents, 35 positive, 14 negative, 14 uncertain, split 39
+  dev and 10 test. Test is unchanged and its hash test still passes. Test is now
+  20% of the corpus; the 40% applied at the freeze.
+- New positives cover confusable types (warrant vs equity, debt vs vendor financing,
+  compute vs cloud), deals with no dollar amount, and disclosures after June 2026.
+- Scarcity to know about: I searched all 617 cached filings. Sentences naming two
+  tracked companies and a dollar figure almost always describe a real deal. So the
+  six new hard negatives are mostly proxy peer tables and valuation tables, which
+  is narrower than I would like. Nine of the new positives are flagged uncertain.
+- One ledger-check change: `gold_ledger.py` now accepts both legacy debt families
+  for `debt_or_loan` and honours an explicit `ledger_unlinked` list per document.
+  Ledger, promotions and metric code are untouched.
+- Verified: full suite (180 passed), `eval --validate-only` (0 label failures, 26
+  matched, 0 mismatches, 0 ambiguous), refresh parity, test-split hash test.
+- Check by hand: labels and notes for the 14 uncertain documents, especially
+  `nscale_related_party_s1_2026`, which has six expected edges.

@@ -3,6 +3,9 @@ from .models import LEGACY_TYPE
 from .reconcile import read_csv
 from .config import path_for
 
+# Extraction has one debt type; the reviewed ledger distinguishes two debt families.
+ACCEPTED_LEGACY = {"debt_or_loan": {"convertible_or_debt", "loan_or_guarantee"}}
+
 
 def check_gold_ledger(documents, cfg, resolver):
     graph = read_csv(path_for(cfg, "graph_file"))
@@ -11,6 +14,10 @@ def check_gold_ledger(documents, cfg, resolver):
     for item in documents:
         for index, edge in enumerate(item["expected_edges"]):
             key = {"document": item["id"], "edge_index": index}
+            # A shared source can describe an edge the ledger does not hold on purpose.
+            if index in item.get("ledger_unlinked", []):
+                result["unlinked"].append(key)
+                continue
             source = resolver.resolve(edge["source_entity"]) or edge["source_entity"]
             target = resolver.resolve(edge["target_entity"]) or edge["target_entity"]
             mapped = LEGACY_TYPE.get(edge["deal_type"])
@@ -40,7 +47,7 @@ def check_gold_ledger(documents, cfg, resolver):
             problems = []
             if (source, target) != (row["source_node"], row["target_node"]):
                 problems.append("direction")
-            if mapped != row["edge_type"]:
+            if row["edge_type"] not in ACCEPTED_LEGACY.get(edge["deal_type"], {mapped}):
                 problems.append("type mapping")
             entry = {**key, "ledger_edge_id": row["edge_id"]}
             if problems:

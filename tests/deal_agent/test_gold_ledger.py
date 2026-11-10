@@ -23,3 +23,15 @@ def test_gold_ledger_checks_direction_type_and_missing_explicit_id(runtime):
     doc["ledger_edge_id"] = "missing"
     assert "does not exist" in check_gold_ledger([doc], cfg, resolver)["mismatches"][0]["reason"]
     assert (cfg["_root"] / "ledger/edges.csv").read_bytes() == before
+
+
+def test_explicitly_unlinked_edge_is_not_compared(runtime):
+    from deal_agent.entities import Resolver
+    cfg, _, _, _ = runtime
+    document = {"id": "d", "source_url": "https://example.com/a",
+                "expected_edges": [{"source_entity": "Amazon", "target_entity": "OpenAI", "deal_type": "other"}],
+                "ledger_unlinked": [0]}
+    resolver = Resolver.from_csv(cfg["_root"] / "ledger/nodes.csv", cfg["deal_agent"]["aliases"])
+    result = check_gold_ledger([document], cfg, resolver)
+    assert result["unlinked"] == [{"document": "d", "edge_index": 0}]
+    assert not result["mismatches"]
