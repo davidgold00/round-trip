@@ -133,6 +133,8 @@ def benchmark(cfg, *, models=None, prompt_versions=None, exclude_uncertain=False
                 if extractor == "llm" and cassette.is_file():
                     report["cassette"] = str(cassette.relative_to(root))
                     report["cassette_sha256"] = digest(cassette.read_bytes())
+                # Committed per-run record: predictions, run id and cassette identity.
+                atomic_write(root / "eval/runs" / stamp / f"{name}.json", json.dumps(report, indent=2) + "\n")
                 reports.append(report)
             finally:
                 store.close()
