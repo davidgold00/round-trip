@@ -599,6 +599,66 @@
       ]
     },
     {
+      "title": "Reported Anthropic purchase amendments",
+      "treatment": "Use $110B AWS and $31.4B Azure from September 29 news reporting on the then-confidential filing. Hold the October weighting assumptions fixed.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.029330432838631595,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 79900000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.019438684898069436,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 52840818635.02379
+        },
+        "UPPER": {
+          "rte": 0.17968444992189958,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 487400000000.0
+        }
+      },
+      "coverage": 0.19897080306202367,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 88000000000.0,
+          "provenance": 0.2858776443682104,
+          "attributed_usd": 25157232704.402515
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.06803887935963408,
+          "attributed_usd": 17009719839.908522
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 21750000000.0,
+          "weighted_purchase": 55000000000.0,
+          "provenance": 0.1879049676025918,
+          "attributed_usd": 10334773218.14255
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 31400000000.0,
+          "provenance": 0.01079913606911447,
+          "attributed_usd": 339092872.57019436
+        }
+      ]
+    },
+    {
       "title": "Use nominal contract values",
       "treatment": "Use the full announced AWS contract inputs before any reductions for delivery terms. Contract values remain distinct from buyer RPO.",
       "readings": {

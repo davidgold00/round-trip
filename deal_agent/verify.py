@@ -58,6 +58,20 @@ def instrument_advisory(deal):
     return None
 
 
+def accounting_advisories(deal):
+    """Highlight amount language to inspect without changing evidence checks."""
+    quote = whitespace(deal["evidence_quote"])
+    patterns = (
+        (r"\b(?:cumulative|aggregate|total commitments?|includes?|portion of)\b",
+         "Check whether this is a cumulative balance or an amount already inside a round total."),
+        (r"\b(?:up to|not to exceed|undrawn|facility|available to draw|guarantee[sd]?)\b",
+         "Distinguish a ceiling, available credit or guarantee from funds actually advanced. Confirm the payment beneficiary."),
+        (r"\b(?:additional|remaining|tranche|amend(?:ed|ment)|expand(?:ed|s|ing)|funded)\b",
+         "Check the earlier disclosure for a tranche, drawdown or amendment of the same obligation."),
+    )
+    return [message for pattern, message in patterns if re.search(pattern, quote, re.I)]
+
+
 def verify(
     deal: Deal, text: str, resolver, source_url: str, company: str | None = None
 ) -> dict:

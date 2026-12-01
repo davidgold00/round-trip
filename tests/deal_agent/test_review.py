@@ -65,7 +65,7 @@ def test_approval_applies_only_after_review_and_audits(runtime, deal_dict, monke
     assert store.candidates("approved")[0]["id"] == ident
     rows = list(csv.DictReader(reviewer.graph.open()))
     assert rows[0]["source_node"] == "Nvidia"
-    assert "Test Reviewer" in rows[0]["notes"]
+    assert "Test Reviewer" not in rows[0]["notes"]
     assert (reviewer.graph.parent / "promotion_audit.jsonl").exists()
     audit = store.rows("SELECT * FROM audit")[0]
     assert (

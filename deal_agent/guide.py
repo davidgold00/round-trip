@@ -10,6 +10,55 @@ from .explain import render
 from .pending import review_item
 
 
+def audit_tables(data):
+    def dollars(value):
+        return f"${value / 1e9:,.3f}B"
+
+    def percent(value):
+        return f"{value:.3%}"
+
+    def table(headers, rows):
+        head = "".join(f'<th scope="col">{escape(h)}</th>' for h in headers)
+        body = "".join("<tr>" + "".join(f"<td>{escape(str(x))}</td>" for x in row) + "</tr>"
+                       for row in rows)
+        return f'<div class="tablewrap" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+    old, new = data["previous"], data["revised"]
+    readings = []
+    for key, name in (("LOWER", "Direct funding"), ("CENTRAL", "Proportional attribution"),
+                      ("UPPER", "Funding-linked demand")):
+        before, after = old["readings"][key], new["readings"][key]
+        readings.append((name, *(f"{dollars(r['backlog_at_risk'])} / {dollars(r['backlog_total'])} · "
+                                 f"{percent(r['rte'])}" for r in (before, after))))
+    readings.append(("Named-buyer coverage", *(f"{percent(r['coverage'])} of "
+                    f"{dollars(r['coverage_denominator'])}" for r in (old, new))))
+    prior = old["readings"]["CENTRAL"]["backlog_at_risk"]
+    changes = []
+    for step in data["bridge"]:
+        subtotal = step["readings"]["CENTRAL"]["backlog_at_risk"]
+        changes.append((step["title"], step["previous"], step["revised"],
+                        f"{(subtotal - prior) / 1e9:+.3f}B", dollars(subtotal)))
+        prior = subtotal
+    pairs = [(f"{p['seller']}–{p['buyer']}", dollars(p["weighted_purchase"]),
+              dollars(p["funding_from_seller"]), dollars(p["funding_total"]),
+              percent(p["provenance"]), dollars(p["attributed_usd"])) for p in new["pairs"]]
+    alternatives = [(row["title"], row["treatment"],
+                     dollars(row["readings"]["CENTRAL"]["backlog_at_risk"]),
+                     percent(row["readings"]["CENTRAL"]["rte"])) for row in data["sensitivities"]]
+    return (
+        '<p>Evidence cutoff October 5, 2026. '
+        '<a href="../data/revision.json">Download computed revision data</a>.</p>'
+        '<h2>Original and revised readings</h2>'
+        + table(("Reading", "Original", "Revised"), readings)
+        + '<h2>Evidence bridge</h2><p>Apply changes in the order shown. Changes interact through the same buyer funding denominator.</p>'
+        + table(("Step", "Prior treatment", "Revised treatment", "Change in attributed USD", "Subtotal"), changes)
+        + '<h2>Reconstruct the four contributions</h2>'
+        + table(("Pair", "Weighted purchase", "Seller funding", "Buyer funding", "Funding share", "Attributed backlog"), pairs)
+        + '<h2>Sensitivities</h2>'
+        + table(("Case", "Change to inputs", "Modeled attribution", "Share of backlog"), alternatives)
+    )
+
+
 def assets():
     guide = (ROOT / "docs/WALKTHROUGH.md").read_text()
     five_minutes = guide.split("## Five minutes\n", 1)[1].split("\n## ", 1)[0]
@@ -43,13 +92,22 @@ def assets():
                     .replace("(../eval/RESULTS-dev.md)", "(development.html)")
                     .replace("(04-deal-agent.md#implementation-map)",
                              f"({repo}docs/04-deal-agent.md#implementation-map)"))
+    five_minutes = five_minutes.replace("(FINANCIAL_AUDIT.md)", "(audit.html)")
     scores = (ROOT / "eval/RESULTS-dev.md").read_text().partition("\n")[2]
     scores = scores.replace("](evidence/", f"]({repo}eval/evidence/")
     result = page("Development evaluation", parser.render(scores))
     trace = render(story) + "\n"
     trace_html = ('<p><a href="trace.txt" download>Download the text trace</a></p>'
                   f'<pre class="trace-log">{escape(trace)}</pre>')
+    audit = (ROOT / "docs/FINANCIAL_AUDIT.md").read_text().partition("\n")[2]
+    for path in ("ledger/edges.csv", "ledger/backlog.csv", "docs/03-metrics-and-stress.md"):
+        source = path.removeprefix("docs/") if path.startswith("docs/") else "../" + path
+        audit = audit.replace(f"]({source})", f"]({repo}{path})")
+    audit = audit.replace("../site/data/revision.json", "../data/revision.json")
+    audit = audit.replace(" · [Dashboard audit](../site/guide/audit.html)", "")
+    revision = json.loads((ROOT / "site/data/revision.json").read_text())
     return {
+        "site/guide/audit.html": page("Financial audit and revision", audit_tables(revision) + parser.render(audit)),
         "site/guide/walkthrough.html": page("Five-minute walkthrough", parser.render(five_minutes)),
         "site/guide/development.html": result,
         "site/guide/trace.html": page("Recorded model responses and checks", trace_html),

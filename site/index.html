@@ -13,18 +13,13 @@
 <header class="top">
   <div class="inner">
     <button class="themebtn" id="themebtn" type="button" aria-label="Switch colour theme">Theme</button>
-    <h1>Round-Trip AI</h1>
-    <p class="sub" id="subline">Loading ledger&hellip;</p>
-    <nav class="tabs" role="tablist" aria-label="Sections">
-      <button role="tab" id="tab-headline"   aria-selected="true"  aria-controls="panel-headline">Headline</button>
-      <button role="tab" id="tab-how" aria-selected="false" aria-controls="panel-how">AI workflow</button>
-      <button role="tab" id="tab-graph"      aria-selected="false" aria-controls="panel-graph">Money flow</button>
-      <button role="tab" id="tab-suppliers"  aria-selected="false" aria-controls="panel-suppliers">Suppliers</button>
-      <button role="tab" id="tab-cycles"     aria-selected="false" aria-controls="panel-cycles">Cycles</button>
-      <button role="tab" id="tab-stress"     aria-selected="false" aria-controls="panel-stress">Stress lab</button>
-      <button role="tab" id="tab-news"       aria-selected="false" aria-controls="panel-news">Review &amp; news</button>
-      <button role="tab" id="tab-ledger"     aria-selected="false" aria-controls="panel-ledger">Ledger</button>
-      <button role="tab" id="tab-method"     aria-selected="false" aria-controls="panel-method">Methodology</button>
+    <a class="brand" href="#headline">Round-Trip AI</a>
+    <p class="sr-only" id="subline" role="status">Loading research data</p>
+    <nav class="tabs" aria-label="Main navigation">
+      <a href="#headline" data-destination="overview" aria-current="page">Overview</a>
+      <a href="#evidence" data-destination="evidence">Evidence</a>
+      <a href="#stress" data-destination="stress">Stress test</a>
+      <a href="#how" data-destination="how">AI workflow</a>
     </nav>
   </div>
 </header>
@@ -32,132 +27,90 @@
 <main class="wrap" id="main-content" tabindex="-1">
 <noscript><p>The charts use JavaScript. Read the <a href="guide/walkthrough.html">dashboard walkthrough</a> and <a href="guide/development.html">development evaluation</a>.</p></noscript>
 
-<!-- ================= HEADLINE ================= -->
-<section class="panel active" id="panel-headline" role="tabpanel" aria-labelledby="tab-headline">
-  <div class="card hero">
-    <h2>Supplier-financed backlog</h2>
-    <div class="figure" id="heroFigure">loading</div>
-    <p class="sentence" id="heroSentence"></p>
-    <p class="range" id="heroRange"></p>
-    <p class="caveat" id="heroCaveat"></p>
-    <p class="asof" id="heroAsOf"></p>
-    <details class="sources"><summary>Show sources</summary>
-      <div id="heroSources"></div></details>
-    <div class="guide-links">
-      <a class="guide-link" href="#how" data-panel="how">Explore the AI workflow</a>
-      <a href="guide/walkthrough.html">Dashboard walkthrough</a>
+<nav class="evidence-nav" id="evidenceNav" aria-label="Evidence views" hidden>
+  <a href="#evidence">Deals</a>
+  <a href="#suppliers">Suppliers</a>
+  <a href="#ledger">Ledger</a>
+  <a href="#graph">Money flow</a>
+  <a href="#cycles">Cycles</a>
+</nav>
+
+<section class="panel active" id="panel-headline" aria-label="Overview">
+  <div class="card research-hero">
+    <p class="snapshot"><span id="heroAsOf"></span> <a href="guide/audit.html">Financial audit and revision history</a></p>
+    <h1 id="heroTitle">Supplier-financing exposure</h1>
+    <p class="lede" id="heroCaveat"></p>
+    <div id="sellerRanking" aria-label="Modeled attributed backlog by supplier"></div>
+    <div id="headlineCoverage"></div>
+    <p class="headline-total" id="heroSentence"></p>
+    <div class="research-actions">
+      <a class="primary-action" id="featuredDeal" href="#evidence">Trace the largest deal</a>
+      <a href="#method">Methodology and history</a>
     </div>
   </div>
-
-  <div class="tiles" id="heroTiles"></div>
-
-  <div class="grid2" style="margin-top:16px">
-    <div class="card">
-      <h2>Bounds by supplier</h2>
-      <p class="lede">Each bar spans the LOWER to UPPER range. The dot is CENTRAL.
-        A supplier at zero is one whose exposure cannot be measured, not one that
-        has none.</p>
-      <div id="boundsChart"></div>
-      <details class="sources"><summary>Show sources</summary>
-        <div id="boundsSources"></div></details>
-    </div>
-    <div class="card">
-      <h2>What the denominator can see</h2>
-      <p class="lede">Share of disclosed backlog that can be tied to a named
-        customer at all, weighted by backlog size.</p>
-      <div id="coverageChart"></div>
-      <div id="coverageNote" class="warn"></div>
-    </div>
-  </div>
-
   <div class="card">
-    <h2>Reconstructed history</h2>
-    <p class="lede">Each point recomputes the headline from evidence dated on or
-      before that date. It is a reconstruction, not a log of past runs.</p>
-    <div id="historyChart"></div>
-    <div class="warn" id="historyNote"></div>
+    <h2>Three assumption readings</h2>
+    <p class="lede">Each reading uses its own funding, purchase and backlog assumptions. The differences come mainly from the numerator.</p>
+    <div id="assumptionReadings"></div>
   </div>
-
   <div class="card">
-    <h2>What this cannot see</h2>
-    <p class="lede">Specific, checkable gaps. The headline is a floor on what is
-      visible, not a measurement of what exists.</p>
+    <h2>What the model can measure</h2>
     <div id="cannotSee"></div>
+    <a href="#suppliers">Inspect supplier coverage and dates</a>
   </div>
 </section>
 
-<section class="panel" id="panel-how" role="tabpanel" aria-labelledby="tab-how" tabindex="0">
-  <div class="card workflow-intro">
-    <h2>How a disclosure becomes a reviewed relationship</h2>
-    <p>Suppliers can finance the same customers that buy their chips or cloud capacity. Following both
-      payments helps analysts understand how much reported demand depends on supplier financing,
-      and where a funding shortfall could affect purchases.</p>
-    <p>The deal agent finds evidence in public disclosures and proposes typed relationships. A person
-      confirms the terms before any proposal can affect the published exposure or stress results.</p>
-    <div class="guide-links">
-      <a href="guide/walkthrough.html">Walk through the dashboard</a>
-      <a href="guide/trace.html">Read the recorded model responses</a>
-      <a href="guide/development.html">See the benchmark</a>
-    </div>
-  </div>
+<section class="panel" id="panel-evidence" aria-label="Deal evidence">
   <div class="card">
-    <h3>Follow one local model run</h3>
-    <p class="lede">Microsoft → OpenAI · July 22, 2019 · Qwen 2.5 7B, prompt v1</p>
-    <blockquote>“Microsoft is investing $1 billion in OpenAI”</blockquote>
-    <p><a href="https://openai.com/index/microsoft-invests-in-and-partners-with-openai/">Open the source disclosure</a></p>
-    <ol class="workflow-steps">
-      <li><details open><summary>Ingest and prepare the source <span>Python</span></summary>
-        <p>The agent stores source metadata and hashes the text. Long documents use overlapping
-          chunks so a payment amount and its context can travel together. Successful chunks are
-          checkpointed in SQLite. This short release fits in one chunk.</p></details></li>
-      <li><details><summary>Decide whether the passage contains a deal <span>Python + local model</span></summary>
-        <p>The keyword and entity filter admitted the passage. Qwen then returned a structured
-          relevance decision identifying the investment. Irrelevant passages stop before extraction.</p></details></li>
-      <li><details><summary>Propose a directed relationship <span>Local model + schema</span></summary>
-        <p>Qwen returned Microsoft as payer, OpenAI as recipient, equity investment as the instrument,
-          and $1 billion as the amount, with a source quote. Pydantic enforces the response schema.
-          The economic interpretation remains provisional.</p></details></li>
-      <li><details><summary>Check evidence and attempt one repair <span>Python + local model</span></summary>
-        <p>The quote, entities, and URL passed. The numeric value was $1 billion, but the model
-          wrote “one billion” in a field that must match the wording in the quote. Qwen repeated the
-          mismatch on repair. Both attempts are in the trace.</p></details></li>
-      <li><details><summary>Reconcile against existing records <span>Python</span></summary>
-        <p>The recorded classification was <strong>NEW</strong>. The matcher uses the directed pair,
-          instrument, source, date, and amount. It also returned related records for inspection.
-          Microsoft subsequently disclosed $13 billion in total funding commitments, so treating
-          the earlier $1 billion as incremental could double count it.</p>
-        <p><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm">Open the later SEC filing</a></p></details></li>
-      <li><details><summary>Review the evidence and decide <span>Human review</span></summary>
-        <p>The reviewer can correct or reject the proposal. Approval requires a successful evidence
-          recheck, documented terms and a decision about whether to create or update a ledger
-          row. The recorded proposal remains <strong>pending</strong> and contributes $0.</p>
-        <p><a href="#news" data-panel="news" data-recorded>Inspect the recorded review item</a></p></details></li>
-      <li><details><summary>Apply approved changes and rebuild <span>Reviewed ledger + Python</span></summary>
-        <p>Approval exports reviewed terms. Applying the export records an audited ledger change.
-          The publication job recomputes the exposure estimates and stress scenarios from that
-          ledger. Change a stress assumption to see how the same data produces a different
-          scenario result.</p>
-        <p><a href="#stress" data-panel="stress">Open the stress lab</a> ·
-          <a href="#method" data-panel="method">Read the exposure methodology</a></p></details></li>
-    </ol>
-  </div>
-  <div class="card">
-    <h3>Run the same workflow locally</h3>
-    <p>After installing the project dependencies, use <code>make demo</code> to replay the three
-      recorded Qwen calls in a temporary queue. Use <code>make explain ID=a_81cddd0804260229a87a</code>
-      for the full trace. To run your own model or prompt comparison, use the repository guide.</p>
-    <p><a href="https://github.com/davidgold00/round-trip/blob/main/docs/04-deal-agent.md">Read the implementation guide</a></p>
+    <div id="dealSelector" class="deal-selector" aria-label="Featured deals"></div>
+    <div id="dealTrace"></div>
   </div>
 </section>
+
+<section class="panel" id="panel-how" aria-label="AI workflow">
+  <div class="card workflow-intro">
+    <p class="snapshot">Recorded replay · Qwen 2.5 7B Instruct · Prompt v1</p>
+    <h1>How the agent handled Microsoft’s $1B OpenAI disclosure</h1>
+    <div id="recordedAgentItem"></div>
+    <ol class="review-steps">
+      <li><strong>Proposal.</strong> Microsoft → OpenAI, $1 billion, equity investment, sourced to OpenAI’s July 22, 2019 disclosure.</li>
+      <li><strong>Evidence check and repair.</strong> The amount field said “one billion” while the quote said “$1 billion”. The numeric value matched. Both the first check and the single repair failed on the same text mismatch.</li>
+      <li><strong>Reconciliation.</strong> The recorded matcher returned NEW and surfaced <a href="#ledger/microsoft__openai__equity_investment__20251029">the related Microsoft filing</a>. It later reported $13B in total funding commitments. Adding the 2019 announcement on top could count the same investment twice.</li>
+      <li><strong>Review decision.</strong> The example stayed pending in its temporary queue. A reviewer must fix the evidence field and resolve the cumulative accounting before approval.</li>
+    </ol>
+    <p class="replay-outcome">Pending review <strong>$0 published impact</strong></p>
+    <p><a href="guide/trace.html">Read the saved model responses and checks</a></p>
+  </div>
+  <div class="card">
+    <h2>Development scorecard</h2>
+    <p>Fifteen saved passages, ten expected edges. Qwen 2.5 7B Instruct used prompt v1. Rules used the same passages.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th scope="col">Extractor</th><th scope="col" class="num">Correct proposals</th><th scope="col" class="num">Expected edges recovered</th></tr></thead>
+      <tbody><tr><th scope="row">Qwen</th><td class="num">3 of 9</td><td class="num">3 of 10</td></tr>
+      <tr><th scope="row">Rules</th><td class="num">1 of 12</td><td class="num">1 of 10</td></tr></tbody>
+    </table></div>
+    <p>Qwen passed the deterministic quote, amount, entity and source URL checks on 8 of 9 proposals. Edge matching requires the expected payer, recipient and instrument. Amount accuracy is scored separately on matched edges, including the published numeric tolerance. Review still has to distinguish drawdowns, ceilings, amendments and cumulative amounts.</p>
+    <p><a href="guide/development.html">Read the 15-passage evaluation and replay commands</a> · <a href="https://github.com/davidgold00/round-trip/blob/main/eval/RESULTS-october-disclosures.md">See the separate full-disclosure check</a></p>
+  </div>
+  <div class="card">
+    <h2>Review and publication</h2>
+    <p>Approval exports reviewed terms. Applying the export records the ledger change. Publication rebuilds the dashboard from the reviewed ledger. The current queue stays local and is available with <code>python -m deal_agent inbox</code>.</p>
+    <p><a href="https://github.com/davidgold00/round-trip/blob/main/docs/04-deal-agent.md">Agent implementation and review guide</a> · <a href="#news">Supporting news and review context</a></p>
+  </div>
+</section>
+
 
 <!-- ================= GRAPH ================= -->
-<section class="panel" id="panel-graph" role="tabpanel" aria-labelledby="tab-graph">
+<section class="panel" id="panel-graph" aria-label="Graph">
   <div class="card">
-    <h2>Money flow</h2>
-    <p class="lede">Arrows point the way the money goes: funder to recipient, and
-      buyer to seller. A round trip is therefore a loop. Thickness is dollars on
-      the CENTRAL weighting. Dashed means conditional or a letter of intent.
-      Click any edge for its quote and source.</p>
+    <h1>Money flow</h1>
+    <div id="featuredLoop"></div>
+  </div>
+  <details class="card" id="fullNetwork">
+    <summary>Explore the full network</summary>
+    <p class="lede">Arrows show the direction of investment, financing or purchase commitments.
+      Thickness represents model-weighted dollars. Dashed lines mark conditional evidence.
+      Select a link to open its disclosure.</p>
     <div class="controls">
       <div class="control">
         <label>Evidence tiers</label>
@@ -166,6 +119,14 @@
       <div class="control">
         <label>Edge families</label>
         <div class="btnrow" id="familyToggles"></div>
+      </div>
+      <div class="control">
+        <label for="graphStatus">Status</label>
+        <select id="graphStatus"><option value="">All statuses</option></select>
+      </div>
+      <div class="control">
+        <label for="graphInstrument">Instrument</label>
+        <select id="graphInstrument"><option value="">All instruments</option></select>
       </div>
       <div class="control">
         <label>View</label>
@@ -179,24 +140,24 @@
         <span class="note">Drawn hairline. Real agreements, no dollar figure.</span>
       </div>
     </div>
-    <svg id="graph" role="group" aria-label="Directed graph of funding and demand edges"></svg>
+    <svg id="networkGraph" role="group" aria-label="Directed graph of funding and demand edges"></svg>
     <div class="legend" id="graphLegend"></div>
     <div id="edgeDetail" style="margin-top:14px"></div>
-  </div>
+  </details>
 </section>
 
 <!-- ================= SUPPLIERS ================= -->
-<section class="panel" id="panel-suppliers" role="tabpanel" aria-labelledby="tab-suppliers">
-  <div class="grid3" id="supplierCards"></div>
+<section class="panel" id="panel-suppliers" aria-label="Suppliers">
+  <div class="card"><h1>Suppliers</h1><div id="supplierCards"></div></div>
 </section>
 
 <!-- ================= CYCLES ================= -->
-<section class="panel" id="panel-cycles" role="tabpanel" aria-labelledby="tab-cycles">
+<section class="panel" id="panel-cycles" aria-label="Cycles">
   <div class="card">
     <h2>Circular loops</h2>
-    <p class="lede">Enumerated with Johnson's algorithm up to length
-      <span id="cycLen"></span>. The bottleneck is the narrowest leg, which is the
-      most that can actually circulate around the loop.</p>
+    <p class="lede">The graph search finds loops of up to <span id="cycLen"></span> relationships.
+      Each loop can combine different accounting bases and conditional commitments.
+      Its smallest weighted commitment is a property of the graph.</p>
     <div id="cyclesList"></div>
   </div>
   <div class="card">
@@ -211,99 +172,71 @@
   </div>
 </section>
 
-<!-- ================= STRESS ================= -->
-<section class="panel" id="panel-stress" role="tabpanel" aria-labelledby="tab-stress">
-  <div class="card">
-    <h2>Stress lab</h2>
-    <p class="lede">Choose a funding shock and vary how much of it reaches suppliers. The modeled result is the share of backlog at risk.</p>
-    <div class="controls">
-      <div class="control" style="flex:1 1 100%">
-        <label>Scenario preset</label>
-        <div class="btnrow" id="scenarioBtns"></div>
-      </div>
+<section class="panel" id="panel-stress" aria-label="Stress test">
+  <div class="card stress-main">
+    <h1>What happens when lab funding falls?</h1>
+    <p class="lede" id="stressScenario"></p>
+    <p id="stressShockNote"></p>
+    <div class="control stress-range">
+      <label for="sPass">How much of the funding shortfall cuts purchases <output id="oPass" for="sPass"></output></label>
+      <input type="range" id="sPass" min="0" max="100" step="1" value="60">
     </div>
+    <p class="note" id="firstRound"></p>
+    <div id="stressComparison" class="stress-comparison" aria-live="polite"></div>
+    <button class="btn" id="resetStress" type="button">Reset to starting assumptions</button>
+  </div>
+  <details class="card" id="stressAdvanced">
+    <summary>Advanced settings and model comparisons</summary>
     <div class="controls">
+      <div class="control stress-presets"><span>Scenario preset</span><div class="btnrow" id="scenarioBtns"></div></div>
       <div class="control">
         <label for="sShock">Funding shock <output id="oShock"></output></label>
-        <input type="range" id="sShock" min="0" max="100" step="5" value="50">
+        <input type="range" id="sShock" min="0" max="100" step="1" value="50">
       </div>
       <div class="control">
-        <label for="sPass">Pass-through <output id="oPass"></output></label>
-        <input type="range" id="sPass" min="0" max="100" step="5" value="60">
+        <label for="sCap">Financing feedback strength <output id="oCap"></output></label>
+        <input type="range" id="sCap" min="0" max="100" step="1" value="50">
       </div>
       <div class="control">
-        <label for="sCap">Capacity to invest <output id="oCap"></output></label>
-        <input type="range" id="sCap" min="0" max="100" step="5" value="50">
+        <label for="sLoi">Letter-of-intent weight <output id="oLoi"></output></label>
+        <input type="range" id="sLoi" min="0" max="100" step="1" value="25">
       </div>
       <div class="control">
-        <label for="sLoi">LOI weight <output id="oLoi"></output></label>
-        <input type="range" id="sLoi" min="0" max="100" step="5" value="25">
+        <label for="sCond">Conditional funding and purchase weight <output id="oCond"></output></label>
+        <input type="range" id="sCond" min="0" max="100" step="1" value="50">
       </div>
       <div class="control">
-        <label for="sCond">Conditional weight <output id="oCond"></output></label>
-        <input type="range" id="sCond" min="0" max="100" step="5" value="50">
-      </div>
-      <div class="control">
-        <label for="sBound">Attribution bound</label>
+        <label for="sBound">Demand, funding and backlog inputs</label>
         <select id="sBound">
-          <option value="low">LOWER</option>
-          <option value="central" selected>CENTRAL</option>
-          <option value="high">UPPER</option>
+          <option value="low">Direct funding inputs</option>
+          <option value="central" selected>Proportional attribution inputs</option>
+          <option value="high">Funding-linked demand inputs</option>
         </select>
       </div>
     </div>
-    <p class="scenario-compare" id="stressComparison" aria-live="polite"></p>
+    <h2>Live model comparison</h2>
+    <p class="note">Cascade cuts purchases after funding losses and feeds the resulting supplier shortfalls back into financing. Eisenberg–Noe clears modeled obligations against documented funding resources. Its net estimate subtracts a no-shock run on the same inputs. DebtRank propagates distress once per node using modeled exposures.</p>
     <div class="tiles" id="stressTiles"></div>
-    <div style="margin-top:16px"><div id="stressChart"></div></div>
+    <div id="stressChart"></div>
     <div class="legend" id="stressLegend"></div>
-    <p class="note" id="stressShockNote"></p>
-    <div id="parityNote" class="warn"></div>
-  </div>
-
-  <div class="grid2">
-    <div class="card">
-      <h2>Monte Carlo</h2>
-      <p class="lede">Precomputed in Python over <span id="mcDraws"></span> draws of
-        pass-through, capacity to invest, LOI weight, conditional weight and the
-        attribution bound. Bars span the 10th to 90th percentile; the dot is the
-        median.</p>
-      <div id="mcChart"></div>
+    <h2>Precomputed sensitivity</h2>
+    <p>The charts below use the default 50% funding shock to OpenAI and Anthropic. Monte Carlo shows results under <span id="mcDraws"></span> sampled assumptions. The next chart varies one input at a time.</p>
+    <div class="grid2">
+      <div><h3>Sampled outcomes</h3><div id="mcChart"></div></div>
+      <div><h3>Effect of changing one assumption</h3><div id="tornadoChart"></div><div class="note" id="tornadoNote"></div></div>
     </div>
-    <div class="card">
-      <h2>What drives the answer</h2>
-      <p class="lede">One parameter at a time, swung across its configured range.
-        Longer bar means the result depends more on that assumption.</p>
-      <div id="tornadoChart"></div>
-      <div class="warn" id="tornadoNote"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Second and third methods</h2>
-    <p class="lede">The cascade is cross-checked against Eisenberg-Noe clearing and
-      DebtRank. Where they disagree is shown, not reconciled away.</p>
-    <div class="tablewrap"><table id="methodTable"></table></div>
-    <div class="warn" id="baselineNote"></div>
-  </div>
+    <details><summary>Precomputed presets</summary>
+      <div class="tablewrap"><table id="methodTable"></table></div>
+    </details>
+  </details>
 </section>
 
 <!-- ================= NEWS ================= -->
-<section class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news">
-  <div class="card" id="pendingAgentPanel">
-    <h2>Pending review</h2>
-    <p class="lede" id="pendingAgentCount" aria-live="polite">Loading pending candidates&hellip;</p>
-    <div id="pendingAgentItems"></div>
-    <p class="note" id="pendingAgentNote"></p>
-    <details id="recordedExample"><summary>Recorded example · Microsoft → OpenAI</summary>
-      <div id="recordedAgentItem"></div>
-    </details>
-  </div>
+<section class="panel" id="panel-news" aria-label="News">
   <div class="card">
-    <h2>Candidate edge review queue</h2>
-    <p class="lede">Flagged items are <strong>unverified</strong>. They are never
-      counted in any metric until a reviewer promotes them with a verbatim quote
-      through the review command line.</p>
-    <div class="tablewrap"><table id="queueTable"></table></div>
+    <h1>Research news</h1>
+    <p>Source-monitoring leads are separate from published ledger evidence. Open the local review inbox with <code>python -m deal_agent inbox</code>.</p>
+    <p><a href="#how">Back to the recorded replay</a></p>
   </div>
   <div class="card">
     <h2>Financing events timeline</h2>
@@ -327,10 +260,10 @@
 </section>
 
 <!-- ================= LEDGER ================= -->
-<section class="panel" id="panel-ledger" role="tabpanel" aria-labelledby="tab-ledger">
+<section class="panel" id="panel-ledger" aria-label="Ledger">
   <div class="card">
     <h2>Ledger explorer</h2>
-    <p class="lede">Every edge behind every number. Click a column heading to sort.</p>
+    <p class="lede">Search reviewed disclosures, sort by column and open any row for its source and inclusion decision.</p>
     <div class="controls">
       <div class="control"><label for="ledSearch">Search</label>
         <input type="search" id="ledSearch" placeholder="node, type, quote, accession"></div>
@@ -341,8 +274,10 @@
       <div class="control"><label for="ledFamily">Family</label>
         <select id="ledFamily"><option value="">All</option></select></div>
     </div>
-    <p class="note" id="ledCount"></p>
-    <div class="tablewrap"><table id="ledgerTable"></table></div>
+    <p class="note" id="ledCount" role="status"></p>
+    <p class="note ledger-scroll-hint">Swipe or scroll horizontally to see all columns.</p>
+    <div id="ledgerDetail" hidden></div>
+    <div class="tablewrap ledger-scroll" tabindex="0" role="region" aria-label="Scrollable ledger"><table id="ledgerTable"></table></div>
   </div>
   <div class="card">
     <h2>Backlog denominators</h2>
@@ -355,73 +290,27 @@
   </div>
 </section>
 
-<!-- ================= METHOD ================= -->
-<section class="panel" id="panel-method" role="tabpanel" aria-labelledby="tab-method">
+<section class="panel" id="panel-method" aria-label="Methodology and history">
   <div class="card">
-    <h2>Exposure methodology</h2>
-    <h3>What is being measured</h3>
-    <p>The question is narrow on purpose. For each seller of AI infrastructure,
-      what share of its own disclosed backlog is owed by a customer whose funding
-      traces back to that same seller? Not "is there a bubble", not "is the
-      backlog real". Just: how much of the promise to pay was financed by the
-      party being paid.</p>
-    <h3>The headline formula</h3>
-    <p class="mono">RTE(i) = sum over customers j of D[i,j] &times; Provenance(i&rarr;j)</p>
-    <p><strong>D[i,j]</strong> is the share of seller i's disclosed backlog that
-      customer j has committed. The denominator is i's own disclosed figure, in a
-      fixed preference order: tagged remaining performance obligations, then a
-      quoted contracted-backlog number, then trailing revenue. Nothing is inferred.</p>
-    <p><strong>Provenance(i&rarr;j)</strong> is how much of j's funding came from i,
-      on three readings:</p>
-    <ul class="tight">
-      <li><strong>LOWER</strong>: dollars i demonstrably handed j, divided by what
-        j promised to pay i, capped at 1. Direct edges only. No multi-hop.</li>
-      <li><strong>CENTRAL</strong>: i's share of j's <em>documented</em> external
-        funding, with funding that reaches j through intermediaries traced back
-        and discounted one factor of <span class="mono">alpha</span> per hop.</li>
-      <li><strong>UPPER</strong>: if i funded j at all under T1 or T2 evidence,
-        the whole of j's commitment to i counts. This answers a different
-        question: how much backlog sits with customers who are not
-        funding-independent of the seller.</li>
-    </ul>
-    <h3>Why bounds instead of a number</h3>
-    <p>Because the denominator is unknowable. OpenAI, Anthropic and xAI file
-      nothing, so their total external funding is only ever a documented subset.
-      A single point estimate of "i's share of j's funding" would silently assume
-      the documented subset is the whole, which inflates every supplier's share.
-      LOWER and UPPER bracket that ignorance instead of hiding it.</p>
-    <h3>Evidence tiers</h3>
-    <p>T1 is an SEC filing, T2 a company release or investor relations page, T3 a
-      media report, T4 unverified. <strong>The headline admits T1 and T2 only.</strong>
-      T3 appears in a labelled sensitivity view. T4 never enters the ledger at
-      all; the review command refuses it. Every row carries a source link, a
-      verbatim quote under 25 words, and an accession number if it is T1.</p>
-    <h3>Binding versus not</h3>
-    <p>Status is one of definitive, conditional, non-binding letter of intent,
-      announced, or reported. Each carries an explicit weight per bound, set in
-      configuration before any result was computed, and varied in the stress lab.
-      A letter of intent is never counted at full weight by default.</p>
-    <h3>Direction convention</h3>
-    <p>Money-flow. An arrow starts at whoever pays. Funding edges run funder to
-      recipient; purchase and capacity edges run buyer to seller. A round trip is
-      therefore a two-cycle, which is asserted in the test suite.</p>
-    <h3>Limitations, plainly</h3>
-    <div id="limitations"></div>
-    <h3>What would change my mind</h3>
-    <div id="changeMyMind"></div>
-    <h3>Pre-registration</h3>
-    <p>Every definition above was written into <span class="mono">DECISIONS.md</span>
-      before any number was computed, and is amended only by a dated entry that
-      says why. Two implementation bugs were found and fixed after
-      pre-registration, both logged: a multi-hop double-count caught by a toy
-      graph whose answer is 50% by hand, and the direction of the bound-correct
-      denominator.</p>
-    <p>This is analysis, not investment advice. There are no price targets and no
-      recommendations here.</p>
+    <h1>Methodology and history</h1>
+    <p>The proportional estimate multiplies weighted buyer purchase commitments by the supplier’s share of documented buyer funding. The model caps each buyer’s demand at the supplier’s backlog and caps total attribution at that backlog. Indirect funding paths receive a 0.85 discount for each extra hop, up to six hops.</p>
+    <p>Coverage sums each supplier’s weighted, capped named demand and divides by the same total backlog used for proportional attribution. Where buyer-specific remaining obligations are unavailable, weighted contract values serve as proxies. See the audit for the effect of alternative assumptions.</p>
+    <p>SEC filings and issuer disclosures qualify for the headline. Dates reflect when evidence became public. Later lifecycle observations replace the earlier version of the same amount.</p>
+    <p><a href="guide/audit.html">Read the evidence bridge and sensitivities</a> · <a href="#suppliers">Inspect the eight denominators</a></p>
+    <h2>Status weights</h2>
+    <p>These are modeling assumptions. Direct funding uses the low amount, proportional attribution takes the midpoint and funding-linked demand uses the high amount.</p>
+    <div class="tablewrap"><table id="paramTable"></table></div>
   </div>
   <div class="card">
-    <h2>Parameters in force</h2>
-    <div class="tablewrap"><table id="paramTable"></table></div>
+    <h2>Reconstructed disclosure history</h2>
+    <p>Each point uses evidence public by its date. New disclosures and supplier denominators change the series. Select a point to see its denominator and supplier count.</p>
+    <div id="historyChart"></div>
+    <div class="note" id="historyNote"></div>
+  </div>
+  <div class="card">
+    <h2>Coverage by supplier</h2>
+    <div id="coverageChart"></div>
+    <div id="coverageNote" class="warn"></div>
   </div>
 </section>
 

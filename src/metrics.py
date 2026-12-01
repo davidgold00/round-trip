@@ -25,6 +25,8 @@ SITE_DATA = ROOT / "site" / "data"
 
 BOUNDS = ("low", "central", "high")
 BOUND_LABEL = {"low": "LOWER", "central": "CENTRAL", "high": "UPPER"}
+READING_NAME = {"low": "Direct funding", "central": "Proportional attribution",
+                "high": "Funding-linked demand"}
 
 NON_FILERS = {n for n, v in SEED.items() if not v[2]}
 
@@ -104,7 +106,7 @@ class MetricResult:
     warnings: list[str] = field(default_factory=list)
     convergence: dict = field(default_factory=dict)
     network: pd.DataFrame | None = None
-    central_demand: pd.DataFrame | None = None
+    demand: dict[str, pd.DataFrame] = field(default_factory=dict)
     central_funding: pd.DataFrame | None = None
 
 
@@ -165,8 +167,8 @@ def dependency_matrix(C: pd.DataFrame, backlog: pd.DataFrame, bound: str,
         if total > 1.0 + 1e-9:
             warnings.append(
                 f"{i}: ledger demand edges ({fmt_usd(float(C[i].sum()))}) exceed "
-                f"disclosed backlog ({fmt_usd(denom)}) on the {BOUND_LABEL[bound]} "
-                f"bound, share sum {total:.2f}. Not rescaled (DECISIONS P2).")
+                f"disclosed backlog ({fmt_usd(denom)}) for {READING_NAME[bound]}, "
+                f"share {total:.1%} before caps.")
         D.loc[i, :] = row.clip(upper=1.0).values
     return D
 
@@ -444,6 +446,7 @@ def compute(edges: pd.DataFrame | None = None,
 
     for b in BOUNDS:
         C = demand_matrix(e, nodes, b, cfg)
+        res.demand[b] = C
         Fm = funding_matrix(e, nodes, b, cfg)
         S = share_matrix(Fm)
         P, conv = multihop(S, float(cfg["multihop"]["alpha"]),
@@ -462,7 +465,7 @@ def compute(edges: pd.DataFrame | None = None,
             rte.rename(columns={f"rte_{b}": "rte"}), bl, b)
         if b == "central":
             res.network = network_financed_share(D, link_matrix(e, nodes), P, bl, cfg)
-            res.central_demand, res.central_funding = C, Fm
+            res.central_funding = Fm
 
     res.warnings = sorted(set(res.warnings))
     return res
@@ -482,14 +485,17 @@ def to_json(res: MetricResult, edges: pd.DataFrame, cfg: dict) -> dict:
         tops = []
         contrib = r.get("contrib_central") or {}
         denom = (float(b.get("backlog_low", 0)) + float(b.get("backlog_high", 0))) / 2
-        raw_demand = float(res.central_demand[i].sum())
+        denominators = {"low": b.get("backlog_high", 0), "central": denom,
+                        "high": b.get("backlog_low", 0)}
+        raw_coverage = {key: float(res.demand[key][i].sum()) / value if value else None
+                        for key, value in denominators.items()}
         attributed = denom * float(r.get("rte_central", 0))
         uncapped_attributed = denom * sum(v["rte"] for v in contrib.values())
         scale = attributed / uncapped_attributed if uncapped_attributed else 0
         for j, v in sorted(contrib.items(), key=lambda kv: -kv[1]["D"]):
             tops.append({"customer": j, "D": v["D"], "provenance": v["prov"],
                          "rte": v["rte"], "is_private": j in NON_FILERS,
-                         "weighted_purchase": float(res.central_demand.loc[j, i]),
+                         "weighted_purchase": float(res.demand["central"].loc[j, i]),
                          "backlog_used": v["D"] * denom,
                          "attributed_usd": v["rte"] * denom * scale})
         suppliers.append({
@@ -509,7 +515,8 @@ def to_json(res: MetricResult, edges: pd.DataFrame, cfg: dict) -> dict:
             "backlog_flag": b.get("flag", ""),
             "backlog_central": denom,
             "attributed_usd": attributed,
-            "coverage_before_caps": raw_demand / denom if denom else None,
+            "coverage_before_caps": raw_coverage["central"],
+            "coverage_before_caps_by_reading": raw_coverage,
             "confidence": b.get("confidence", ""),
             "top_counterparties": tops,
         })

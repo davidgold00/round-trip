@@ -19,7 +19,7 @@ def test_demo_and_explanation_offline(tmp_path):
                               capture_output=True,text=True,timeout=120).stdout
     output = make("demo")
     assert example["candidate_id"] in output and "Published ledger changes: 0" in output
-    assert example["candidate_id"] in output and "Review & news > Recorded example" in output
+    assert "AI workflow > Recorded replay" in output
     story = make("explain", "ID="+example["candidate_id"])
     assert f"Raw {example['model']} extract response:" in story
     assert "Human review: pending" in story and "USD_amount:" in story

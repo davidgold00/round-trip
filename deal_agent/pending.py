@@ -70,7 +70,7 @@ def snapshot(cfg, limit=5):
 
 
 def export(cfg, directory=None):
-    directory = Path(directory) if directory else cfg["_root"] / "site/data"
+    directory = Path(directory) if directory else cfg["_root"] / "data/deal_agent"
     payload = snapshot(cfg)
     atomic_write(directory / "pending_agent.json", json.dumps(payload, indent=2) + "\n")
     return payload

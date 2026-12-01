@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 from .ledger import (BACKLOG_FIELDS, EDGE_FIELDS, EDGE_TYPES, STATUSES, TIERS,
-                     BASES, load_edges, validate, write_edges)
+                     BASES, OBSERVATION_FIELDS, load_edges, validate, write_edges)
 from .util import ROOT, edge_id, get_logger
 
 LOG = get_logger("review")
@@ -101,14 +101,15 @@ def updated_edges(row: dict):
                                  row["edge_type"], row["as_of_date"])
     check_row(row)
     df = load_edges()
+    fields = EDGE_FIELDS + [key for key in OBSERVATION_FIELDS if key in row]
     existing = set(df["edge_id"]) if len(df) else set()
     if row["edge_id"] in existing:
         LOG.info("edge %s already present, updating in place", row["edge_id"])
-        for k in EDGE_FIELDS:
+        for k in fields:
             df.loc[df.edge_id == row["edge_id"], k] = row[k]
     else:
         import pandas as pd
-        df = pd.concat([df, pd.DataFrame([{k: row[k] for k in EDGE_FIELDS}])],
+        df = pd.concat([df, pd.DataFrame([{k: row[k] for k in fields}])],
                        ignore_index=True)
     return df
 
@@ -127,8 +128,11 @@ def append_backlog(row: dict) -> None:
     if BACKLOG.exists():
         with open(BACKLOG) as fh:
             rows = list(csv.DictReader(fh))
-    key = (row["node"], row["as_of_date"], row["metric"])
-    rows = [r for r in rows if (r["node"], r["as_of_date"], r["metric"]) != key]
+    def observation_key(item):
+        return (item["node"], item["as_of_date"], item["metric"],
+                item.get("disclosed_date") or item["as_of_date"])
+    key = observation_key(row)
+    rows = [r for r in rows if observation_key(r) != key]
     rows.append({k: row.get(k, "") for k in BACKLOG_FIELDS})
     rows.sort(key=lambda r: (r["node"], r["as_of_date"], r["metric"]))
     with open(BACKLOG, "w", newline="") as fh:

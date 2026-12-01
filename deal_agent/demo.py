@@ -44,7 +44,8 @@ def demo():
         agent = cfg["deal_agent"]
         agent.update(model=example["model"], prompt_version=example["prompt_version"],
                      state_db=str(work/"queue.sqlite3"), raw_dir=str(work/"raw"),
-                     trace_dir=str(work/"traces"))
+                     trace_dir=str(work/"traces"),
+                     graph_file="ledger/snapshots/edges_20261006.csv")
         trace = DemoTrace(path_for(cfg,"trace_dir"), agent["model"])
         store = Store(path_for(cfg,"state_db"))
         try:
@@ -73,7 +74,7 @@ def demo():
             print(f"Pending candidate {row['id']}: {row['deal']['source_entity']} to {row['deal']['target_entity']}.")
             print("Review status: pending in the temporary queue. Published ledger changes: 0.")
             print(f"Follow the saved decision trail: make explain ID={row['id']}")
-            print("Dashboard location: Review & news > Recorded example. The demo queue is temporary.")
+            print("Dashboard location: AI workflow > Recorded replay. The demo queue is temporary.")
             return story
         finally:
             store.close()

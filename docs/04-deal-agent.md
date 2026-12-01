@@ -197,4 +197,4 @@ families and browser/Python stress parity are preserved.
 4. A reopened approval becomes ineligible until the next decision. Read the latest state with `current_examples`.
 5. Frozen test URLs, source hashes and exact evidence quotes are excluded. Eligible examples can be curated for future development runs.
 
-SQLite keeps chunk checkpoints by document. Retain the local state directory when updating the branch. For a new configuration, benchmark in the isolated evaluator. The read-only News panel shows recent proposals after `python -m deal_agent export-pending`. For offline replay use `make demo`. [Evaluation and recordings](05-evaluation.md).
+SQLite keeps chunk checkpoints by document. Retain the local state directory when updating the branch. For a new configuration, benchmark in the isolated evaluator. Use `python -m deal_agent inbox` for current proposals, or `python -m deal_agent export-pending` to write a local snapshot in the ignored agent directory. For offline replay use `make demo`. [Evaluation and recordings](05-evaluation.md).

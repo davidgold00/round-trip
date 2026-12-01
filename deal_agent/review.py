@@ -144,7 +144,7 @@ class Review:
     def show(self, row):
         checked, rec = self.current_check(row)
         from .pending import amount_reading
-        from .verify import instrument_advisory
+        from .verify import accounting_advisories, instrument_advisory
 
         deal = row["deal"]
         print(f"{row['id']}  {deal['source_entity']} → {deal['target_entity']}  ({deal['deal_type']})")
@@ -152,6 +152,9 @@ class Review:
         print("Proposed evidence:", deal["evidence_quote"])
         if advisory := instrument_advisory(deal):
             print("Instrument review:", advisory)
+        print("Payment direction review: confirm who pays and who receives the amount in the quote.")
+        for advisory in accounting_advisories(deal):
+            print("Amount basis review:", advisory)
         print("Source:", deal["source_url"])
         print("Verification:", "passed" if checked["passed"] else "failed")
         for failure in checked["errors"]:
@@ -159,6 +162,8 @@ class Review:
         print("Reconciliation:", rec["classification"], "|", rec["reason"])
         if rec.get("match_id"):
             print("Compare with:", rec.get("match_queue", "record"), rec["match_id"])
+        if rec.get("related_ids"):
+            print("Related records:", ", ".join(rec["related_ids"]))
         print("Record:", encode({**row, "current_verification": checked, "current_reconcile": rec}))
 
     def audit(self, candidate_id, action, payload, state="applied"):
@@ -304,6 +309,11 @@ class Review:
                 raise ValueError(
                     f"No graph edge {target_edge}; pending candidates are not published edges"
                 )
+            if previous and previous.get("observation_group"):
+                raise ValueError(
+                    "This edge belongs to a dated lifecycle. Add a reviewed observation "
+                    "with disclosure date and group through the ledger review path."
+                )
             if previous and (previous["source_node"], previous["target_node"]) != (
                 checked["source_node"],
                 checked["target_node"],
@@ -332,6 +342,7 @@ class Review:
                     )
                 ),
                 as_of_date=deal["announced_date"],
+                disclosed_date=meta.get("published_date") or deal["announced_date"],
                 source_node=checked["source_node"],
                 target_node=checked["target_node"],
                 edge_type=mapped,
@@ -384,9 +395,10 @@ class Review:
             before = self.graph.read_bytes()
             import yaml
 
-            # Export only the established fields consumed by src.review.batch.
-            # Rich extraction metadata and before/after review remain in the audit.
-            approved = {key: exported[key] for key in EDGE_FIELDS}
+            # Keep source publication dates in the ledger. Extraction details
+            # and the reviewer identity remain available in the local audit.
+            approved = {key: exported[key] for key in [*EDGE_FIELDS, "disclosed_date"]}
+            approved["notes"] = reason
             revision = len(self.store.rows("SELECT id FROM audit WHERE candidate_id=? AND action IN ('approve','update')", (candidate_id,))) + 1
             promotion_path = path_for(self.cfg, "state_db").parent / "promotions" / f"{candidate_id}-r{revision}.yaml"
             metadata = {

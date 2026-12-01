@@ -675,7 +675,8 @@ def run(skip_network: bool = False) -> dict:
             "in any metric until promoted with a source quote."),
     }
     (ROOT / "outputs" / "news.json").write_text(json.dumps(payload, indent=2, default=str))
-    (SITE_DATA / "news.json").write_text(json.dumps(payload, default=str))
+    public = {key: value for key, value in payload.items() if key != "review_queue"}
+    (SITE_DATA / "news.json").write_text(json.dumps(public, default=str))
     LOG.info("tagger=%s  total=%d flagged=%d", tagger.mode, len(allitems), len(flagged))
     return payload["counts"] | {"tagger": tagger.mode}
 

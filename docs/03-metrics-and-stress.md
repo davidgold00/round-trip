@@ -1,138 +1,31 @@
 # Metrics and stress
 
-## Refresh and stress
+The October 5, 2026 vintage uses reviewed SEC filings and company disclosures. The [financial audit](FINANCIAL_AUDIT.md) gives source sections, reconciles the four material pairs and bridges to the original release.
 
-```mermaid
-flowchart TD
-    S["Fetch, extract and tag"] --> C["Pending candidates"]
-    L["Reviewed ledger and backlog"] --> M["Exposure and coverage"]
-    L --> T["Cascade, scenarios and sensitivity"]
-    M --> E["Export dashboard data"]
-    T --> E
-    E --> H["Snapshot and changelog"]
-```
+## Attribution
 
-## Normalisation
+Funding runs from investor or finance provider to the recipient. Purchases run from the buyer to the seller. To calculate proportional attribution, convert each purchase amount to total contract value when needed, use the midpoint of a range and multiply by its status weight. Cap weighted buyer demand at the supplier’s chosen backlog denominator. Multiply those dollars by the supplier’s share of that buyer’s weighted documented funding. Discount indirect funding terms by 0.85 per extra hop for up to six hops and cap provenance at one. Cap the sum of attributed dollars at the supplier’s denominator. Sum supplier dollars and divide by the sum of denominators.
 
-Every amount is carried as a `[low, high]` pair; a single disclosed figure is
-stored with low equal to high. Amounts are normalised to total contract value,
-because disclosed remaining performance obligations and announced deal headlines
-are both multi-year totals. A per-year amount is multiplied by its term, or by
-the configured default of five years when the term is not disclosed, and the row
-is flagged.
+Status weights are assumptions in [config.yaml](../config.yaml). The central weights are 1.00 for definitive and disclosed committed funding, 0.50 for conditional, 0.25 for nonbinding letters of intent, 0.60 for announced and 0.25 for media-reported amounts. The last status applies in the approved tier sensitivity where relevant. Committed funding and verified disbursement appear separately in the ledger. The issuer's contract value serves as a demand proxy where remaining buyer RPO is unavailable. Funding shares depend on which documented amounts are public, nonoverlapping and eligible.
 
-Each edge is multiplied by a status weight before entering any metric. The
-weights were set before any result was computed and are varied in the stress lab.
-A non-binding letter of intent is never counted at full weight by default.
+| Reading | Mechanics | Denominator |
+| --- | --- | --- |
+| Direct funding | Low-end amounts and weights. Direct funding as a fraction of low-weight demand, capped at one. | High backlog choice per supplier |
+| Proportional attribution | Weighted demand times the seller’s modeled share of the buyer’s weighted documented funding. | Midpoint backlog choice per supplier |
+| Funding-linked demand | High-end demand and weights. A qualifying direct or indirect link counts weighted demand in full. Some direct links have an unknown dollar amount. | Low backlog choice per supplier |
 
-## The three readings
+The three readings can change order. Their spread comes mainly from different numerator definitions and weighting assumptions. They describe model scenarios. Buyer-specific remaining obligations, actual cash tracing and market-wide exposure require further evidence.
 
-For seller `i` and customer `j`:
+## Coverage and chronology
 
-```
-D[i, j]                = share of i's disclosed backlog that j has committed
-Provenance_LOWER       = funding(i to j) / commitment(j to i), capped at 1
-Provenance_CENTRAL     = i's share of j's documented external funding, with
-                         multi-hop paths traced back and discounted
-Provenance_UPPER       = 1 if i has any T1 or T2 funding link to j, else 0
-RTE_b(i)               = sum over j of D[i, j] times Provenance_b(i to j)
-```
+Coverage uses the proportional denominator. For each supplier, cap each weighted named purchase at that supplier’s backlog, sum them and cap the supplier’s named dollars at its denominator. Divide the sum of covered dollars by total backlog. Nebius and Nscale compare different periods and scopes, visible in the supplier details. Oracle and Broadcom lack quantified named allocations. Other suppliers may have quantified demand but no eligible same-seller funding. Nvidia and AMD lack comparable product backlog. The revised vintage has eight suppliers with positive denominators.
 
-**These three are not guaranteed to nest.** LOWER divides i's funding by j's
-commitment to i; CENTRAL divides the same funding by j's whole documented
-funding. When i funded j heavily relative to that one commitment but j has many
-other funders, LOWER exceeds CENTRAL. Amazon and Anthropic is exactly that case
-in the current data. Both answers are correct answers to different questions, so
-all three are reported by name and the headline range is their minimum and
-maximum. The dashboard flags any supplier whose readings do not nest.
-
-### Multi-hop provenance
-
-Funding that reaches a lab through an intermediary is traced back with a damped
-Leontief series:
-
-```
-P = sum over k of d_k * S^k,   d_1 = 1,   d_k = alpha^(k-1) for k >= 2
-```
-
-where `S[i, j]` is i's share of j's documented external funding. The direct term
-carries full weight because a directly documented edge is the strongest evidence
-available; each additional intermediary is discounted by `alpha`, default 0.85.
-Damping also guarantees convergence, which matters because the funding graph
-contains genuine cycles and the undamped inverse is not guaranteed to exist. The
-series is truncated at six hops and the truncation residual is reported.
-
-An early implementation added the direct term twice, inflating a direct edge by
-roughly 1.85x. It was caught by a toy graph whose answer is 50% by hand, fixed,
-and logged in `DECISIONS.md`.
-
-## Why bounds rather than a number
-
-The denominator is unknowable. OpenAI, Anthropic and xAI file nothing, so their
-total external funding is only ever a documented subset. A point estimate of
-"i's share of j's funding" would silently assume the documented subset is the
-whole, which inflates every supplier's share.
-
-This is not theoretical. Recording Anthropic's Series G and Series H rounds
-under an aggregate non-supplier node moved the ecosystem CENTRAL figure from
-3.1% to 1.7%, because before that Anthropic's only recorded funders were the
-companies selling it compute.
-
-## The attribution-coverage figure
-
-Reported next to the headline, and the single most important caveat. It is the
-backlog-weighted share of the universe that any filing ties to a named customer.
-A round-trip share computed over the attributable fifth would be read as though
-it described the whole.
+The backlog preference is reported RPO, reported contracted backlog, then a trailing revenue proxy if available. The model can use reviewed demand as a flagged proxy when no disclosed denominator exists. The eight current suppliers use disclosed amounts. Commercial or cloud RPO and company totals can differ, and the scenario denominators preserve that distinction. A future filing is eligible only after its public disclosure date. A newer observation in a financing lifecycle replaces the earlier version for the same component. Historical reconstructions reflect disclosure availability and a changing denominator.
 
 ## Stress test
 
-A funding shock to buyer `j` scales its ability to honour commitments by
-`1 - passthrough * shock`. Sellers lose the committed demand of impaired buyers.
-A seller that loses revenue reduces its own outbound funding in proportion to
-`capacity_to_invest` times its loss rate, which re-shocks the buyers it was
-financing. The loop iterates to a fixed point.
+The default shock removes 50% of the modeled documented funding of OpenAI and Anthropic. At the 60% slider setting, purchases fall 30% in the first round. At 80%, they fall 40%. The cascade then feeds supplier purchase losses back into financing until convergence. The summary shows the current modeled purchase shortfall and change from the starting assumptions on the same dashboard.
 
-Cross-checked against two independent methods:
+Advanced inputs include scenario selection, the strength of financing feedback and status weights applied to funding and purchase amounts. The Monte Carlo chart shows sampled-assumption outcomes for the default funding shock. The one-parameter sensitivity uses that same preset. Eisenberg–Noe models clearing of obligations against documented funding, and its net result subtracts a no-shock run under the same settings. DebtRank propagates modeled distress once per node. Their accounting bases and propagation mechanics differ. Each is a scenario rather than an estimate of default probability.
 
-* **Eisenberg-Noe** proportional clearing, treating commitments as obligations
-  and documented external funding as resources.
-* **DebtRank**, with commitment exposure as the impact weight.
-
-Eisenberg-Noe is reported net of its own no-shock baseline. That baseline is
-11.4%: unshocked, committed purchases in this network already exceed documented
-external funding. That level is a finding in itself, and comparing raw
-Eisenberg-Noe numbers against the cascade would misread it as shock propagation.
-
-A 20,000-draw Monte Carlo varies pass-through, capacity to invest, LOI weight,
-conditional-tranche weight and the attribution bound. A tornado chart swings each
-parameter across its configured range one at a time. The widest swing is larger
-than half the base result, so the report states plainly that the stress answer is
-driven as much by assumptions as by data.
-
-## What this cannot tell you
-
-* Whether any backlog figure is realistic. This measures who financed the buyer,
-  not whether the buyer will pay.
-* Anything about the roughly four fifths of disclosed backlog that names no
-  customer.
-* Anything quantitative about instruments disclosed without a dollar figure.
-  Five ledger edges are recorded at zero dollars because no party disclosed an
-  amount, including AMD's warrants to OpenAI and Meta and the Broadcom gigawatt
-  agreements.
-* Anything about private companies beyond what a counterparty or the company
-  itself has published.
-* Whether any of this is good or bad for any security. There are no price
-  targets and no recommendations here.
-
-## What would change the answer most
-
-1. Oracle or Broadcom naming a customer and a dollar split. Together they hold
-   $843 billion of entirely unattributed backlog, which is more than any
-   parameter in the model.
-2. An OpenAI or Anthropic S-1 with a real funding table, replacing the
-   documented-subset denominator.
-3. The Nvidia and OpenAI letter of intent converting to a signed, sized
-   investment. It is the largest single row in the ledger and it is non-binding.
-
-[Pre-registered formulas](../DECISIONS.md) · [Machine-readable stress outputs](../outputs/stress.json)
+Run `make build` and `make stress` for the Python exports, `python -m deal_agent publish` for the offline site rebuild, and `make research-audit` for the revision bridge. The test suite covers lifecycle timing, buyer coverage, published metrics and browser/Python stress parity.

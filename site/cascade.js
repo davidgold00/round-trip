@@ -45,7 +45,8 @@
     const rows = backlogRows.filter(r => r.node === node && PREF.includes(r.metric));
     for (const metric of PREF) {
       const m = rows.filter(r => r.metric === metric)
-        .sort((a, b) => String(a.as_of_date).localeCompare(String(b.as_of_date)));
+        .sort((a, b) => String(a.as_of_date).localeCompare(String(b.as_of_date)) ||
+          String(a.disclosed_date || a.as_of_date).localeCompare(String(b.disclosed_date || b.as_of_date)));
       if (m.length) {
         const r = m[m.length - 1];
         const lo = +r.amount_usd_low, hi = +r.amount_usd_high;
@@ -53,7 +54,7 @@
         return bound === "low" ? hi : lo;   // bound-correct denominators
       }
     }
-    return 0;
+    return null;
   }
 
   function buildNetwork(edges, backlogRows, opts) {
@@ -68,7 +69,7 @@
       weights.conditional[bound] = o.conditionalWeight;
     }
     const assumedTerm = o.assumedTerm === undefined ? 5 : o.assumedTerm;
-    const e = edges.filter(x => tiers.has(x.tier) && x.tier !== "T4");
+    const e = edges.filter(x => x.analysis_eligible !== false && tiers.has(x.tier) && x.tier !== "T4");
 
     const nodeSet = new Set();
     e.forEach(x => { nodeSet.add(x.source); nodeSet.add(x.target); });
@@ -90,7 +91,18 @@
     });
 
     const backlog = new Float64Array(n);
-    nodes.forEach((nd, i) => { backlog[i] = backlogFor(nd, backlogRows, bound); });
+    nodes.forEach((nd, i) => {
+      const reported = backlogFor(nd, backlogRows, bound);
+      if (reported !== null) {
+        backlog[i] = reported;
+        return;
+      }
+      const incoming = e.filter(edge => edge.target === nd && DEMAND.has(edge.edge_type));
+      const sum = key => incoming.reduce((total, edge) => total +
+        weightedAmount(edge, key, weights, assumedTerm), 0);
+      backlog[i] = bound === "central" ? (sum("low") + sum("high")) / 2 :
+        sum(bound === "low" ? "high" : "low");
+    });
     const external = new Float64Array(n);
     for (let j = 0; j < n; j++) { let s = 0; for (let i = 0; i < n; i++) s += F[i][j]; external[j] = s; }
 

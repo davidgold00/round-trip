@@ -113,6 +113,13 @@ def revision():
         for col in ("amount_usd_low", "amount_usd_high"):
             sample.loc[mask, col] -= 5 * BILLION
 
+    def reported_anthropic_terms(sample):
+        amounts = {"anthropic__amazon__cloud_capacity_contract__20260731": 110,
+                   "anthropic__microsoft__cloud_capacity_contract__20251118": 31.4}
+        for edge_id, value in amounts.items():
+            sample.loc[sample.edge_id.eq(edge_id), ["amount_usd_low", "amount_usd_high"]] = round(
+                value * BILLION)
+
     def contract_fraction(sample, fraction):
         mask = sample.edge_id.isin(prefixed("openai__microsoft__cloud_capacity",
                                            "openai__amazon__original", "openai__amazon__expansion",
@@ -134,6 +141,8 @@ def revision():
                  "Treat the full old Nvidia LOI as additional on the model weights, include the guarantee as economic support, and use the Microsoft undisbursed and SoftBank cumulative differences.", independent_credit),
         scenario("Alternative Anthropic overlap",
                  "Reserve $5B in Series G for Amazon’s April subscription and treat the other $10B of Series H as incremental.", round_overlap),
+        scenario("Reported Anthropic purchase amendments",
+                 "Use $110B AWS and $31.4B Azure from September 29 news reporting on the then-confidential filing. Hold the October weighting assumptions fixed.", reported_anthropic_terms),
         scenario("Use nominal contract values",
                  "Use the full announced AWS contract inputs before any reductions for delivery terms. Contract values remain distinct from buyer RPO.", nominal_contracts),
         scenario("Assume half the weighted value remains",

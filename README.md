@@ -2,11 +2,12 @@
 
 Round-Trip AI traces how much AI infrastructure backlog comes from customers their suppliers helped finance. When a supplier funds a customer that also buys its chips or cloud capacity, following both payments makes the dependence visible. This matters when assessing how exposed supplier demand is to a change in customer funding.
 
-The October 5, 2026 snapshot attributes **$46.7 billion of $2.72 trillion** in disclosed backlog to that relationship, or **1.72%** centrally. Different financing and backlog assumptions span **1.39% to 18.22%**. Customer identity is the main measurement gap. Only **20.7%** of the high-backlog coverage denominator is attributable to named customers. The dashboard shows the sources and assumptions behind each figure.
+Microsoft and Amazon account for all **$51.89B** of modeled proportional attribution in the revised October 5, 2026 snapshot. That is **1.91%** of **$2.718T** in tracked backlog across eight suppliers. This model can assign **19.66%** of that backlog to named buyers. [Financial audit and revision bridge](docs/FINANCIAL_AUDIT.md)
+
 
 ## Open the dashboard
 
-- [Dashboard](https://davidgold00.github.io/round-trip/) shows the headline, the financing network, the reviewed ledger, and the interactive stress lab.
+- [Dashboard](https://davidgold00.github.io/round-trip/) opens on the findings and links directly to the Amazon–OpenAI deal, financing network, reviewed ledger and stress test.
 - [AI workflow](https://davidgold00.github.io/round-trip/#how) follows a real Qwen run from source disclosure through structured extraction, a failed evidence check, repair, and review.
 - [Dashboard walkthrough](docs/WALKTHROUGH.md) connects that run to what changes the published numbers and how to reproduce the work.
 
@@ -67,6 +68,6 @@ For new public sources, copy `.env.example` to `.env`, set your SEC contact and 
 
 ## Read the results
 
-- **Exposure** weights named customer commitments by the supplier's share of their documented funding. Evidence tiers, conditionality and backlog assumptions change the range. [Metrics methodology](docs/03-metrics-and-stress.md)
-- **Stress lab** propagates a hypothetical funding shock through purchase commitments. Change pass-through to see how strongly the modeled result depends on how customers respond to a funding shortfall. [Stress methodology](docs/03-metrics-and-stress.md#stress-test)
-- **Source coverage** determines which relationships can be measured. Oracle and Broadcom disclose backlog without naming the relevant buyers. Nvidia and AMD lack a comparable product-backlog denominator in this snapshot. [Source and ledger guide](docs/02-data-and-ledger.md)
+- **Exposure** weights named customer commitments by the supplier's share of their documented funding. Direct funding, proportional attribution and funding-linked demand answer three different questions. [Metrics methodology](docs/03-metrics-and-stress.md)
+- **Stress test** holds the 50% funding shock fixed while you vary the share that cuts purchases. [Stress methodology](docs/03-metrics-and-stress.md#stress-test)
+- **Source coverage** determines which relationships can be measured. Oracle and Broadcom lack quantified buyer allocations in the reviewed sources. Nvidia and AMD lack a comparable product-backlog denominator in this snapshot. [Source and ledger guide](docs/02-data-and-ledger.md)

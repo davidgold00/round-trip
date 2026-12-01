@@ -29,8 +29,12 @@ help:
 	@echo "  links         check local Markdown links, anchors and workflow guide assets"
 	@echo "  clean         delete generated interim data and exports"
 
-.PHONY: demo explain links guide
+.PHONY: demo explain links guide research-audit
 guide:
+	@$(PY) -m deal_agent.guide
+
+research-audit:
+	@$(PY) -m src.research_audit
 	@$(PY) -m deal_agent.guide
 
 demo:

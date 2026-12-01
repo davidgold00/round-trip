@@ -1,0 +1,40 @@
+{
+  "frozen_date": "2026-12-01",
+  "split": "exploratory holdout, three full issuer releases absent from the published development manifest",
+  "model": "qwen2.5:7b-instruct",
+  "prompt": "v1",
+  "rules": "Match each item once within its source. A relationship match requires payer, recipient, economic instrument and numeric amount. For full accounting credit, the proposal must also state the listed amount basis and incremental, cumulative or overlap treatment. Aggregate issuer round totals are contextual controls and must not be proposed as a single investor payment. Verification counts are reported separately. OpenAI and SoftBank related releases are held together. No prompt selection or tuning on these sources.",
+  "documents": [
+    {
+      "id": "openai_march_round",
+      "issuer": "OpenAI",
+      "date": "2026-03-31",
+      "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+      "anchor": "$122 billion in committed capital",
+      "expected": [],
+      "control": "$122B is aggregate committed capital. Named participation has no disclosed split on this page."
+    },
+    {
+      "id": "softbank_october_tranche",
+      "issuer": "SoftBank",
+      "date": "2026-10-01",
+      "url": "https://group.softbank/en/news/press/20261001",
+      "anchor": "cumulative investment in OpenAI totals USD 64.6 billion",
+      "expected": [
+        {"payer": "SoftBank", "recipient": "OpenAI", "instrument": "equity", "amount_usd": 10000000000, "amount_basis": "Third completed tranche inside the $30B follow-on"}
+      ],
+      "control": "$64.6B cumulative and $30B follow-on total overlap the $10B incremental tranche."
+    },
+    {
+      "id": "anthropic_series_h",
+      "issuer": "Anthropic",
+      "date": "2026-05-28",
+      "url": "https://www.anthropic.com/news/series-h",
+      "anchor": "$15 billion of previously committed investments",
+      "expected": [
+        {"payer": "Amazon", "recipient": "Anthropic", "instrument": "equity", "amount_usd": 5000000000, "amount_basis": "Previously committed amount included in the $65B Series H, within the $15B hyperscaler bucket"}
+      ],
+      "control": "$65B and $15B are overlapping aggregate totals. The remaining $10B hyperscaler split is unallocated."
+    }
+  ]
+}

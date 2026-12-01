@@ -124,3 +124,21 @@ def test_slider_overrides_match(payloads):
                               conditional=cond))["cascade"]
         assert js["ecosystem_at_risk_share"] == pytest.approx(
             py["ecosystem_at_risk_share"], abs=TOL)
+
+
+@pytest.mark.parametrize("shock, passthrough", [
+    ({}, 0.8), ({"OpenAI": 0.5, "Anthropic": 0.5}, 0.8),
+    ({"OpenAI": 0.5, "Anthropic": 0.5}, 0),
+    ({"OpenAI": 1, "Anthropic": 1}, 1),
+])
+def test_default_stress_comparison_and_boundaries(payloads, shock, passthrough):
+    cfg, edges, backlog, site = payloads
+    net = build_network(edges, backlog, cfg)
+    py = cascade(net, shock, passthrough, 0.5)
+    js = run_js(js_driver(site, "central", shock, passthrough, 0.5))
+    baseline = run_js(js_driver(site, "central", {}, passthrough, 0.5))["en"]
+    assert js["cascade"]["ecosystem_at_risk_usd"] == pytest.approx(py["ecosystem_at_risk_usd"], abs=1e-4)
+    expected_net = (eisenberg_noe(net, shock, passthrough)["ecosystem_at_risk_share"]
+                    - eisenberg_noe(net, {}, passthrough)["ecosystem_at_risk_share"])
+    assert js["en"]["ecosystem_at_risk_share"] - baseline["ecosystem_at_risk_share"] == pytest.approx(
+        expected_net, abs=TOL)

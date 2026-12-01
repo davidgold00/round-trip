@@ -34,7 +34,6 @@
       "Anthropic",
       "Broadcom",
       "CoreWeave",
-      "Financial investors",
       "Meta",
       "Microsoft",
       "Nebius",
@@ -42,6 +41,7 @@
       "Nvidia",
       "OpenAI",
       "Oracle",
+      "Other round investors",
       "SoftBank"
     ],
     "suppliers": [
@@ -72,23 +72,23 @@
       "Oracle": 664000000000.0
     },
     "external_funding_usd": {
-      "Anthropic": 91250000000.0,
+      "Anthropic": 115750000000.0,
       "CoreWeave": 2000000000.0,
       "Nebius": 2000000000.0,
       "Nscale": 1420340000.0,
-      "OpenAI": 140100000000.0
+      "OpenAI": 174900000000.0
     }
   },
   "baseline_no_shock": {
     "cascade": 0.0,
-    "eisenberg_noe": 0.11361013854978604,
+    "eisenberg_noe": 0.0790454050457068,
     "debt_rank": 0.0,
-    "note": "Cascade and DebtRank are shock-relative and start at zero by construction. Eisenberg-Noe is a level measure: it asks whether the network can clear its commitments out of documented funding, and its unshocked value of 11.4% says it cannot. The gap between the methods under a shock is therefore mostly this standing level, not a disagreement about how the shock propagates. Read Eisenberg-Noe minus its own baseline when comparing."
+    "note": "Cascade and DebtRank are shock-relative and start at zero by construction. Eisenberg-Noe is a level measure: it asks whether the network can clear its commitments out of documented funding, and its unshocked value of 7.9% says it cannot. The gap between the methods under a shock is therefore mostly this standing level, not a disagreement about how the shock propagates. Read Eisenberg-Noe minus its own baseline when comparing."
   },
   "scenarios": {
     "lab_raise_falls_50": {
-      "label": "Lab raise falls 50%",
-      "description": "Every private AI lab in the ledger raises half of what it planned.",
+      "label": "OpenAI and Anthropic funding falls 50%",
+      "description": "OpenAI and Anthropic each lose half of modeled external funding.",
       "shock": {
         "OpenAI": 0.5,
         "Anthropic": 0.5
@@ -98,219 +98,220 @@
       "cascade": {
         "converged": true,
         "iterations": 6,
-        "residual": 7.844480620633476e-11,
+        "residual": 2.6013369236466133e-10,
         "residual_history": [
-          0.013043664214653305,
-          0.0002982813381329219,
-          6.758478006574364e-06,
-          1.5302760281166172e-07,
-          3.4647168467571987e-09,
-          7.844480620633476e-11
+          0.016127011167712424,
+          0.00044744017711872974,
+          1.2356681647784917e-05,
+          3.4119417002820285e-07,
+          9.421045499280467e-09,
+          2.6013369236466133e-10
         ],
         "funding_loss": {
           "AMD": 0.0,
           "Alphabet": 0.0,
           "Amazon": 0.0,
-          "Anthropic": 0.5075155846993037,
+          "Anthropic": 0.5087445901465972,
           "Broadcom": 0.0,
           "CoreWeave": 0.0,
-          "Financial investors": 0.0,
           "Meta": 0.0,
           "Microsoft": 0.0,
           "Nebius": 0.0,
           "Nscale": 0.0,
           "Nvidia": 0.0,
-          "OpenAI": 0.5133488606015573,
+          "OpenAI": 0.5165871589018282,
           "Oracle": 0.0,
+          "Other round investors": 0.0,
           "SoftBank": 0.0
         },
         "honour": {
           "AMD": 1.0,
           "Alphabet": 1.0,
           "Amazon": 1.0,
-          "Anthropic": 0.6954906491804178,
+          "Anthropic": 0.6947532459120417,
           "Broadcom": 1.0,
           "CoreWeave": 1.0,
-          "Financial investors": 1.0,
           "Meta": 1.0,
           "Microsoft": 1.0,
           "Nebius": 1.0,
           "Nscale": 1.0,
           "Nvidia": 1.0,
-          "OpenAI": 0.6919906836390657,
+          "OpenAI": 0.6900477046589031,
           "Oracle": 1.0,
+          "Other round investors": 1.0,
           "SoftBank": 1.0
         },
         "backlog_at_risk_share": {
-          "Alphabet": 0.019448052210269427,
-          "Amazon": 0.08825349283036349,
+          "Alphabet": 0.01949514783220945,
+          "Amazon": 0.08576237841615815,
           "Broadcom": 0.0,
-          "CoreWeave": 0.019306273445960205,
-          "Microsoft": 0.12648694510252723,
+          "CoreWeave": 0.019428060942305977,
+          "Microsoft": 0.1272327113919427,
           "Nebius": 0.0,
-          "Nscale": 0.24079994763392493,
+          "Nscale": 0.060345767873771904,
           "Oracle": 0.0
         },
         "backlog_at_risk_usd": {
-          "Alphabet": 10048808577.046213,
-          "Amazon": 43773732443.86029,
+          "Alphabet": 10073142884.902624,
+          "Amazon": 42538139694.414444,
           "Broadcom": 0.0,
-          "CoreWeave": 2002060556.3460732,
-          "Microsoft": 86137609614.82104,
+          "CoreWeave": 2014689919.71713,
+          "Microsoft": 86645476457.91298,
           "Nebius": 0.0,
-          "Nscale": 13581117046.553366,
+          "Nscale": 3403501308.080735,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.05722011550410747,
-        "ecosystem_at_risk_usd": 155543328238.62698
+        "ecosystem_at_risk_share": 0.05322193795426385,
+        "ecosystem_at_risk_usd": 144674950265.02792
       },
       "eisenberg_noe": {
         "iterations": 2,
         "converged": true,
         "backlog_at_risk_share": {
-          "Alphabet": 0.039526185776912685,
-          "Amazon": 0.193550107461874,
+          "Alphabet": 0.02218491977301661,
+          "Amazon": 0.1493835825549219,
           "Broadcom": 0.0,
-          "CoreWeave": 0.25079232755849656,
-          "Microsoft": 0.2882635310866322,
+          "CoreWeave": 0.24663355834136932,
+          "Microsoft": 0.2519452393751815,
           "Nebius": 0.6696588868940754,
-          "Nscale": 0.4254392536213747,
+          "Nscale": 0.08994835091387399,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.1386950272347758
+        "ecosystem_at_risk_share": 0.11112204907717757
       },
+      "eisenberg_noe_no_shock": 0.0790454050457068,
       "debt_rank": {
         "rounds": 3,
         "backlog_at_risk_share": {
           "Alphabet": 0.03193342365008709,
-          "Amazon": 0.1439516129032258,
+          "Amazon": 0.13911290322580644,
           "Broadcom": 0.0,
           "CoreWeave": 0.0313404050144648,
           "Microsoft": 0.20558002936857564,
           "Nebius": 0.08865777294290048,
-          "Nscale": 0.47521635892148595,
+          "Nscale": 0.17867380572999658,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.09558929642297787
+        "ecosystem_at_risk_share": 0.08855373455472994
       },
       "method_disagreement": {
-        "cascade_vs_eisenberg_noe": -0.08147491173066834,
-        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.0321352268191177,
-        "cascade_vs_debt_rank": -0.03836918091887039,
-        "eisenberg_noe_excess_over_baseline": 0.025084888684989773
+        "cascade_vs_eisenberg_noe": -0.05790011112291372,
+        "eisenberg_noe_excess_over_baseline": 0.03207664403147077,
+        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.02114529392279308,
+        "cascade_vs_debt_rank": -0.035331796600466085
       }
     },
     "single_tranche_fails": {
       "label": "Single tranche fails",
-      "description": "One named conditional tranche does not close. Modelled as the largest conditional funding edge going to zero, which here is the loss of that share of the recipient's documented funding.",
+      "description": "The largest weighted contingent funding commitment falls to zero. The shock is its share of the recipient's modeled funding.",
       "shock": {
-        "OpenAI": 0.7494646680942184
+        "Anthropic": 0.032397408207343416
       },
       "passthrough": 0.6,
       "capacity_to_invest": 0.5,
       "cascade": {
         "converged": true,
-        "iterations": 6,
-        "residual": 8.198330903042006e-11,
+        "iterations": 5,
+        "residual": 1.8596113039205664e-10,
         "residual_history": [
-          0.014021747764889958,
-          0.0003124056365882977,
-          7.06449188625502e-06,
-          1.5993241364586908e-07,
-          3.6210082710042e-09,
-          8.198330903042006e-11
+          0.0003092230728562898,
+          8.823577285026944e-06,
+          2.4389963007928487e-07,
+          6.734792648099928e-09,
+          1.8596113039205664e-10
         ],
         "funding_loss": {
           "AMD": 0.0,
           "Alphabet": 0.0,
           "Amazon": 0.0,
-          "Anthropic": 0.006955603595197371,
+          "Anthropic": 0.03259082247264884,
           "Broadcom": 0.0,
           "CoreWeave": 0.0,
-          "Financial investors": 0.0,
           "Meta": 0.0,
           "Microsoft": 0.0,
           "Nebius": 0.0,
           "Nscale": 0.0,
           "Nvidia": 0.0,
-          "OpenAI": 0.7638060496229881,
+          "OpenAI": 0.00031829747052517453,
           "Oracle": 0.0,
+          "Other round investors": 0.0,
           "SoftBank": 0.0
         },
         "honour": {
           "AMD": 1.0,
           "Alphabet": 1.0,
           "Amazon": 1.0,
-          "Anthropic": 0.9958266378428816,
+          "Anthropic": 0.9804455065164107,
           "Broadcom": 1.0,
           "CoreWeave": 1.0,
-          "Financial investors": 1.0,
           "Meta": 1.0,
           "Microsoft": 1.0,
           "Nebius": 1.0,
           "Nscale": 1.0,
           "Nvidia": 1.0,
-          "OpenAI": 0.5417163702262071,
+          "OpenAI": 0.9998090215176849,
           "Oracle": 1.0,
+          "Other round investors": 1.0,
           "SoftBank": 1.0
         },
         "backlog_at_risk_share": {
-          "Alphabet": 0.0002665394836170056,
-          "Amazon": 0.07700864168285716,
+          "Alphabet": 0.001248883849348648,
+          "Amazon": 0.0020051023802886933,
           "Broadcom": 0.0,
-          "CoreWeave": 0.028725589137219416,
-          "Microsoft": 0.16842306653180877,
+          "CoreWeave": 1.197068596960514e-05,
+          "Microsoft": 0.0009315410060006606,
           "Nebius": 0.0,
-          "Nscale": 0.0033002119185723423,
+          "Nscale": 0.0038658262826599386,
           "Oracle": 0.0
         },
         "backlog_at_risk_usd": {
-          "Alphabet": 137720951.18490678,
-          "Amazon": 38196286274.69715,
+          "Alphabet": 645298284.9584464,
+          "Amazon": 994530780.6231918,
           "Broadcom": 0.0,
-          "CoreWeave": 2978843593.5296535,
-          "Microsoft": 114696108308.16177,
+          "CoreWeave": 1241360.135048053,
+          "Microsoft": 634379425.0864499,
           "Nebius": 0.0,
-          "Nscale": 186131952.2074801,
+          "Nscale": 218032602.34202054,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.05745988114030951,
-        "ecosystem_at_risk_usd": 156195091079.78098
+        "ecosystem_at_risk_share": 0.0009172836636074965,
+        "ecosystem_at_risk_usd": 2493482453.145157
       },
       "eisenberg_noe": {
         "iterations": 2,
         "converged": true,
         "backlog_at_risk_share": {
-          "Alphabet": 0.029094473695514912,
-          "Amazon": 0.18410903518034952,
+          "Alphabet": 0.005478710622205847,
+          "Amazon": 0.09599242591558078,
           "Broadcom": 0.0,
-          "CoreWeave": 0.2546662343852182,
-          "Microsoft": 0.3037567303760475,
+          "CoreWeave": 0.2370867888138862,
+          "Microsoft": 0.18450869732093067,
           "Nebius": 0.6696588868940754,
-          "Nscale": 0.3178357769606893,
+          "Nscale": 0.038235533542985915,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.1367861070569557
+        "ecosystem_at_risk_share": 0.07987311820667714
       },
+      "eisenberg_noe_no_shock": 0.0790454050457068,
       "debt_rank": {
         "rounds": 3,
         "backlog_at_risk_share": {
-          "Alphabet": 0.0,
-          "Amazon": 0.1251122470125026,
+          "Alphabet": 0.0020691203228998117,
+          "Amazon": 0.003265867762837038,
           "Broadcom": 0.0,
-          "CoreWeave": 0.04697705248420848,
-          "Microsoft": 0.27513387228128433,
-          "Nebius": 0.1186533363796848,
-          "Nscale": 0.10683389721560509,
+          "CoreWeave": 0.0,
+          "Microsoft": 0.0014271985994424414,
+          "Nebius": 0.0006154890130253813,
+          "Nscale": 0.006958984943965754,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.09669530013884108
+        "ecosystem_at_risk_share": 0.0014959624539687907
       },
       "method_disagreement": {
-        "cascade_vs_eisenberg_noe": -0.0793262259166462,
-        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.03428391263313984,
-        "cascade_vs_debt_rank": -0.039235418998531564,
-        "eisenberg_noe_excess_over_baseline": 0.023175968507169672
+        "cascade_vs_eisenberg_noe": -0.07895583454306965,
+        "eisenberg_noe_excess_over_baseline": 0.000827713160970342,
+        "cascade_vs_eisenberg_noe_excess_over_baseline": 8.957050263715127e-05,
+        "cascade_vs_debt_rank": -0.0005786787903612942
       }
     },
     "lab_cannot_refinance": {
@@ -324,22 +325,21 @@
       "cascade": {
         "converged": true,
         "iterations": 5,
-        "residual": 3.886939034525305e-11,
+        "residual": 5.430427114927472e-11,
         "residual_history": [
-          0.012073411056885879,
-          9.094407852937823e-05,
-          6.850446307663655e-07,
-          5.160161648670725e-09,
-          3.886939034525305e-11
+          0.014920967470818903,
+          0.000115892741285855,
+          9.001512474970247e-07,
+          6.991570475345377e-09,
+          5.430427114927472e-11
         ],
         "funding_loss": {
           "AMD": 0.0,
           "Alphabet": 0.0,
           "Amazon": 0.0,
-          "Anthropic": 0.012165045379077062,
+          "Anthropic": 0.015037767409227002,
           "Broadcom": 0.0,
           "CoreWeave": 0.0,
-          "Financial investors": 0.0,
           "Meta": 0.0,
           "Microsoft": 0.0,
           "Nebius": 0.0,
@@ -347,16 +347,16 @@
           "Nvidia": 0.0,
           "OpenAI": 1.0,
           "Oracle": 0.0,
+          "Other round investors": 0.0,
           "SoftBank": 0.0
         },
         "honour": {
           "AMD": 1.0,
           "Alphabet": 1.0,
           "Amazon": 1.0,
-          "Anthropic": 0.9902679636967383,
+          "Anthropic": 0.9879697860726184,
           "Broadcom": 1.0,
           "CoreWeave": 1.0,
-          "Financial investors": 1.0,
           "Meta": 1.0,
           "Microsoft": 1.0,
           "Nebius": 1.0,
@@ -364,51 +364,53 @@
           "Nvidia": 1.0,
           "OpenAI": 0.19999999999999996,
           "Oracle": 1.0,
+          "Other round investors": 1.0,
           "SoftBank": 1.0
         },
         "backlog_at_risk_share": {
-          "Alphabet": 0.0006215544765001662,
-          "Amazon": 0.1347256495528139,
+          "Alphabet": 0.0007683318358885075,
+          "Amazon": 0.1431482070491312,
           "Broadcom": 0.0,
           "CoreWeave": 0.05014464802314368,
-          "Microsoft": 0.2941144803070453,
+          "Microsoft": 0.2942157216120726,
           "Nebius": 0.0,
-          "Nscale": 0.0076959010483239635,
+          "Nscale": 0.002378313568977031,
           "Oracle": 0.0
         },
         "backlog_at_risk_usd": {
-          "Alphabet": 321157198.0076359,
-          "Amazon": 66823922178.1957,
+          "Alphabet": 396997059.60359186,
+          "Amazon": 71001510696.36908,
           "Broadcom": 0.0,
           "CoreWeave": 5200000000.0,
-          "Microsoft": 200291961089.09784,
+          "Microsoft": 200360906417.82144,
           "Nebius": 0.0,
-          "Nscale": 434048819.12547153,
+          "Nscale": 134136885.29030453,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.10045534865832355,
-        "ecosystem_at_risk_usd": 273071089284.42664
+        "ecosystem_at_risk_share": 0.10193510179182771,
+        "ecosystem_at_risk_usd": 277093551059.0844
       },
       "eisenberg_noe": {
         "iterations": 2,
         "converged": true,
         "backlog_at_risk_share": {
-          "Alphabet": 0.029094473695514912,
-          "Amazon": 0.2082563783821977,
+          "Alphabet": 0.004321236547091935,
+          "Amazon": 0.16622503994907306,
           "Broadcom": 0.0,
-          "CoreWeave": 0.2637330606634966,
-          "Microsoft": 0.35685906207476376,
+          "CoreWeave": 0.26254484088717456,
+          "Microsoft": 0.3328123161137438,
           "Nebius": 0.6696588868940754,
-          "Nscale": 0.3178357769606893,
+          "Nscale": 0.034652659360245454,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.15484129014158882
+        "ecosystem_at_risk_share": 0.13051812748258265
       },
+      "eisenberg_noe_no_shock": 0.0790454050457068,
       "debt_rank": {
         "rounds": 3,
         "backlog_at_risk_share": {
           "Alphabet": 0.0,
-          "Amazon": 0.16693548387096774,
+          "Amazon": 0.1774193548387097,
           "Broadcom": 0.0,
           "CoreWeave": 0.0626808100289296,
           "Microsoft": 0.3671071953010279,
@@ -416,13 +418,13 @@
           "Nscale": 0.1425469428562502,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.1290191576138251
+        "ecosystem_at_risk_share": 0.13093209469695655
       },
       "method_disagreement": {
-        "cascade_vs_eisenberg_noe": -0.05438594148326527,
-        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.05922419706652077,
-        "cascade_vs_debt_rank": -0.02856380895550155,
-        "eisenberg_noe_excess_over_baseline": 0.04123115159180278
+        "cascade_vs_eisenberg_noe": -0.028583025690754937,
+        "eisenberg_noe_excess_over_baseline": 0.05147272243687585,
+        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.05046237935495186,
+        "cascade_vs_debt_rank": -0.028996992905128832
       }
     },
     "hyperscaler_capex_cut_20": {
@@ -447,7 +449,6 @@
           "Anthropic": 0.0,
           "Broadcom": 0.0,
           "CoreWeave": 0.0,
-          "Financial investors": 0.0,
           "Meta": 0.2,
           "Microsoft": 0.0,
           "Nebius": 0.0,
@@ -455,6 +456,7 @@
           "Nvidia": 0.0,
           "OpenAI": 0.0,
           "Oracle": 0.0,
+          "Other round investors": 0.0,
           "SoftBank": 0.0
         },
         "honour": {
@@ -464,7 +466,6 @@
           "Anthropic": 1.0,
           "Broadcom": 1.0,
           "CoreWeave": 1.0,
-          "Financial investors": 1.0,
           "Meta": 0.8,
           "Microsoft": 1.0,
           "Nebius": 1.0,
@@ -472,6 +473,7 @@
           "Nvidia": 1.0,
           "OpenAI": 1.0,
           "Oracle": 1.0,
+          "Other round investors": 1.0,
           "SoftBank": 1.0
         },
         "backlog_at_risk_share": {
@@ -501,17 +503,18 @@
         "iterations": 2,
         "converged": true,
         "backlog_at_risk_share": {
-          "Alphabet": 0.029094473695514912,
-          "Amazon": 0.15311305674276926,
+          "Alphabet": 0.004321236547091935,
+          "Amazon": 0.09416548659919712,
           "Broadcom": 0.0,
-          "CoreWeave": 0.2430278876954965,
-          "Microsoft": 0.2355935906649812,
+          "CoreWeave": 0.2370867888138862,
+          "Microsoft": 0.18371031679148014,
           "Nebius": 0.6696588868940754,
-          "Nscale": 0.3178357769606893,
+          "Nscale": 0.034652659360245454,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.11361013854978604
+        "ecosystem_at_risk_share": 0.0790454050457068
       },
+      "eisenberg_noe_no_shock": 0.0790454050457068,
       "debt_rank": {
         "rounds": 2,
         "backlog_at_risk_share": {
@@ -527,10 +530,10 @@
         "ecosystem_at_risk_share": 0.0029172290517754814
       },
       "method_disagreement": {
-        "cascade_vs_eisenberg_noe": -0.11069290949801056,
-        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.002917229051775481,
-        "cascade_vs_debt_rank": -4.336808689942018e-19,
-        "eisenberg_noe_excess_over_baseline": 0.0
+        "cascade_vs_eisenberg_noe": -0.07612817599393132,
+        "eisenberg_noe_excess_over_baseline": 0.0,
+        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.00291722905177548,
+        "cascade_vs_debt_rank": -4.336808689942018e-19
       }
     },
     "chip_supply_shock": {
@@ -548,135 +551,136 @@
       "cascade": {
         "converged": true,
         "iterations": 6,
-        "residual": 1.9023538300189102e-10,
+        "residual": 6.308466804494373e-10,
         "residual_history": [
-          0.005543557291227658,
-          0.00017959022233421384,
-          5.764653202428027e-06,
-          1.8491056733016542e-07,
-          5.930992585945205e-09,
-          1.9023538300189102e-10
+          0.0068539797462778,
+          0.00026939627330685445,
+          1.0539648773594257e-05,
+          4.122812249929275e-07,
+          1.612719116583783e-08,
+          6.308466804494373e-10
         ],
         "funding_loss": {
           "AMD": 0.0,
           "Alphabet": 0.0,
           "Amazon": 0.0,
-          "Anthropic": 0.15322400256627192,
+          "Anthropic": 0.1537600462583162,
           "Broadcom": 0.0,
           "CoreWeave": 0.0,
-          "Financial investors": 0.0,
           "Meta": 0.15,
           "Microsoft": 0.15,
           "Nebius": 0.0,
           "Nscale": 0.0,
           "Nvidia": 0.15,
-          "OpenAI": 0.1557291031985596,
+          "OpenAI": 0.15713434470762108,
           "Oracle": 0.0,
+          "Other round investors": 0.0,
           "SoftBank": 0.0
         },
         "honour": {
           "AMD": 1.0,
           "Alphabet": 1.0,
           "Amazon": 1.0,
-          "Anthropic": 0.8697595978186689,
+          "Anthropic": 0.8693039606804313,
           "Broadcom": 1.0,
           "CoreWeave": 1.0,
-          "Financial investors": 1.0,
           "Meta": 0.8725,
           "Microsoft": 0.8725,
           "Nebius": 1.0,
           "Nscale": 1.0,
           "Nvidia": 0.8725,
-          "OpenAI": 0.8676302622812244,
+          "OpenAI": 0.8664358069985221,
           "Oracle": 1.0,
+          "Other round investors": 1.0,
           "SoftBank": 1.0
         },
         "backlog_at_risk_share": {
-          "Alphabet": 0.008318043878428348,
-          "Amazon": 0.03785209357660179,
+          "Alphabet": 0.008347143985960459,
+          "Amazon": 0.03687187691554133,
           "Broadcom": 0.0,
-          "CoreWeave": 0.034591181727792096,
-          "Microsoft": 0.05433134580783236,
+          "CoreWeave": 0.03466605115245521,
+          "Microsoft": 0.05478991105720491,
           "Nebius": 0.1664498664041625,
-          "Nscale": 0.15521226839162,
+          "Nscale": 0.07805870280874452,
           "Oracle": 0.0
         },
         "backlog_at_risk_usd": {
-          "Alphabet": 4297933271.983928,
-          "Amazon": 18774638413.994488,
+          "Alphabet": 4312969297.545769,
+          "Amazon": 18288450950.108498,
           "Broadcom": 0.0,
-          "CoreWeave": 3587105545.1720405,
-          "Microsoft": 36999646495.133835,
+          "CoreWeave": 3594869504.5096054,
+          "Microsoft": 37311929429.95654,
           "Nebius": 3550874999.9999986,
-          "Nscale": 8753971937.287369,
+          "Nscale": 4402510838.413191,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.027945130586860278,
-        "ecosystem_at_risk_usd": 75964170663.57166
+        "ecosystem_at_risk_share": 0.026288760435360055,
+        "ecosystem_at_risk_usd": 71461605020.5336
       },
       "eisenberg_noe": {
         "iterations": 2,
         "converged": true,
         "backlog_at_risk_share": {
-          "Alphabet": 0.03352795133010896,
-          "Amazon": 0.17029880329838878,
+          "Alphabet": 0.01191330191810993,
+          "Amazon": 0.11763317738038014,
           "Broadcom": 0.0,
-          "CoreWeave": 0.2463277746372715,
-          "Microsoft": 0.2579783153441829,
+          "CoreWeave": 0.24114416586306653,
+          "Microsoft": 0.21271015888955325,
           "Nebius": 0.6696588868940754,
-          "Nscale": 0.36356725454148064,
+          "Nscale": 0.05815332827053754,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.12427121624090669
+        "ecosystem_at_risk_share": 0.09267797875908187
       },
+      "eisenberg_noe_no_shock": 0.0790454050457068,
       "debt_rank": {
         "rounds": 2,
         "backlog_at_risk_share": {
           "Alphabet": 0.009580027095026127,
-          "Amazon": 0.04318548387096774,
+          "Amazon": 0.041733870967741934,
           "Broadcom": 0.0,
           "CoreWeave": 0.04033640308582449,
           "Microsoft": 0.2116740088105727,
           "Nebius": 0.19582337224019125,
-          "Nscale": 0.1800531914893617,
+          "Nscale": 0.09109042553191489,
           "Oracle": 0.0
         },
-        "ecosystem_at_risk_share": 0.06954092269048714
+        "ecosystem_at_risk_share": 0.06743025413001277
       },
       "method_disagreement": {
-        "cascade_vs_eisenberg_noe": -0.0963260856540464,
-        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.017284052895739626,
-        "cascade_vs_debt_rank": -0.041595792103626864,
-        "eisenberg_noe_excess_over_baseline": 0.010661077691120652
+        "cascade_vs_eisenberg_noe": -0.06638921832372183,
+        "eisenberg_noe_excess_over_baseline": 0.013632573713375076,
+        "cascade_vs_eisenberg_noe_excess_over_baseline": 0.012656186721984972,
+        "cascade_vs_debt_rank": -0.04114149369465272
       }
     }
   },
   "monte_carlo": {
     "draws": 20000,
     "ecosystem": {
-      "p10": 0.03352079203652627,
-      "median": 0.056504602935379546,
-      "p90": 0.0847195786769253,
-      "mean": 0.05822471019059044,
-      "min": 0.022631078126747476,
-      "max": 0.1117733903098245
+      "p10": 0.0322154745033091,
+      "median": 0.05414661469996512,
+      "p90": 0.0791691996005008,
+      "mean": 0.05506781114514416,
+      "min": 0.021338430289429947,
+      "max": 0.10873424539659958
     },
     "suppliers": {
       "Alphabet": {
-        "p10": 0.003163848865057657,
-        "median": 0.019449737465557344,
-        "p90": 0.05405864120577507,
-        "mean": 0.022901003176743092,
-        "min": 0.0017362542987425715,
-        "max": 0.07568307333523062
+        "p10": 0.0031924981777191777,
+        "median": 0.019506871608715927,
+        "p90": 0.0538126283059201,
+        "mean": 0.02288292754976082,
+        "min": 0.0017393201088708571,
+        "max": 0.07580745817414643
       },
       "Amazon": {
-        "p10": 0.0398010137546028,
-        "median": 0.08295567986950554,
-        "p90": 0.1485078605049224,
-        "mean": 0.08899055789084005,
-        "min": 0.02170758441013677,
-        "max": 0.20898076890481992
+        "p10": 0.04793409331304653,
+        "median": 0.08444631387453547,
+        "p90": 0.14195154743182592,
+        "mean": 0.09013892254922164,
+        "min": 0.027037726347680147,
+        "max": 0.19963831002273275
       },
       "Broadcom": {
         "p10": 0.0,
@@ -687,20 +691,20 @@
         "max": 0.0
       },
       "CoreWeave": {
-        "p10": 0.011522241676337629,
-        "median": 0.019387885150195943,
-        "p90": 0.027331146681423234,
-        "mean": 0.019419852327669143,
-        "min": 0.009466117477624977,
-        "max": 0.03054457539332433
+        "p10": 0.011599696278315266,
+        "median": 0.01956054539452818,
+        "p90": 0.027703081218460303,
+        "mean": 0.019629362952342536,
+        "min": 0.009477879500432893,
+        "max": 0.03239102449851422
       },
       "Microsoft": {
-        "p10": 0.07556506948830882,
-        "median": 0.12704231672733549,
-        "p90": 0.17899747166462646,
-        "mean": 0.127221075337261,
-        "min": 0.06183331362854667,
-        "max": 0.20087833982100278
+        "p10": 0.0760162243947139,
+        "median": 0.12818321521832385,
+        "p90": 0.18124391449618027,
+        "mean": 0.1284898795614639,
+        "min": 0.06202698374893425,
+        "max": 0.20973156163956827
       },
       "Nebius": {
         "p10": 0.0,
@@ -711,12 +715,12 @@
         "max": 0.0
       },
       "Nscale": {
-        "p10": 0.14441257446018277,
-        "median": 0.2416418579223748,
-        "p90": 0.33942388762129305,
-        "mean": 0.24196786289539424,
-        "min": 0.11887852017014112,
-        "max": 0.37970657119759343
+        "p10": 0.0,
+        "median": 0.05582700328006789,
+        "p90": 0.1391778839381316,
+        "mean": 0.06451652688941678,
+        "min": 0.0,
+        "max": 0.30426449398545585
       },
       "Oracle": {
         "p10": 0.0,
@@ -728,11 +732,11 @@
       }
     },
     "driver_correlation": {
-      "passthrough": 0.8738872777467815,
-      "bound": 0.46530368443038905,
-      "capacity_to_invest": 0.032775109748545195,
-      "conditional": 0.006703270903230928,
-      "loi": -0.006390946316405308
+      "passthrough": 0.9282551311062094,
+      "conditional": 0.2737379953105929,
+      "bound": 0.22495154806768225,
+      "capacity_to_invest": 0.04608392847233705,
+      "loi": 0.0016358743897670258
     },
     "grid": {
       "loi": [
@@ -770,54 +774,54 @@
       "parameter": "passthrough",
       "low_value": 0.3,
       "high_value": 0.9,
-      "low_result": 0.028286968537247242,
-      "high_result": 0.08682213381545849,
-      "base_result": 0.05722011550410747,
-      "swing": 0.058535165278211246
+      "low_result": 0.026230487040359622,
+      "high_result": 0.08100725477435204,
+      "base_result": 0.05322193795426385,
+      "swing": 0.05477676773399242
     },
     {
       "parameter": "attribution_bound",
       "low_value": "LOWER",
       "high_value": "UPPER",
-      "low_result": 0.04586992341535958,
-      "high_result": 0.07123456063788722,
-      "base_result": 0.05722011550410747,
-      "swing": 0.025364637222527638
-    },
-    {
-      "parameter": "capacity_to_invest",
-      "low_value": 0.2,
-      "high_value": 0.8,
-      "low_result": 0.05644647119885484,
-      "high_result": 0.05801554629787372,
-      "base_result": 0.05722011550410747,
-      "swing": 0.0015690750990188795
-    },
-    {
-      "parameter": "LOI_weight",
-      "low_value": 0.05,
-      "high_value": 0.6,
-      "low_result": 0.05729889618027909,
-      "high_result": 0.05710671427151118,
-      "base_result": 0.05722011550410747,
-      "swing": 0.0001921819087679147
+      "low_result": 0.04309053274906379,
+      "high_result": 0.06907311474793963,
+      "base_result": 0.05322193795426385,
+      "swing": 0.02598258199887584
     },
     {
       "parameter": "conditional_weight",
       "low_value": 0.25,
       "high_value": 0.8,
-      "low_result": 0.0572066574534679,
-      "high_result": 0.05723898931299999,
-      "base_result": 0.05722011550410747,
-      "swing": 3.233185953208789e-05
+      "low_result": 0.04654505698689667,
+      "high_result": 0.06138529153130074,
+      "base_result": 0.05322193795426385,
+      "swing": 0.014840234544404071
+    },
+    {
+      "parameter": "capacity_to_invest",
+      "low_value": 0.2,
+      "high_value": 0.8,
+      "low_result": 0.05231133262701569,
+      "high_result": 0.05416413203503532,
+      "base_result": 0.05322193795426385,
+      "swing": 0.0018527994080196272
+    },
+    {
+      "parameter": "LOI_weight",
+      "low_value": 0.05,
+      "high_value": 0.6,
+      "low_result": 0.05322193795426385,
+      "high_result": 0.05322193795426385,
+      "base_result": 0.05322193795426385,
+      "swing": 0.0
     },
     {
       "parameter": "assumed_term_years",
       "low_value": 3,
       "high_value": 8,
-      "low_result": 0.05722011550410747,
-      "high_result": 0.05722011550410747,
-      "base_result": 0.05722011550410747,
+      "low_result": 0.05322193795426385,
+      "high_result": 0.05322193795426385,
+      "base_result": 0.05322193795426385,
       "swing": 0.0
     }
   ],
