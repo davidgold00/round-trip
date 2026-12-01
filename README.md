@@ -1,6 +1,6 @@
 # Round-Trip AI
 
-**How much of an AI supplier's backlog comes from customers it helped finance?** Across 38 reviewed relationships, the central estimate is **$46.7 billion out of $2.72 trillion, or 1.72%**. The lower and upper financing assumptions give **1.39% to 18.22%** against the same backlog denominator. The evidence snapshot is October 5, 2026.
+**How much of an AI supplier's backlog comes from customers it helped finance?** Across 38 reviewed relationships, the central estimate is **$46.7 billion out of $2.72 trillion, or 1.72%**. The lower and upper financing assumptions give **1.39% to 18.22%** across the bound-specific backlog denominators. The evidence snapshot is October 5, 2026.
 
 A seller can invest in a customer that then contracts to buy its chips or cloud capacity. This project follows both payments. Its local deal agent reads filings and company releases, proposes who pays whom, quotes the evidence and sends each proposal to a reviewer. Only reviewed ledger entries contribute to the dashboard.
 
@@ -12,7 +12,7 @@ A seller can invest in a customer that then contracts to buy its chips or cloud 
 >
 > **Deep dive** · Follow the [numbered reading order](docs/README.md) from source data to evaluation and design decisions.
 
-The largest uncertainty is disclosure. Filings identify a customer for only 20.7% of the $2.72 trillion denominator. A zero measured relationship can mean the counterparty was never named.
+The largest uncertainty is disclosure. The coverage calculation weights suppliers by their high backlog estimates. Only 20.7% ties to a named buyer. A zero measured relationship can mean the counterparty was never named.
 
 ## How the system works
 

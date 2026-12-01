@@ -4,27 +4,33 @@
 
 **Point to make.** The dashboard measures how much supplier backlog can be traced to a customer that supplier also financed.
 
-- When a supplier invests in a customer, that customer may spend some of the funding back with the supplier.
 - Follow both arrows. An investment goes from seller to customer. A capacity purchase goes from customer back to seller.
-- The central reading is $46.7 billion of $2.72 trillion across 38 reviewed relationships, or 1.72%. The assumptions put it between 1.39% and 18.22% against the same denominator.
+- The central reading is $46.7 billion of $2.72 trillion across 38 reviewed relationships, or 1.72%. The assumptions put it between 1.39% and 18.22% across the financing and backlog assumptions.
 - Most backlog is anonymous. Only 20.7% of the denominator ties to named customers. The local model adds proposed relationships for a person to inspect.
 
 **Show this.** Open the Headline panel and the [system diagram](../README.md#how-the-system-works).
 
 ## Five minutes
 
-Start `make serve` in a second terminal. Keep the [How it works panel](http://localhost:8765/#how) open next to the shell.
+From the checkout with its Python environment active, run the following commands. Open `http://127.0.0.1:8765` after the last command.
 
-| Time | What to show | What to say |
-|---|---|---|
-| 0:00–0:45 | Headline | The central estimate attributes $46.7B of $2.72T in disclosed supplier backlog to customers with financing traceable to the seller. That is 1.72%. Only 20.7% of backlog has a named customer, so much of the denominator cannot be attributed. |
-| 0:45–1:30 | How it works → read the OpenAI release | Microsoft invested in OpenAI. The supply-side question is how much customer spending later goes back to a funder. The model proposes the funding arrow. |
-| 1:30–2:30 | `make demo` | This replays a local Qwen recording against the cached release. It proposes Microsoft → OpenAI, equity investment, $1 billion. The source establishes an investment. The reviewer still needs evidence for the precise instrument. |
-| 2:30–3:30 | `make explain ID=a_81cddd0804260229a87a` | The quote, source URL and entities pass. The model says “one billion” where the source says “$1 billion”. Find the same failure under both `verify` and `verify.retry`. Reconciliation says NEW and review says pending. |
-| 3:30–4:30 | How it works → open the linked Microsoft filing | The reviewed ledger already contains $13B in total funding commitments. NEW means the matching rule found no same transaction. A reviewer must resolve overlap, legal status and amount bounds. Approval exports a YAML, application changes the ledger, and publication rebuilds the metrics and dashboard. |
-| 4:30–5:00 | Return to Headline | An eligible new funding row can change the share of customer purchases attributed back to a supplier. A duplicate contributes zero additional dollars. The recorded proposal remains pending and contributes zero. |
+```bash
+make demo
+make explain ID=a_81cddd0804260229a87a
+make serve
+```
 
-[Original source, responses and checks](TRACE_EXAMPLE.md) · [Benchmark counts](../eval/RESULTS.md) · [Review commands](04-deal-agent.md#human-review-and-publication)
+**0:00–1:00 · Headline.** “How much supplier backlog comes from customers the supplier helped finance? The October 5, 2026 snapshot attributes $46.7 billion of $2.718 trillion to that relationship, or 1.72%. The range is 1.39–18.22%. The largest limitation is that 79.3% of backlog has no named buyer in the coverage calculation.” Click Show sources. In Money flow, select a company or an arrow to read a reviewed quote.
+
+**1:00–2:00 · Review & news → Recorded example.** Read the OpenAI release: “Microsoft is investing $1 billion in OpenAI”. The recorded local Qwen 7B model proposed Microsoft → OpenAI, an equity investment. The source establishes the financial direction. The reviewer still has to establish the instrument and whether subsequent cumulative disclosures cover the same dollars.
+
+**2:00–3:00 · Inspect the failure.** In the explanation, compare the source’s “$1 billion” with the model’s “one billion”. The number was right. The amount phrase failed the verbatim check, and the single repair repeated it. The proposal remained pending. The terminal shows the raw responses and each machine check. [Recorded evidence and checks](TRACE_EXAMPLE.md)
+
+**3:00–4:00 · Development evidence.** Count a match only when the payer, recipient and instrument agree. All proposals count, including failed checks. On fifteen dev passages the original rules found one of ten edges and returned eleven extras. The small-model v1 run found two and returned fifteen extras. Read the selected model’s row in the [development scorecard](../eval/RESULTS-dev.md). These passages overlap in source and do not measure full-filing accuracy.
+
+**4:00–5:00 · Stress lab.** Choose the 50% lab funding shock. Move pass-through from 60% to 80% and read the change in modeled backlog at risk. The control changes how a funding shortfall affects purchases. A real approval would export a reviewed promotion. Applying it would add or replace an identified ledger row. Publication would recalculate funding shares and stress results. This recorded candidate contributed zero published dollars.
+
+**Short answers.** Local inference sends structured requests to a downloaded model on loopback. Offline replay matches each request to recorded output. A machine check can catch a misquoted amount while accepting a reversed payer. Analysts compare obligations and tranches before applying updates. The next test is a separately labeled set of full filings with multi-party obligations and near-miss negatives. A failed attempt or a lower dev score belongs in the comparison. Reviewer time savings have not been measured.
 
 ## Fifteen minutes
 

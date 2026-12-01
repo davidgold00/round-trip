@@ -73,6 +73,7 @@ def demo():
             print(f"Pending candidate {row['id']}: {row['deal']['source_entity']} to {row['deal']['target_entity']}.")
             print("Review status: pending in the temporary queue. Published ledger changes: 0.")
             print(f"Follow the saved decision trail: make explain ID={row['id']}")
+            print("Dashboard location: Review & news > Recorded example. The demo queue is temporary.")
             return story
         finally:
             store.close()
