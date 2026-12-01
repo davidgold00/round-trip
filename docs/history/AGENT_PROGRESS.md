@@ -19,7 +19,7 @@ inputs and all analysis/stress/export steps running.
 | 8. Reuse ingestion | done | Stored news/cached filing input, explicit own-fetcher fallback |
 | 9. Pending panel | done | Read-only News card, existing styling; visual browser QA remains manual |
 | 10. README diet | done | Short overview; original sections preserved; detailed agent guide moved |
-| 11. Interview notes | done | Illustrative gold walkthrough and five honest Q&As |
+| 11. Research notes | done | Illustrative gold walkthrough and five honest Q&As |
 | 12. Prompt v2 | done | Opt-in, v1 unchanged/default, model/prompt cross-comparison |
 | 13. CI regression job | skipped | P5 gate unmet because item 5 remains partial |
 
@@ -309,17 +309,17 @@ Python compilation, diff whitespace and introduced em-dash checks pass.
 - Manual: follow the local benchmark and review workflow; real model results and
   visual browser checks remain pending as already recorded.
 
-## 11. Interview notes: done
+## 11. Research notes: done
 
 - Appended a plain-English AMD/Anthropic gold-document walkthrough covering
   triage, structured extraction, quote/USD checks, bounded repair, reconciliation,
   human review, promotions and publication. Clearly illustrative, not a model run.
-- Added five honest interview questions/answers about evidence of correctness,
+- Added implementation notes about evidence of correctness,
   local models, verifier limits, double counting and the next improvements.
   Includes actual rules counts/sample-size limits and Not measured LLM accuracy.
 - Verified full pytest and validate-only; checked appended text for em dashes.
 - Manual: run the benchmark before replacing any Not measured statement or
-  describing model/prompt quality in an interview.
+  making model or prompt quality claims.
 
 ## 12. Prompt v2: done, offline experiment only
 
@@ -348,3 +348,104 @@ Python compilation, diff whitespace and introduced em-dash checks pass.
 - The user explicitly gated P5 on completion of every earlier item. Item 5 still
   lacks three full-length primary-source passages, so this gate is not satisfied.
   No workflow was added or enabled. Revisit after the corpus coverage gap is closed.
+
+---
+
+# Night 2 progress (2026-11-10)
+
+Environment note for every item below: all commands ran from a new, gitignored
+`.venv` (Python 3.12.3, exact pins from `requirements.txt`). The default Anaconda
+Python 3.13 has older packages and fails `test_replay` on the untouched branch,
+because replay hashes pydantic's JSON schema and pydantic 2.10.3 serializes it
+differently from the pinned 2.12.4. In the pinned environment the untouched
+branch passed 171 of 171 tests.
+
+## 1. Freeze a held-out test split: done
+
+- `eval/gold/splits.json`: 15 dev and 10 test documents (40%). Made before any
+  model call, by a seeded search (`eval/gold/make_split.py`, seed 20261110) that
+  uses manifest strata and source-overlap groups only. Documents from one source
+  or one arrangement stay together, so test text cannot leak in by duplication.
+- Test contains 5 certain positives, 2 uncertain, 2 easy negatives, 1 hard negative.
+  Dev contains 7, 3, 3, 2 of the same strata.
+- Test subset SHA-256 `28dd06d237ea924f4981e52b59742641b370c470c5a608cd8ac8e2aa7816470a`
+  covers every test manifest entry plus its source text bytes.
+- `tests/deal_agent/test_splits.py` holds the frozen hash and ids as literals, so
+  editing the manifest and `splits.json` together still fails. It also proves that
+  a changed label, changed text or unassigned document is detected.
+- Added `eval --split dev|test` and `bench --split dev`. `bench` refuses test.
+  `eval --split test` refuses a second live score of the same configuration,
+  logged in `eval/gold/test_score_log.jsonl`; replaying its own cassette is allowed.
+- Reports now show counts beside every percentage, plus per-document latency and
+  total wall time. Existing count keys are unchanged; new keys are additive.
+- Consequence to know: item 8 adds documents to dev only, so test's share of the
+  corpus falls below 40% after the freeze. The 40% applied at the freeze.
+- Verified: full suite (179 passed), `eval --validate-only`, refresh parity test.
+- Check by hand: `eval/gold/splits.json` membership looks sensible to you.
+
+## 7 and 8. Full-length passages and dev expansion to 49 documents: done
+
+Done before the first model run, on purpose, so that every new label was written
+blind to model behaviour.
+- Added 24 dev-only documents with `eval/gold/add_dev_cases.py` (kept for provenance).
+  Every text and quote is cut by character position from the cached primary filing;
+  nothing is retyped. Each entry has URL, accession number and SHA-256.
+- Item 7: seven are complete filings or whole sections (`full_length: true`), which
+  meets the "at least 3". They include the Amazon 8-K Item 1.01, a Microsoft 10-Q
+  subsequent-event note and complete Nebius 6-Ks. `nscale_related_party_s1_2026` is
+  17,079 characters and spans two chunks, with untracked Aker, Arkon and Sandton
+  transactions as distractors. Nothing was stitched.
+- Item 8: totals are 49 documents, 35 positive, 14 negative, 14 uncertain, split 39
+  dev and 10 test. Test is unchanged and its hash test still passes. Test is now
+  20% of the corpus; the 40% applied at the freeze.
+- New positives cover confusable types (warrant vs equity, debt vs vendor financing,
+  compute vs cloud), deals with no dollar amount, and disclosures after June 2026.
+- Scarcity to know about: I searched all 617 cached filings. Sentences naming two
+  tracked companies and a dollar figure almost always describe a real deal. So the
+  six new hard negatives are mostly proxy peer tables and valuation tables, which
+  is narrower than I would like. Nine of the new positives are flagged uncertain.
+- One ledger-check change: `gold_ledger.py` now accepts both legacy debt families
+  for `debt_or_loan` and honours an explicit `ledger_unlinked` list per document.
+  Ledger, promotions and metric code are untouched.
+- Verified: full suite (180 passed), `eval --validate-only` (0 label failures, 26
+  matched, 0 mismatches, 0 ambiguous), refresh parity, test-split hash test.
+- Check by hand: labels and notes for the 14 uncertain documents, especially
+  `nscale_related_party_s1_2026`, which has six expected edges.
+
+## 9. Re-examine the five remaining uncertain labels: done, no label changed
+
+I searched all 617 cached filings and re-read the sources. No source settles any
+of the five, so none was resolved. Two are in the test split and could not have
+been edited anyway; for those, a change after scoring would invalidate the score.
+
+| Document | Split | Finding | Action |
+|---|---|---|---|
+| `microsoft_openai_2023` | test | Microsoft 10-Qs state "net recognized losses on equity method investments, including OpenAI" (for example 0000950170-24-118967). That is accounting treatment of the whole position, and it does not identify the instrument of the January 2023 tranche. | Logged only |
+| `oracle_openai_2024` | test | No cached filing from any company mentions Oracle and OpenAI within one sentence. The contractual payer stays unknown. | Logged only |
+| `oracle_openai_2025` | dev | Same: Oracle's filings never name OpenAI or Stargate. | Unchanged |
+| `nvidia_openai_2025` | dev | Nvidia 10-K 0001045810-26-000021, February 2026: "We are finalizing an investment and partnership agreement with OpenAI." The instrument is unstated, and it confirms no definitive agreement five months after the letter of intent. | Unchanged |
+| `nscale_nvidia_warrants` | dev | S-1 0001193125-26-395475: "In consideration for the warrants, NVIDIA agreed to guarantee up to $860,340,000 of our obligations under the lease agreement for the facility in Ward County, Texas." The sentence settles the facts but not the label. See below. | Unchanged |
+
+The Nscale sentence exposes a convention conflict that needs your decision. Warrants
+go from Nscale to Nvidia in exchange for a guarantee from Nvidia to Nscale, so value
+moves both ways. The reviewed ledger records Nvidia -> Nscale (financial support),
+while the same taxonomy records AMD -> OpenAI (issuer -> holder), and the extraction
+prompts say issuer -> beneficiary. Under the issuer rule this edge would be
+Nscale -> Nvidia. I did not pick one, because that is a methodology choice.
+
+- Verified: full suite, `eval --validate-only`, refresh parity. No gold label touched.
+- Check by hand: decide the warrant direction convention above.
+
+## 12. CI job: done
+
+- Added `.github/workflows/agent-ci.yml`: full test suite, `eval --validate-only
+  --strict-ledger`. It only runs when you push or open a PR. It never installs
+  Ollama or calls a model. Full git history is fetched for the parity test.
+- Added `tests/deal_agent/test_rules_baseline.py`, which reruns the rules extractor
+  and fails unless counts match the committed `eval/baselines/rules.json`.
+- Regenerated the rules baselines for the 49-document corpus: all documents 8 true
+  positives, 35 false positives, 47 false negatives (18.6% precision, 8/43; 14.5%
+  recall, 8/55). Certain-only: 3, 15, 28.
+- Last night's gate for this item was the missing full-length passages, closed by item 7.
+- Verified: full suite, validate-only, parity. The workflow itself cannot run until pushed.
+- Check by hand: the first run on GitHub after you push.

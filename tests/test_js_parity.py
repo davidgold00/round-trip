@@ -71,7 +71,7 @@ console.log(JSON.stringify({{
 
 
 def test_network_construction_matches(payloads):
-    cfg, e, b = payloads
+    cfg, e, b, site = payloads
     pynet = build_network(e, b, cfg, "central")
     js = run_js(js_driver(site, "central", {}, 0.6, 0.5))
     assert js["nodes"] == pynet.nodes
@@ -84,7 +84,7 @@ def test_network_construction_matches(payloads):
 
 @pytest.mark.parametrize("bound", ["low", "central", "high"])
 def test_cascade_matches_on_every_bound(payloads, bound):
-    cfg, e, b = payloads
+    cfg, e, b, site = payloads
     shock = {"OpenAI": 0.5, "Anthropic": 0.5}
     pynet = build_network(e, b, cfg, bound)
     py = cascade(pynet, shock, 0.6, 0.5, tol=1e-9, max_iter=200)
@@ -98,7 +98,7 @@ def test_cascade_matches_on_every_bound(payloads, bound):
 
 
 def test_all_scenario_presets_match(payloads):
-    cfg, e, b = payloads
+    cfg, e, b, site = payloads
     pynet = build_network(e, b, cfg, "central")
     sc = scenario_library(pynet, cfg)
     for key, p in sc.items():
@@ -114,7 +114,7 @@ def test_all_scenario_presets_match(payloads):
 
 def test_slider_overrides_match(payloads):
     """LOI and conditional weight sliders must reweight exactly as Python does."""
-    cfg, e, b = payloads
+    cfg, e, b, site = payloads
     shock = {"OpenAI": 0.5}
     for loi, cond, pt, cap in [(0.05, 0.25, 0.3, 0.2), (0.60, 0.80, 0.9, 0.8)]:
         pynet = build_network(e, b, cfg, "central", loi_weight=loi,

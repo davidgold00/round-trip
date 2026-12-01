@@ -289,7 +289,7 @@ def test_holdout_review_is_audited_but_cannot_feed_dev(runtime, deal_dict):
     from deal_agent.feedback import current_examples, sync_examples
     directory = ROOT / "eval/gold"
     before = (directory / "splits.json").read_bytes()
-    ids = set(json.loads(before)["test"])
+    ids = set(json.loads(before)["test_ids"])
     doc = next(d for d in json.loads((directory/"manifest.json").read_text())["documents"] if d["id"] in ids)
     review, ident = queued(runtime, {**deal_dict, "source_url": doc["source_url"]+"?utm_source=test"})
     review.reject(ident, "Test-source exclusion")

@@ -25,8 +25,8 @@ help:
 	@echo "Develop"
 	@echo "  setup         install the pinned Python dependencies"
 	@echo "  test          run the test suite, including refresh parity"
-	@echo "  guide         rebuild static interview evidence from the canonical sources"
-	@echo "  links         check local Markdown links, anchors and interview assets"
+	@echo "  guide         rebuild the static workflow guide from the canonical sources"
+	@echo "  links         check local Markdown links, anchors and workflow guide assets"
 	@echo "  clean         delete generated interim data and exports"
 
 .PHONY: demo explain links guide
@@ -73,7 +73,7 @@ audit:
 
 serve:
 	@echo "Dashboard at http://127.0.0.1:$(PORT)  (ctrl-c to stop)"
-	@cd site && $(PY) -m http.server $(PORT) --bind 127.0.0.1
+	@$(PY) -m http.server $(PORT) --bind 127.0.0.1 --directory site
 
 clean:
 	rm -rf data/interim/* data/processed/* outputs/*.json site/data/*.json

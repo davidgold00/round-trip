@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorded model responses and checks · Round-Trip AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%F0%9F%94%81%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="reading">
+<p><a href="../index.html#how">← AI workflow</a> · <a href="../index.html">Dashboard</a></p>
+<h1>Recorded model responses and checks</h1>
+<p><a href="trace.txt" download>Download the text trace</a></p><pre class="trace-log">Candidate a_81cddd0804260229a87a
+Source: OpenAI | 2019-07-22 | https://openai.com/index/microsoft-invests-in-and-partners-with-openai/
+Source text SHA-256: abf67d748d22f6de0345617f2a9d59bcfb14779d8c8eadede02e734f8185ddc3
+Evidence: Microsoft is investing $1 billion in OpenAI to support us building artificial general intelligence (AGI) with widely distributed economic benefits.
+Recorded local inference run: a64e32868cb44af7931521fef23a1237
+Keyword triage: admitted; companies Microsoft, OpenAI; terms investing, billion.
+triage prompt v1 | template 474341b44a23ae31058714f9dc4e488115f1a9841f28f91131c4b74582e3e428
+Raw qwen2.5:7b-instruct triage response:
+{
+  &quot;relevant&quot;: true,
+  &quot;reason&quot;: &quot;The passage describes a financial relationship between Microsoft and OpenAI, specifically an investment of $1 billion, which fits the criteria of a deal as defined.&quot;
+}
+Model triage: The passage describes a financial relationship between Microsoft and OpenAI, specifically an investment of $1 billion, which fits the criteria of a deal as defined.
+extract prompt v1 | template e7de3ceb1ad467deb6935ac7e081f384f161c49b0fd1df71c407de7bddf361e1
+Raw qwen2.5:7b-instruct extract response:
+{
+  &quot;edges&quot;: [
+    {
+      &quot;source_entity&quot;: &quot;Microsoft&quot;,
+      &quot;target_entity&quot;: &quot;OpenAI&quot;,
+      &quot;deal_type&quot;: &quot;equity_investment&quot;,
+      &quot;consideration_type&quot;: &quot;cash&quot;,
+      &quot;amount_usd&quot;: 1000000000,
+      &quot;amount_text&quot;: &quot;one billion&quot;,
+      &quot;term_or_duration&quot;: null,
+      &quot;announced_date&quot;: &quot;2019-07-22&quot;,
+      &quot;source_url&quot;: &quot;https://openai.com/index/microsoft-invests-in-and-partners-with-openai/&quot;,
+      &quot;evidence_quote&quot;: &quot;Microsoft is investing $1 billion in OpenAI to support us building artificial general intelligence (AGI) with widely distributed economic benefits.&quot;,
+      &quot;confidence&quot;: 1,
+      &quot;rationale&quot;: &quot;Directly stated in the passage.&quot;
+    }
+  ]
+}
+verify: failed
+  verbatim_quote: pass
+  known_nodes: pass
+  source_url: pass
+  entities_in_text_or_filer_metadata: pass
+  USD_amount: fail | amount_text is missing from evidence_quote
+retry prompt v1 | template 1989d18a64d447638c8d2623af75ce05e34710fd71241242ff228e74321c7f89
+Raw qwen2.5:7b-instruct retry response:
+{
+  &quot;edges&quot;: [
+    {
+      &quot;source_entity&quot;: &quot;Microsoft&quot;,
+      &quot;target_entity&quot;: &quot;OpenAI&quot;,
+      &quot;deal_type&quot;: &quot;equity_investment&quot;,
+      &quot;consideration_type&quot;: &quot;cash&quot;,
+      &quot;amount_usd&quot;: 1000000000.0,
+      &quot;amount_text&quot;: &quot;one billion&quot;,
+      &quot;term_or_duration&quot;: null,
+      &quot;announced_date&quot;: &quot;2019-07-22&quot;,
+      &quot;source_url&quot;: &quot;https://openai.com/index/microsoft-invests-in-and-partners-with-openai/&quot;,
+      &quot;evidence_quote&quot;: &quot;Microsoft is investing $1 billion in OpenAI to support us building artificial general intelligence (AGI) with widely distributed economic benefits.&quot;,
+      &quot;confidence&quot;: 1.0,
+      &quot;rationale&quot;: &quot;Directly stated in the passage.&quot;
+    }
+  ]
+}
+verify.retry: failed
+  verbatim_quote: pass
+  known_nodes: pass
+  source_url: pass
+  entities_in_text_or_filer_metadata: pass
+  USD_amount: fail | amount_text is missing from evidence_quote
+Reconcile: NEW | No same-direction, same-type deal with shared source/date or unique expansion antecedent
+Human review: pending
+Ledger and dashboard effect: no applied promotion. Eligible funding enters OpenAI&#x27;s documented funding denominator and the funding network used by stress. A duplicate adds no new dollars.
+</pre></main>
+</body>
+</html>

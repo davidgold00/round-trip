@@ -1,0 +1,1 @@
+On September 16, 2025, we announced a UK AI infrastructure commitment in partnership with NVIDIA, Microsoft, and Open AI to establish Stargate UK, an overarching infrastructure platform designed to deploy OpenAI’s technology in the United Kingdom, with a particular focus on sovereign workloads. In April 2026, OpenAI withdrew from the Stargate UK partnership.

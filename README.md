@@ -1,175 +1,72 @@
 # Round-Trip AI
 
-**How much of an AI supplier's backlog comes from customers it helped finance?** Across 38 reviewed relationships, the central estimate is **$46.7 billion out of $2.72 trillion, or 1.72%**. The lower and upper financing assumptions give **1.39% to 18.22%** across the bound-specific backlog denominators. The evidence snapshot is October 5, 2026.
+Round-Trip AI traces how much AI infrastructure backlog comes from customers their suppliers helped finance. When a supplier funds a customer that also buys its chips or cloud capacity, following both payments makes the dependence visible. This matters when assessing how exposed supplier demand is to a change in customer funding.
 
-A seller can invest in a customer that then contracts to buy its chips or cloud capacity. This project follows both payments. Its local deal agent reads filings and company releases, proposes who pays whom, quotes the evidence and sends each proposal to a reviewer. Only reviewed ledger entries contribute to the dashboard.
+The October 5, 2026 snapshot attributes **$46.7 billion of $2.72 trillion** in disclosed backlog to that relationship, or **1.72%** centrally. Different financing and backlog assumptions span **1.39% to 18.22%**. Customer identity is the main measurement gap. Only **20.7%** of the high-backlog coverage denominator is attributable to named customers. The dashboard shows the sources and assumptions behind each figure.
 
-> **Start here**
->
-> **60 seconds** · Read the headline above and follow the [system diagram](#how-the-system-works).
->
-> **5 minutes** · Open **How it works** on the dashboard. Follow the [interview walkthrough](docs/WALKTHROUGH.md#five-minutes) from one disclosure to the review decision.
->
-> **Deep dive** · Follow the [numbered reading order](docs/README.md) from source data to evaluation and design decisions.
+## Open the dashboard
 
-The largest uncertainty is disclosure. The coverage calculation weights suppliers by their high backlog estimates. Only 20.7% ties to a named buyer. A zero measured relationship can mean the counterparty was never named.
+- [Dashboard](https://davidgold00.github.io/round-trip/) shows the headline, the financing network, the reviewed ledger, and the interactive stress lab.
+- [AI workflow](https://davidgold00.github.io/round-trip/#how) follows a real Qwen run from source disclosure through structured extraction, a failed evidence check, repair, and review.
+- [Dashboard walkthrough](docs/WALKTHROUGH.md) connects that run to what changes the published numbers and how to reproduce the work.
+
+To open the bundled dashboard offline, serve it with Python 3.12 and Make. This step uses the standard library and committed data.
+
+```bash
+make serve
+```
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Use `make serve PORT=8766` if the default port is occupied. The hosted dashboard serves the static `site/` directory from `main`.
 
 ## How the system works
 
 ```mermaid
 flowchart TD
-    S["SEC EDGAR, company IR and GDELT"] --> R["Filing rules and news tags"]
-    S --> A["Local deal agent"]
-    R --> V["Verify source in human review"]
-    A --> C["Check quote, amount and entities"]
-    C --> Q["Review inbox"]
-    V --> Q
-    Q --> H["Reviewer approves a sourced change"]
-    H --> P["Promotion and audit"]
-    P --> L["Reviewed ledger"]
-    L --> M["Exposure metrics"]
-    L --> T["Stress test"]
-    M --> D["Dashboard"]
-    T --> D
+    S["SEC filings, company releases and stored news"] --> A["Cache and chunk source text"]
+    S --> R["Filing rules and news tags"]
+    A --> T["Keyword filter and local model triage"]
+    T --> X["Local model returns a structured deal"]
+    X --> V{"Python checks quote, amount, entities and URL"}
+    V -->|Failure| B["One model repair and deterministic recheck"]
+    V -->|Pass| C["Compare against existing deals"]
+    B --> C
+    C --> Q["Pending review"]
+    R --> Q
+    Q --> H["Reviewer confirms payment roles, terms and evidence"]
+    H --> P["Apply an audited promotion to the ledger"]
+    P --> D["Recompute exposure, stress and the dashboard"]
 ```
 
-Open the combined worklist with `python -m deal_agent inbox`. Filing and news candidates live in CSV. Agent proposals live in SQLite and carry machine verification and repair history. Both routes require a human decision.
+The model proposes evidence to read and relationships to verify. The review boundary is what makes those proposals usable for research. A copied quote can still support the wrong payer, instrument, or amount basis. A later filing can restate a commitment the ledger already tracks. The workflow gives a reviewer the source, quote, failed checks and potential matches before publication.
 
-## Run it
+Read the [implementation map](docs/04-deal-agent.md#implementation-map), [recorded trace](docs/TRACE_EXAMPLE.md), and [development results](eval/RESULTS-dev.md). The [research docs](docs/README.md) cover the financial methods and design decisions.
 
-From a full Git checkout, use Python 3.12 and GNU Make. Install once in an isolated environment. The refresh parity test also reads an earlier Git commit. Install Node.js to include the browser/Python stress parity tests.
+## Run the agent
+
+Set up the pinned dependencies once. Install Node.js to include the JavaScript/Python stress parity tests.
 
 ```bash
 python3.12 -m venv .venv
-. .venv/bin/activate
+source .venv/bin/activate
 make setup
-make demo
-make explain ID=a_81cddd0804260229a87a
-make serve
 ```
 
-Open [the How it works panel](http://localhost:8765/#how). The dashboard files are bundled. Demo, explain, inbox, tests and serving work offline after setup. The demo uses a temporary queue and the saved Qwen recording. It shows the 2019 OpenAI release, the failed amount-text check and the unsuccessful repair.
-
-| Task | Requirements |
+| Task | Command |
 |---|---|
-| See pending evidence | `python -m deal_agent inbox` prints the inspection command for each candidate. |
-| Rebuild financial outputs | `python -m deal_agent publish` computes from the local reviewed ledger. |
-| Run the local model | Start Ollama and download the desired weights. `python -m deal_agent run --source news` reads the stored corpus and leaves proposals pending. |
-| Update the public sources | Copy `.env.example` to `.env`, set your SEC contact locally, then run `make refresh`. This fetches filings and news and rebuilds the snapshot. |
+| Replay three real Qwen responses offline in a temporary queue | `make demo` |
+| Read the raw responses, checks, retry and final status | `make explain ID=a_81cddd0804260229a87a` |
+| Inspect the combined filing, news and agent review inbox | `python -m deal_agent inbox` |
+| Propose deals from bundled sources using Ollama | `python -m deal_agent run --source news` |
+| Compare rules and prompt variants on development data | `make agent-bench AGENT_BENCH_ARGS="--models qwen2.5:7b-instruct --prompt-versions v1 roles span"` |
+| Rebuild from the reviewed ledger | `python -m deal_agent publish` |
+| Run the test suite | `make test` |
 
-One reviewed example illustrates why review matters. Microsoft disclosed $13 billion of total funding commitments to OpenAI. The demo finds an older $1 billion announcement. Adding both without checking whether the total includes the earlier investment could double count it. [Microsoft filing](https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm)
+Live inference uses a downloaded model over loopback. Start [Ollama](https://ollama.com/download) and run `ollama pull qwen2.5:7b-instruct` before the live commands. The [agent guide](docs/04-deal-agent.md) includes a one-source run and the approval, application and publication commands. The [evaluation guide](docs/05-evaluation.md) explains the corpora, the original rules comparison and how to replay the published 15-passage model run.
 
-### Other targets
+For new public sources, copy `.env.example` to `.env`, set your SEC contact and run `make refresh`. The manual [refresh workflow](.github/workflows/refresh.yml) takes the same contact from the `SEC_USER_AGENT` repository secret. Its schedule is disabled.
 
-| target | what it does |
-|---|---|
-| `make ingest` | SEC submissions, XBRL company facts, filing documents, all cached |
-| `make extract` | regenerate `ledger/candidates.csv` from cached filing text |
-| `make build` | compute exposure metrics into `outputs/` and `site/data/` |
-| `make stress` | cascade, Monte Carlo, cross-check methods, tornado |
-| `make news` | EDGAR 8-K items, IR feeds, GDELT; tag and deduplicate |
-| `make test` | the test suite |
-| `make audit` | re-verify a random sample of ledger rows against their sources |
-| `make serve` | serve the static dashboard |
+## Read the results
 
-## What is in here
-
-```
-ledger/        edges.csv, backlog.csv, nodes.csv, candidates.csv, snapshots/
-src/           the pipeline: ingest, extract, review, metrics, stress, news, refresh
-site/          the static dashboard: index.html, app.js, cascade.js, vendor/
-tests/         toy-graph correctness, direction, tiers, parity, rate limiter
-outputs/       metrics.json, stress.json, coverage.md, audit.md, changelog.md
-docs/          METHODOLOGY.md
-DECISIONS.md   pre-registered metric definitions, then every judgement call since
-STATE.md       what is done, what is next, known issues
-```
-
-## How a number becomes a number
-
-1. **Ingest.** SEC EDGAR only, with a declared User-Agent, five requests per
-   second, disk cache, retries with exponential backoff.
-2. **Extract.** Rules and regex find dollar amounts near counterparty names and
-   financing verbs. These are **candidates**, written to
-   `ledger/candidates.csv`. They count toward nothing.
-3. **Review.** A human reads the source and promotes the supported ones.
-   The optional agent has a separate SQLite review queue, described below:
-
-   ```bash
-   python -m src.review list                 # pending queue, largest first
-   python -m src.review show c_abc123        # the full context window
-   python -m src.review promote c_abc123 \
-       --quote "verbatim text from the filing, under 25 words" \
-       --edge-type equity_investment --status conditional \
-       --amount-low 0 --amount-high 5000000000
-   python -m src.review reject c_abc123 --reason "false positive, capex guidance"
-   python -m src.review batch ledger/promotions.yaml   # a reviewed batch
-   python -m src.review verify                          # validate the ledger
-   ```
-
-   The command refuses a promotion without a quote, refuses a quote of 25 words
-   or more, refuses a T1 row without an accession number, and refuses T4
-   evidence outright. `tests/test_no_autopromote.py` parses `src/extract.py` to
-   confirm it can never write to the ledger.
-
-4. **Compute.** `src/metrics.py` builds the backlog dependency matrix, the
-   funding provenance readings and the structure analysis. `src/stress.py` runs
-   the cascade, the Monte Carlo and two cross-check methods.
-5. **Publish.** `src/site_data.py` writes the JSON the dashboard reads. Every
-   figure on the page resolves to the ledger rows that produced it, with a
-   source link, a verbatim quote and an as-of date.
-
-## Serving the dashboard
-
-`make serve` serves `site/` locally. A static host can serve that same directory. A GitHub Pages deployment would need to publish the contents of `site/` through a Pages workflow or a supported publishing source.
-
-### Optional daily refresh
-
-`.github/workflows/refresh.yml` runs `make refresh` on a cron and commits the
-updated data. It is **disabled by default**: the `schedule` trigger is commented
-out and it only runs on manual dispatch. To enable it, uncomment the schedule
-block and add a repository secret `SEC_USER_AGENT` with your contact string.
-It runs inside the GitHub Actions free tier.
-
-## What this cannot tell you
-
-* **Most of the backlog has no name on it.** 79.3% of the disclosed backlog
-  here is owed by customers no filing identifies. Broadcom and Oracle name no
-  customer at all. Their exposure is unmeasurable, not low, and the dashboard
-  says so rather than printing a zero and moving on.
-* **Private labs file nothing.** OpenAI, Anthropic and xAI publish no periodic
-  reports. Every number touching them comes from a counterparty or their own
-  press release and is reported as a range.
-* **Some real instruments have no dollar figure.** AMD's warrants to OpenAI and
-  Meta are 160 million shares each at a cent, with no value disclosed. The
-  Broadcom gigawatt agreements with OpenAI and Anthropic carry no dollars. These
-  are in the ledger at zero and contribute nothing to the dollar-weighted
-  readings.
-* **The two companies most associated with vendor financing cannot be measured.**
-  Nvidia and AMD sell on purchase orders and disclose no product backlog, so
-  there is no denominator for them. They carry no headline number here.
-* **The stress result is assumption-dominated.** The widest parameter swing is
-  larger than half the base result. Pass-through alone is worth 5.9 percentage
-  points. Treat the stress numbers as a structured way to reason about the
-  shape of a shock, not as a forecast.
-* **This is analysis, not investment advice.** No price targets, no
-  recommendations, no view on any security.
-
-## Honesty rules this project runs on
-
-1. Nothing enters the ledger from memory. Every edge has a source URL, and a
-   quote, and an accession number if it is an SEC filing. Background knowledge
-   decides what to look for; it is never evidence.
-2. The headline admits SEC filings and company releases only. Media reports
-   appear in a separate labelled view. Rumour is never counted.
-3. Binding and non-binding are distinguished, and conditional money is never
-   counted at full weight by default.
-4. Private companies are reported as ranges, never point estimates.
-5. Every figure links to the rows that generate it and shows its as-of date.
-6. The dashboard states what it cannot see, in specifics, on the front page.
-
-## Licence and data
-
-Code is yours to use. The data is public: SEC EDGAR filings, company press
-releases and GDELT metadata. Only headlines, links, dates, publishers and short
-snippets are stored from news sources; article bodies are never fetched.
+- **Exposure** weights named customer commitments by the supplier's share of their documented funding. Evidence tiers, conditionality and backlog assumptions change the range. [Metrics methodology](docs/03-metrics-and-stress.md)
+- **Stress lab** propagates a hypothetical funding shock through purchase commitments. Change pass-through to see how strongly the modeled result depends on how customers respond to a funding shortfall. [Stress methodology](docs/03-metrics-and-stress.md#stress-test)
+- **Source coverage** determines which relationships can be measured. Oracle and Broadcom disclose backlog without naming the relevant buyers. Nvidia and AMD lack a comparable product-backlog denominator in this snapshot. [Source and ledger guide](docs/02-data-and-ledger.md)

@@ -37,7 +37,7 @@ ledger. 62 tests pass.
 | 3, cascade stress | done. Fixed-point cascade, 20k Monte Carlo, Eisenberg-Noe and DebtRank cross-checks, tornado |
 | 4, news monitor | done. EDGAR 8-K items, IR RSS, GDELT. Review queue. `make refresh` with changelog. GitHub Actions workflow, disabled by default |
 | 5, dashboard | done. Eight panels, light and dark, mobile-friendly, D3 vendored locally, client-side stress lab at parity with Python |
-| 6, quality and docs | done. 62 tests, self-audit with corrections applied, README, METHODOLOGY, interview notes |
+| 6, quality and docs | done. 62 tests, self-audit with corrections applied, README, METHODOLOGY, research notes |
 
 ## Known issues and open items
 

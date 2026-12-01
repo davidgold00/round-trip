@@ -1,16 +1,28 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Five-minute walkthrough · Round-Trip AI</title><link rel="stylesheet" href="../styles.css">
-<main class="reading"><a href="../index.html">← Research dashboard</a><h1>Five-minute walkthrough</h1>
-<p>From the checkout with its Python environment active, run the following commands. Open <code>http://127.0.0.1:8765</code> after the last command.</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five-minute walkthrough · Round-Trip AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='13' font-size='13'%3E%F0%9F%94%81%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<main class="reading">
+<p><a href="../index.html#how">← AI workflow</a> · <a href="../index.html">Dashboard</a></p>
+<h1>Five-minute walkthrough</h1>
+<ol>
+<li><strong>Headline.</strong> The October 5, 2026 snapshot estimates $46.7 billion of $2.72 trillion in supplier-financed backlog, or 1.72%. The 1.39% to 18.22% range reflects financing and backlog assumptions. About 79% of the high-backlog coverage denominator lacks a named buyer. Open <strong>Show sources</strong> to see the reviewed relationships and use <strong>Money flow</strong> to follow payments in both directions.</li>
+<li><strong>AI workflow.</strong> Follow the recorded Microsoft → OpenAI case. OpenAI said Microsoft was investing $1 billion. Local Qwen triaged the text as relevant and proposed an equity investment. The number matched the source, but the amount-text field said “one billion” and the quote said “$1 billion”. The one repair repeated the mismatch. The proposal stayed pending. <a href="trace.html">Recorded evidence and checks</a></li>
+<li><strong>Review &amp; news.</strong> Open the recorded review item to see the original quote, amount, checks and reconciliation. The earlier $1 billion and a later $13 billion cumulative disclosure need to be compared before any amount can be approved. An approval exports reviewed terms. Applying the export and rebuilding publishes the effect. The recorded example contributes $0.</li>
+<li><strong>Development evaluation.</strong> The same 15 saved passages yielded 3 correctly matched edges out of 9 Qwen proposals and 1 out of 12 rules proposals. There were 10 expected edges. Matching requires the payer, recipient and instrument to agree. Failed verification stays in the score. <a href="development.html">Development scorecard</a></li>
+<li><strong>Stress lab.</strong> Choose the 50% lab funding shock and move pass-through from 60% to 80%. The comparison shows how an assumption about reduced purchases changes modeled backlog at risk.</li>
+</ol>
+<p>After running <code>make setup</code> in the project environment, use these commands to inspect the exact recorded path from the terminal.</p>
 <pre><code class="language-bash">make demo
 make explain ID=a_81cddd0804260229a87a
-make serve
 </code></pre>
-<p><strong>0:00–1:00 · Headline.</strong> “How much supplier backlog comes from customers the supplier helped finance? The October 5, 2026 snapshot attributes $46.7 billion of $2.718 trillion to that relationship, or 1.72%. The range is 1.39–18.22%. The largest limitation is that 79.3% of backlog has no named buyer in the coverage calculation.” Click Show sources. In Money flow, select a company or an arrow to read a reviewed quote.</p>
-<p><strong>1:00–2:00 · Review &amp; news → Recorded example.</strong> Read the OpenAI release: “Microsoft is investing $1 billion in OpenAI”. The recorded local Qwen 7B model proposed Microsoft → OpenAI, an equity investment. The source establishes the financial direction. The reviewer still has to establish the instrument and whether subsequent cumulative disclosures cover the same dollars.</p>
-<p><strong>2:00–3:00 · Inspect the failure.</strong> In the explanation, compare the source’s “$1 billion” with the model’s “one billion”. The number was right. The amount phrase failed the verbatim check, and the single repair repeated it. The proposal remained pending. The terminal shows the raw responses and each machine check. <a href="trace.txt">Recorded evidence and checks</a></p>
-<p><strong>3:00–4:00 · Development evidence.</strong> Count a match only when the payer, recipient and instrument agree. All proposals count, including failed checks. On fifteen dev passages the original rules found one of ten edges and returned eleven extras. The small-model v1 run found two and returned fifteen extras. Read the selected model’s row in the <a href="development.html">development scorecard</a>. These passages overlap in source and do not measure full-filing accuracy.</p>
-<p><strong>4:00–5:00 · Stress lab.</strong> Choose the 50% lab funding shock. Move pass-through from 60% to 80% and read the change in modeled backlog at risk. The control changes how a funding shortfall affects purchases. A real approval would export a reviewed promotion. Applying it would add or replace an identified ledger row. Publication would recalculate funding shares and stress results. This recorded candidate contributed zero published dollars.</p>
-<p><strong>Short answers.</strong> Local inference sends structured requests to a downloaded model on loopback. Offline replay matches each request to recorded output. A machine check can catch a misquoted amount while accepting a reversed payer. Analysts compare obligations and tranches before applying updates. The next test is a separately labeled set of full filings with multi-party obligations and near-miss negatives. A failed attempt or a lower dev score belongs in the comparison. Reviewer time savings have not been measured.</p>
-</main></html>
+<p>The replay uses a temporary SQLite queue and the three saved responses. Its trace includes the raw model output, verification, retry and reconciliation. To see what opens a fresh model call or commits a review decision, follow the code in the <a href="https://github.com/davidgold00/round-trip/blob/main/docs/04-deal-agent.md#implementation-map">implementation guide</a>.</p>
+</main>
+</body>
+</html>

@@ -296,3 +296,38 @@ svg .axislabel { fill: var(--text-secondary); }
 .reading h1 { margin-top: 18px; font-size: 2rem; }
 .reading pre { overflow-x: auto; background: var(--surface-1); border: 1px solid var(--border); padding: 14px; }
 .reading table { display: block; overflow-x: auto; }
+
+:root { --link: #185eae; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) { --link: #86bbff; }
+}
+:root[data-theme="dark"] { --link: #86bbff; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: .16em; }
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 100;
+  transform: translateY(-150%); padding: 8px 12px; background: var(--surface-1);
+}
+.skip-link:focus { transform: none; }
+main, section.panel, #recordedExample summary { scroll-margin-top: 9rem; }
+nav.tabs button { min-height: 44px; }
+nav.tabs button:focus-visible { outline-offset: -3px; }
+.guide-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; }
+.guide-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 6px 12px; border: 1px solid currentColor; border-radius: 8px;
+  font-weight: 650;
+}
+.workflow-intro h2 { font-size: clamp(1.25rem, 3vw, 1.7rem); }
+.workflow-intro p { max-width: 76ch; }
+#panel-how .card > h3 { margin-top: 0; font-size: 1.1rem; }
+#panel-how blockquote {
+  margin: 16px 0; padding-left: 14px; border-left: 3px solid var(--series-1);
+  font-size: 1.07rem;
+}
+.workflow-steps { margin: 20px 0 0; padding-left: 26px; }
+.workflow-steps li { padding-left: 6px; border-top: 1px solid var(--border); }
+.workflow-steps li::marker { font-weight: 700; }
+.workflow-steps summary { cursor: pointer; padding: 12px 2px; font-weight: 650; }
+.workflow-steps summary span { margin-left: 6px; color: var(--text-secondary); font-size: .82rem; font-weight: 400; }
+.workflow-steps details p { max-width: 76ch; margin: 0 0 12px; }
+.reading .trace-log { white-space: pre-wrap; overflow-wrap: anywhere; }

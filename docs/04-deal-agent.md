@@ -14,6 +14,27 @@ flowchart TD
     Q --> H["Pending human review"]
 ```
 
+## Implementation map
+
+| Stage | Input and output | Read the code |
+|---|---|---|
+| Acquire and persist | SEC and company feed documents or stored news → source metadata, raw/text hashes and cache records | [Fetch](../deal_agent/fetch.py), [news input](../deal_agent/news_input.py), [store](../deal_agent/store.py) |
+| Chunk and triage | Overlapping source chunks → entity/keyword hits, then a structured relevance decision for admitted chunks | [Pipeline](../deal_agent/pipeline.py), [triage prompt](../deal_agent/prompts/v1/triage.txt) |
+| Extract | Source text and public metadata → typed payer, recipient, instrument, amount and quote | [Provider](../deal_agent/provider.py), [JSON models](../deal_agent/models.py), [extraction prompt](../deal_agent/prompts/v1/extract.txt) |
+| Verify and repair | Parsed proposal and exact source → per-check result, one bounded repair when applicable, and retained attempts | [Verifier](../deal_agent/verify.py), [retry prompt](../deal_agent/prompts/v1/retry.txt), [trace](../deal_agent/trace.py) |
+| Reconcile and queue | Canonical proposal, reviewed rows and pending records → NEW, UPDATE or DUPLICATE with matching context | [Reconciliation](../deal_agent/reconcile.py), [pending export](../deal_agent/pending.py) |
+| Review and publish | Human decision and checked terms → audited export, applied ledger row, rebuilt metrics and stress JSON | [Agent review](../deal_agent/review.py), [promotion application](../src/review.py), [site data](../src/site_data.py) |
+| Evaluate and iterate | Saved labeled passages and recordings → rules/model comparison, per-document errors and reusable development examples | [Scorer](../deal_agent/evaluate.py), [benchmark](../deal_agent/benchmark.py), [feedback](../deal_agent/feedback.py) |
+
+The extractor calls Ollama using a JSON schema in the request. Python validates
+the actual response and controls each transition. Only triage, extraction and
+bounded repair call the model. The deterministic stages can be checked
+independently, and the provider can replay the same model responses offline.
+A passing check means the reported fields passed their applicable tests. The
+verifier can skip the USD check when the model leaves the number null, and the
+reviewer still needs to check omissions, the instrument and the payment roles.
+[Worked trace with raw responses](TRACE_EXAMPLE.md)
+
 ## Setup
 
 Use Python 3.12. Install [Ollama](https://ollama.com/download), open this repository
@@ -63,8 +84,8 @@ python -m deal_agent publish               # retry/rebuild approved data, no net
 make serve                                # http://localhost:8765
 ```
 
-An offline smoke check that creates a real pending review from an attributed
-local excerpt, without contacting the SEC:
+The following example runs fresh local inference on a saved excerpt. It uses
+Ollama over loopback and creates a pending candidate if extraction finds a deal.
 
 ```bash
 python -m deal_agent import-file eval/gold/texts/nvidia_openai_2025.txt \
@@ -105,7 +126,6 @@ use the project's existing promotions mechanism. No model writes the ledger.
 
 1. Run `python -m deal_agent review list` and inspect a candidate with
    `python -m deal_agent review show ID`.
-2. Run `python -m deal_agent review --actor analyst` for interactive
 2. Run `python -m deal_agent review --actor "reviewer-01"` for interactive
    edit/reject/approve. Read the original source and choose the publication quote,
    legal status, amount bounds and rationale. Approval exports a YAML and records
@@ -123,7 +143,6 @@ updates that row rather than appending a second copy. Distinct same-day contract
 require an explicit NEW decision and receive stable distinct edge ids.
 
 If the ledger changed before application, batch refuses the stale review.
-Use `python -m deal_agent review reopen ID --actor analyst --reason "..."`,
 Use `python -m deal_agent review reopen ID --actor "reviewer-01" --reason "..."`,
 then review the candidate again. A new revision preserves the old YAML and audit.
 Application refuses a reopened export, and rerunning an applied export reports the existing decision. An applied approval cannot be reopened; a later restatement needs a new reviewed
@@ -134,9 +153,7 @@ ledger fields. Existing filing/news queues and promotion files are unchanged.
 Noninteractive review actions are also available:
 
 ```bash
-python -m deal_agent review show CANDIDATE_ID --json /tmp/deal-edit.json
-python -m deal_agent review edit CANDIDATE_ID --json /tmp/deal-edit.json --actor analyst --reason "Corrected payer from source"
-python -m deal_agent review reject CANDIDATE_ID --actor analyst --reason "Already reviewed"
+python -m deal_agent review show CANDIDATE_ID
 python -m deal_agent review edit CANDIDATE_ID --json /tmp/deal-edit.json --actor "reviewer-01" --reason "Corrected payer from source"
 python -m deal_agent review reject CANDIDATE_ID --actor "reviewer-01" --reason "Already reviewed"
 python -m deal_agent review audit
@@ -180,4 +197,4 @@ families and browser/Python stress parity are preserved.
 4. A reopened approval becomes ineligible until the next decision. Read the latest state with `current_examples`.
 5. Frozen test URLs, source hashes and exact evidence quotes are excluded. Eligible examples can be curated for future development runs.
 
-SQLite keeps chunk checkpoints by document. Retain the local state directory when updating the branch. For a new configuration, benchmark in the isolated evaluator. The read-only News panel shows recent proposals after `python -m deal_agent export-pending`. For offline rehearsal use `make demo`. [Evaluation and recordings](05-evaluation.md).
+SQLite keeps chunk checkpoints by document. Retain the local state directory when updating the branch. For a new configuration, benchmark in the isolated evaluator. The read-only News panel shows recent proposals after `python -m deal_agent export-pending`. For offline replay use `make demo`. [Evaluation and recordings](05-evaluation.md).

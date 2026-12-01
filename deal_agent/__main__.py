@@ -154,7 +154,6 @@ def parser():
         command.add_argument("--provider", choices=["ollama", "record", "replay"], default="ollama")
         command.add_argument("--cassette", type=Path)
         command.add_argument("--prompt-version", choices=PROMPT_VERSIONS)
-    evaluate.add_argument("--split", choices=["dev", "test"])
     evaluate.add_argument("--model", help="Downloaded local Ollama model")
     evaluate.add_argument("--gold", type=Path, default=None)
     evaluate.add_argument("--output", type=Path, default=None)
@@ -166,12 +165,13 @@ def parser():
     evaluate.add_argument("--strict-ledger", action="store_true", help="Fail on ledger mismatches or ambiguous source matches")
     evaluate.add_argument("--extractor", choices=["llm", "rules"], default="llm")
     evaluate.add_argument("--exclude-uncertain", action="store_true")
+    evaluate.add_argument("--split", choices=["dev", "test"], help="Score one frozen gold split; test is scored once per configuration")
     bench = sub.add_parser("bench", help="Preflight, record local models and compare against rules")
-    bench.add_argument("--split", choices=["dev"], default="dev")
     bench.add_argument("--resume", help="Resume a development recording at its last exact successful call")
     bench.add_argument("--models", nargs="+")
     bench.add_argument("--prompt-versions", nargs="+", choices=PROMPT_VERSIONS)
     bench.add_argument("--exclude-uncertain", action="store_true")
+    bench.add_argument("--split", choices=["dev"], default="dev", help="Restrict to the frozen dev split")
     bench.add_argument("--output", type=Path)
     imp = sub.add_parser(
         "import-file", help="Cache an already downloaded source for an offline run"

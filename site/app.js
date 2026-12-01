@@ -94,7 +94,7 @@ function renderHeadline() {
   document.getElementById("heroSentence").innerHTML =
     `<strong>${usd(eco.CENTRAL.backlog_at_risk)}</strong> of ${usd(eco.CENTRAL.backlog_total)} in disclosed backlog traces to customers their suppliers helped finance.`;
   document.getElementById("heroRange").textContent =
-    `Lower to upper estimate · ${pct(lo, 2)} to ${pct(hi, 2)}` + (eco.RANGE.ordered ? "" : " · readings overlap");
+    `Range across financing and backlog assumptions · ${pct(lo, 2)} to ${pct(hi, 2)}` + (eco.RANGE.ordered ? "" : " · readings overlap");
   const cov = m.coverage;
   document.getElementById("heroCaveat").innerHTML =
     `Disclosures leave <strong>${pct(cov.unattributable_weighted)}</strong> of backlog without a named buyer. Only the identifiable share can contribute to the numerator.`;
@@ -943,7 +943,7 @@ function candidateCard(item, example = false) {
   if (example) {
     add("p", "Recorded replay · The model repeated “one billion” during repair. A reviewer must correct the amount text and check whether later cumulative funding already includes this investment.");
     const trace = add("a", "Inspect the recorded calls and checks");
-    trace.href = "guide/trace.txt";
+    trace.href = "guide/trace.html";
   } else add("code", `make explain ID=${item.id}`);
   return card;
 }
@@ -1213,6 +1213,35 @@ function show(name) {
 }
 PANELS.forEach(p => { document.getElementById("tab-" + p).onclick = () => show(p); });
 
+function showFromUrl() {
+  const hash = location.hash.slice(1);
+  show(PANELS.includes(hash) ? hash : "headline");
+}
+
+document.querySelectorAll("[data-panel]").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const name = link.dataset.panel;
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    show(name);
+    const panel = document.getElementById("panel-" + name);
+    const recorded = document.getElementById("recordedExample");
+    if (link.hasAttribute("data-recorded") && !recorded.hidden) {
+      recorded.open = true;
+      recorded.querySelector("summary").focus();
+    } else {
+      panel.setAttribute("tabindex", "0");
+      panel.focus();
+    }
+  });
+});
+addEventListener("hashchange", () => {
+  if (PANELS.includes(location.hash.slice(1))) showFromUrl();
+});
+addEventListener("popstate", showFromUrl);
+
+
 document.querySelector(".tabs").addEventListener("keydown", event => {
   const index = PANELS.indexOf(event.target.id.replace("tab-", ""));
   if (index < 0) return;
@@ -1278,8 +1307,7 @@ Promise.all([
     `This is analysis, not investment advice.`;
   RENDERED.add("headline");
   renderHeadline();
-  const hash = location.hash.slice(1);
-  show(PANELS.includes(hash) ? hash : "headline");
+  showFromUrl();
 }).catch(err => {
   document.getElementById("subline").textContent =
     "Dashboard data unavailable. Serve the committed site with make serve and reload.";

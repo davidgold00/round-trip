@@ -144,10 +144,14 @@ class Review:
     def show(self, row):
         checked, rec = self.current_check(row)
         from .pending import amount_reading
+        from .verify import instrument_advisory
+
         deal = row["deal"]
         print(f"{row['id']}  {deal['source_entity']} → {deal['target_entity']}  ({deal['deal_type']})")
         print(f"Amount: {amount_reading(deal)} | model text: {deal['amount_text'] or 'empty'}")
         print("Proposed evidence:", deal["evidence_quote"])
+        if advisory := instrument_advisory(deal):
+            print("Instrument review:", advisory)
         print("Source:", deal["source_url"])
         print("Verification:", "passed" if checked["passed"] else "failed")
         for failure in checked["errors"]:

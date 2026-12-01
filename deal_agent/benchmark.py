@@ -20,10 +20,33 @@ from .pipeline import Pipeline
 from .provider import make_provider
 from .rules import Rules
 from .store import Store
-from .trace import Trace
+from .trace import Trace, digest
 
 METRICS = ("triage_precision", "triage_recall", "edge_precision", "edge_recall",
            "amount_accuracy", "numeric_amount_accuracy", "verification_pass_rate")
+FRACTIONS = {
+    "triage_precision": ("triage_tp", ("triage_tp", "triage_fp")),
+    "triage_recall": ("triage_tp", ("triage_tp", "triage_fn")),
+    "edge_precision": ("edge_tp", ("edge_tp", "edge_fp")),
+    "edge_recall": ("edge_tp", ("edge_tp", "edge_fn")),
+    "amount_accuracy": ("amounts_correct", ("amounts_scored",)),
+    "numeric_amount_accuracy": ("numeric_amounts_correct", ("numeric_amounts_scored",)),
+    "verification_pass_rate": ("verification_passed", ("predictions",)),
+}
+
+
+def metric_cell(metrics, metric):
+    """A percentage is always shown with the counts behind it."""
+    value = (metrics or {}).get(metric)
+    counts = (metrics or {}).get("counts", {})
+    numerator, denominators = FRACTIONS[metric]
+    if value is None:
+        if metrics and all(key in counts for key in denominators) and not sum(counts[key] for key in denominators):
+            return "n/a (0/0)"
+        return "Not measured"
+    if numerator in counts:
+        return f"{value:.1%} ({counts[numerator]}/{sum(counts[key] for key in denominators)})"
+    return f"{value:.1%}"
 
 
 def preflight(agent, models):
@@ -55,23 +78,26 @@ def comparison(reports, output):
         columns.append("Local LLM")
     lines = ["# Deal extraction evaluation", "", "## Rules baseline versus local LLM", "",
              f"Gold manifest SHA-256: `{reports[0]['manifest_sha256']}`.",
-             f"Excluded uncertain documents: {reports[0]['exclude_uncertain']}.",
+             f"Split: {reports[0].get('split') or 'all documents'}. Excluded uncertain documents: {reports[0]['exclude_uncertain']}.",
              f"Scored inputs: {reports[0].get('scored_documents', 'see detailed report')} documents.", "",
              "| Metric | " + " | ".join(columns) + " |",
              "|---|" + "---:|" * len(columns)]
     for metric in METRICS:
-        values = []
-        for report in reports:
-            value = (report.get("metrics") or {}).get(metric)
-            values.append(f"{value:.1%}" if value is not None else "Not measured")
+        values = [metric_cell(report.get("metrics"), metric) for report in reports]
         values += ["Not measured"] * (len(columns) - len(values))
         lines.append(f"| {metric} | " + " | ".join(values) + " |")
+    for label, key in (("median seconds per document", "median_seconds_per_document"),
+                       ("total wall seconds", "total_wall_seconds")):
+        values = [str((report.get("timing") or {}).get(key, "Not measured")) for report in reports]
+        values += ["Not measured"] * (len(columns) - len(values))
+        lines.append(f"| {label} | " + " | ".join(values) + " |")
     lines += ["", "All predictions are scored, including failed verification. Directed pair/type matching is one-to-one per document.",
               "Amount accuracy is conditional on matched edges; report its sample count alongside the percentage.",
               "This is a small curated corpus, not a representative accuracy estimate. Synthetic playback never produces model metrics.", ""]
     for column, report in zip(columns, reports):
         lines += [f"### {column}", "", f"Status: {report['status']}. Counts: `{json.dumps((report.get('metrics') or {}).get('counts', {}), sort_keys=True)}`.",
-                  f"Run: `{report['run_id']}`. Provider: `{report.get('provider_mode', 'ollama')}`.", ""]
+                  f"Run: `{report['run_id']}`. Provider: `{report.get('provider_mode', 'ollama')}`."
+                  + (f" Cassette: `{report['cassette']}` (SHA-256 `{report['cassette_sha256']}`)." if report.get("cassette") else ""), ""]
     atomic_write(output, "\n".join(lines).rstrip() + "\n")
     atomic_write(output.with_suffix(".json"), json.dumps({"reports": reports}, indent=2) + "\n")
 
@@ -83,6 +109,8 @@ def benchmark(cfg, *, models=None, prompt_versions=None, exclude_uncertain=False
     prompt_versions = prompt_versions or [cfg["deal_agent"].get("prompt_version", "v1")]
     if len(set(prompt_versions)) != len(prompt_versions) or any(v not in PROMPT_VERSIONS for v in prompt_versions):
         raise ValueError("Choose distinct supported prompt versions")
+    if split != "dev":
+        raise ValueError("Benchmark comparisons use the development split")
     preflight(cfg["deal_agent"], models)
     root = cfg["_root"]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -101,7 +129,6 @@ def benchmark(cfg, *, models=None, prompt_versions=None, exclude_uncertain=False
         report_path = directory / f"{name}.json"
         if resume and report_path.exists():
             old = json.loads(report_path.read_text())
-            from .trace import digest
             if (old["split"] != split or old["exclude_uncertain"] != exclude_uncertain
                     or old["manifest_sha256"] != digest((root/"eval/gold/manifest.json").read_bytes())
                     or old["status"] != "complete" or (extractor == "llm" and
@@ -125,17 +152,23 @@ def benchmark(cfg, *, models=None, prompt_versions=None, exclude_uncertain=False
                 pipeline = Pipeline(current, store, trace, provider)
                 if extractor == "rules":
                     pipeline = Rules(pipeline)
-                reports.append(evaluate(pipeline, root / "eval/gold", directory / f"{name}.md",
-                                        extractor=extractor, exclude_uncertain=exclude_uncertain, split=split))
+                report = evaluate(pipeline, root / "eval/gold", directory / f"{name}.md",
+                                  extractor=extractor, exclude_uncertain=exclude_uncertain, split=split)
+                if extractor == "llm" and cassette.is_file():
+                    report["cassette"] = str(cassette.relative_to(root))
+                    report["cassette_sha256"] = digest(cassette.read_bytes())
+                atomic_write(report_path, json.dumps(report, indent=2) + "\n")
+                reports.append(report)
             finally:
                 store.close()
-    comparison(reports, output or root / "eval/RESULTS-dev.md")
+    output = output or directory / "comparison.md"
+    comparison(reports, output)
     for report in reports:
         metrics = report.get("metrics") or {}
         value = metrics.get("edge_precision")
         recall = metrics.get("edge_recall")
         print(f"{report['extractor']} {report['model']}: " +
               (f"edge precision {value:.1%}, recall {recall:.1%}" if value is not None else "Not measured"))
-    print(f"Combined report: {output or root / 'eval/RESULTS-dev.md'}")
+    print(f"Combined report: {output}")
     print(f"Committable live cassettes: {root / 'eval/cassettes' / stamp}")
     return 1 if any(r["status"] != "complete" or r["label_failures"] for r in reports) else 0

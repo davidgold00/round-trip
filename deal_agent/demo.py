@@ -1,5 +1,5 @@
 """Replay a real recorded development passage through an isolated local queue.
-The CLI and interview walkthrough use the same provider, checks and reconciliation.
+The CLI and dashboard walkthrough use the same provider, checks and reconciliation.
 All temporary source, SQLite, trace and dashboard files are confined to the demo.
 """
 import json
@@ -52,7 +52,7 @@ def demo():
             if player.data["run_id"] != example["origin_run_id"]:
                 raise ValueError("Recording and example identify different runs")
             if player.synthetic:
-                raise ValueError("Interview demo requires a real local model recording")
+                raise ValueError("Workflow replay requires a real local model recording")
             print(f"Offline replay of {agent['model']} {agent['prompt_version']}, run {example['origin_run_id']}.", flush=True)
             print(text.strip(), flush=True)
             pipe = Pipeline(cfg, store, trace, player)

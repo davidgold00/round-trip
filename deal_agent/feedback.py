@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from .config import ROOT, path_for
 from .io import atomic_write
-from .splits import partitions
+from .splits import select
 from .store import encode
 from .verify import whitespace
 
@@ -18,10 +18,10 @@ def source_key(url):
 
 
 def sync_examples(cfg, store):
-    gold = ROOT / "eval/gold"
-    docs = json.loads((gold / "manifest.json").read_text())["documents"]
-    ids = set(partitions(gold, docs)["test"])
-    held = [d for d in docs if d["id"] in ids]
+    held = []
+    for gold in (ROOT / "eval/gold", ROOT / "eval/evidence/release-gold"):
+        manifest = json.loads((gold / "manifest.json").read_text())
+        held.extend(select(manifest, gold, "test"))
     urls = {source_key(d["source_url"]) for d in held}
     fingerprints = {d["sha256"] for d in held}
     quotes = {whitespace(e["evidence_quote"]).casefold() for d in held for e in d["expected_edges"]}

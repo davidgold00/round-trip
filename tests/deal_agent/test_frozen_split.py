@@ -4,13 +4,13 @@ import shutil
 import pytest
 
 from deal_agent.config import ROOT
-from deal_agent.splits import partitions
+from deal_agent.splits import release_partitions
 
 
 def test_frozen_membership_labels_and_group_isolation(tmp_path):
-    gold = ROOT / "eval/gold"
+    gold = ROOT / "eval/evidence/release-gold"
     docs = json.loads((gold / "manifest.json").read_text())["documents"]
-    split = partitions(gold, docs)
+    split = release_partitions(gold, docs)
     assert len(split["test"]) >= 0.4 * len(docs)
     urls = [{d["source_url"] for d in docs if d["id"] in split[s]} for s in ("dev", "test")]
     assert urls[0].isdisjoint(urls[1])
@@ -20,9 +20,9 @@ def test_frozen_membership_labels_and_group_isolation(tmp_path):
     victim = next(d for d in docs if d["id"] in split["test"])
     victim["label_notes"] += " changed"
     with pytest.raises(ValueError, match="test labels"):
-        partitions(gold, docs)
+        release_partitions(gold, docs)
     shutil.copy(gold / "splits.json", tmp_path)
     with (tmp_path / "splits.json").open("a") as handle:
         handle.write(" ")
     with pytest.raises(ValueError, match="split hash"):
-        partitions(tmp_path, docs)
+        release_partitions(tmp_path, docs)

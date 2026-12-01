@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to dashboard content</a>
 <header class="top">
   <div class="inner">
     <button class="themebtn" id="themebtn" type="button" aria-label="Switch colour theme">Theme</button>
@@ -16,19 +17,20 @@
     <p class="sub" id="subline">Loading ledger&hellip;</p>
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-headline"   aria-selected="true"  aria-controls="panel-headline">Headline</button>
-      <button role="tab" id="tab-how" aria-selected="false" aria-controls="panel-how">How it works</button>
+      <button role="tab" id="tab-how" aria-selected="false" aria-controls="panel-how">AI workflow</button>
       <button role="tab" id="tab-graph"      aria-selected="false" aria-controls="panel-graph">Money flow</button>
       <button role="tab" id="tab-suppliers"  aria-selected="false" aria-controls="panel-suppliers">Suppliers</button>
       <button role="tab" id="tab-cycles"     aria-selected="false" aria-controls="panel-cycles">Cycles</button>
       <button role="tab" id="tab-stress"     aria-selected="false" aria-controls="panel-stress">Stress lab</button>
       <button role="tab" id="tab-news"       aria-selected="false" aria-controls="panel-news">Review &amp; news</button>
       <button role="tab" id="tab-ledger"     aria-selected="false" aria-controls="panel-ledger">Ledger</button>
-      <button role="tab" id="tab-method"     aria-selected="false" aria-controls="panel-method">How it works</button>
+      <button role="tab" id="tab-method"     aria-selected="false" aria-controls="panel-method">Methodology</button>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main-content" tabindex="-1">
+<noscript><p>The charts use JavaScript. Read the <a href="guide/walkthrough.html">dashboard walkthrough</a> and <a href="guide/development.html">development evaluation</a>.</p></noscript>
 
 <!-- ================= HEADLINE ================= -->
 <section class="panel active" id="panel-headline" role="tabpanel" aria-labelledby="tab-headline">
@@ -41,6 +43,10 @@
     <p class="asof" id="heroAsOf"></p>
     <details class="sources"><summary>Show sources</summary>
       <div id="heroSources"></div></details>
+    <div class="guide-links">
+      <a class="guide-link" href="#how" data-panel="how">Explore the AI workflow</a>
+      <a href="guide/walkthrough.html">Dashboard walkthrough</a>
+    </div>
   </div>
 
   <div class="tiles" id="heroTiles"></div>
@@ -80,29 +86,67 @@
   </div>
 </section>
 
-<section class="panel" id="panel-how" role="tabpanel" aria-labelledby="tab-how">
+<section class="panel" id="panel-how" role="tabpanel" aria-labelledby="tab-how" tabindex="0">
+  <div class="card workflow-intro">
+    <h2>How a disclosure becomes a reviewed relationship</h2>
+    <p>Suppliers can finance the same customers that buy their chips or cloud capacity. Following both
+      payments helps analysts understand how much reported demand depends on supplier financing,
+      and where a funding shortfall could affect purchases.</p>
+    <p>The deal agent finds evidence in public disclosures and proposes typed relationships. A person
+      confirms the terms before any proposal can affect the published exposure or stress results.</p>
+    <div class="guide-links">
+      <a href="guide/walkthrough.html">Walk through the dashboard</a>
+      <a href="guide/trace.html">Read the recorded model responses</a>
+      <a href="guide/development.html">See the benchmark</a>
+    </div>
+  </div>
   <div class="card">
-    <h2>Follow one investment from disclosure to review</h2>
-    <p class="lede">Microsoft → OpenAI · July 22, 2019 · Recorded local Qwen extraction</p>
+    <h3>Follow one local model run</h3>
+    <p class="lede">Microsoft → OpenAI · July 22, 2019 · Qwen 2.5 7B, prompt v1</p>
     <blockquote>“Microsoft is investing $1 billion in OpenAI”</blockquote>
-    <p><a href="https://openai.com/index/microsoft-invests-in-and-partners-with-openai/">Read the OpenAI disclosure</a></p>
-    <h3>What the model proposed</h3>
-    <p>Microsoft paid OpenAI. Qwen proposed an equity investment of $1 billion.
-      <code>make demo</code> replays all three local model responses in a temporary queue.</p>
-    <h3>What the verifier found</h3>
-    <p>The quotation, named entities and source URL passed. The amount field read
-      “one billion” while the quote contained “$1 billion”. The repair repeated the mismatch.</p>
-    <p><code>make explain ID=a_81cddd0804260229a87a</code></p>
-    <h3>What the reviewer decides</h3>
-    <p>Reconciliation classified it as NEW. Microsoft later disclosed $13 billion of total
-      funding commitments to OpenAI. The reviewer must check whether that total includes the
-      earlier investment and confirm its instrument before approving any amount.</p>
-    <p><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm">Read Microsoft's filing</a></p>
-    <h3>How a decision reaches the headline</h3>
-    <p>Approval exports reviewed terms. Applying the export updates the ledger.
-      Publication rebuilds exposure and stress from the ledger. A new funding row could
-      change Microsoft's share of OpenAI's documented funding. This example remains
-      pending and contributes zero dollars to the headline.</p>
+    <p><a href="https://openai.com/index/microsoft-invests-in-and-partners-with-openai/">Open the source disclosure</a></p>
+    <ol class="workflow-steps">
+      <li><details open><summary>Ingest and prepare the source <span>Python</span></summary>
+        <p>The agent stores source metadata and hashes the text. Long documents use overlapping
+          chunks so a payment amount and its context can travel together. Successful chunks are
+          checkpointed in SQLite. This short release fits in one chunk.</p></details></li>
+      <li><details><summary>Decide whether the passage contains a deal <span>Python + local model</span></summary>
+        <p>The keyword and entity filter admitted the passage. Qwen then returned a structured
+          relevance decision identifying the investment. Irrelevant passages stop before extraction.</p></details></li>
+      <li><details><summary>Propose a directed relationship <span>Local model + schema</span></summary>
+        <p>Qwen returned Microsoft as payer, OpenAI as recipient, equity investment as the instrument,
+          and $1 billion as the amount, with a source quote. Pydantic enforces the response schema.
+          The economic interpretation remains provisional.</p></details></li>
+      <li><details><summary>Check evidence and attempt one repair <span>Python + local model</span></summary>
+        <p>The quote, entities, and URL passed. The numeric value was $1 billion, but the model
+          wrote “one billion” in a field that must match the wording in the quote. Qwen repeated the
+          mismatch on repair. Both attempts are in the trace.</p></details></li>
+      <li><details><summary>Reconcile against existing records <span>Python</span></summary>
+        <p>The recorded classification was <strong>NEW</strong>. The matcher uses the directed pair,
+          instrument, source, date, and amount. It also returned related records for inspection.
+          Microsoft subsequently disclosed $13 billion in total funding commitments, so treating
+          the earlier $1 billion as incremental could double count it.</p>
+        <p><a href="https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm">Open the later SEC filing</a></p></details></li>
+      <li><details><summary>Review the evidence and decide <span>Human review</span></summary>
+        <p>The reviewer can correct or reject the proposal. Approval requires a successful evidence
+          recheck, documented terms and a decision about whether to create or update a ledger
+          row. The recorded proposal remains <strong>pending</strong> and contributes $0.</p>
+        <p><a href="#news" data-panel="news" data-recorded>Inspect the recorded review item</a></p></details></li>
+      <li><details><summary>Apply approved changes and rebuild <span>Reviewed ledger + Python</span></summary>
+        <p>Approval exports reviewed terms. Applying the export records an audited ledger change.
+          The publication job recomputes the exposure estimates and stress scenarios from that
+          ledger. Change a stress assumption to see how the same data produces a different
+          scenario result.</p>
+        <p><a href="#stress" data-panel="stress">Open the stress lab</a> ·
+          <a href="#method" data-panel="method">Read the exposure methodology</a></p></details></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Run the same workflow locally</h3>
+    <p>After installing the project dependencies, use <code>make demo</code> to replay the three
+      recorded Qwen calls in a temporary queue. Use <code>make explain ID=a_81cddd0804260229a87a</code>
+      for the full trace. To run your own model or prompt comparison, use the repository guide.</p>
+    <p><a href="https://github.com/davidgold00/round-trip/blob/main/docs/04-deal-agent.md">Read the implementation guide</a></p>
   </div>
 </section>
 
@@ -314,14 +358,7 @@
 <!-- ================= METHOD ================= -->
 <section class="panel" id="panel-method" role="tabpanel" aria-labelledby="tab-method">
   <div class="card">
-    <h2>From disclosure to published estimate</h2>
-    <p>Local Ollama screens a saved passage, proposes a payment direction and quotes its evidence.
-      Python checks the quote, entities, source URL and any USD figure. A failed check gets one repair.
-      A reviewer decides whether the obligation is new, incremental, or already in the ledger.
-      Approval produces a reviewed file. Applying it and rebuilding the dashboard publishes the change.</p>
-    <p><a href="guide/walkthrough.html">Five-minute walkthrough</a> ·
-      <a href="guide/trace.txt">Recorded candidate and checks</a> ·
-      <a href="guide/development.html">Measured development results</a></p>
+    <h2>Exposure methodology</h2>
     <h3>What is being measured</h3>
     <p>The question is narrow on purpose. For each seller of AI infrastructure,
       what share of its own disclosed backlog is owed by a customer whose funding

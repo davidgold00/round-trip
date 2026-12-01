@@ -1,0 +1,38 @@
+# Deal agent checks. Never calls a model and never installs Ollama.
+# Runs the test suite (including the make refresh parity test), validates the gold
+# corpus and checks the rules baseline against the committed report.
+
+name: agent-ci
+
+on:
+  push:
+    branches: [main, feature/deal-extraction-agent]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The parity test archives a pinned main commit, so it needs full history.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Test suite (includes the rules baseline regression check)
+        run: python -m pytest tests -q
+
+      - name: Validate the gold corpus
+        run: python -m deal_agent eval --validate-only --strict-ledger

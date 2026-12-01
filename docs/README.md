@@ -8,4 +8,4 @@
 6. [Design decisions](06-decisions.md) points to the original dated reasoning.
 7. [Glossary](07-glossary.md) translates the financial and machine-learning terminology.
 
-For a presentation, use the [interview walkthrough](WALKTHROUGH.md). The [prior agent log](history/AGENT_PROGRESS.md) and [night 3 log](history/NIGHT3.md) record what was tried.
+Start with the [dashboard walkthrough](WALKTHROUGH.md). The [prior agent log](history/AGENT_PROGRESS.md) and [night 3 log](history/NIGHT3.md) record what was tried.
