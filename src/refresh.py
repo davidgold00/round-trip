@@ -160,18 +160,19 @@ def build_vintages() -> list[dict]:
     Real run-to-run snapshots accumulate separately in ledger/snapshots and are
     shown alongside once there is more than one.
     """
-    from .ledger import load_backlog
+    from .ledger import disclosure_dates, load_backlog, select_edges
     from .metrics import compute
     cfg = load_config()
     edges = load_edges()
     backlog = load_backlog()
     if edges.empty:
         return []
-    dates = sorted({str(d)[:10] for d in edges.as_of_date if str(d)[:4].isdigit()})
+    cutoff = cfg["project"]["as_of"]
+    dates = sorted({d for d in disclosure_dates(edges) if d and d <= cutoff})
     if not dates:
         return []
     start = dt.date.fromisoformat(dates[0])
-    end = dt.date.fromisoformat(max(dates[-1], today()))
+    end = dt.date.fromisoformat(cutoff)
     cuts: list[str] = []
     y, q = start.year, (start.month - 1) // 3
     while True:
@@ -189,12 +190,9 @@ def build_vintages() -> list[dict]:
 
     out = []
     for cut in cuts:
-        e = edges[edges.as_of_date <= cut]
-        b = backlog[backlog.as_of_date <= cut]
-        if e.empty:
-            continue
+        vintage_cfg = {**cfg, "project": {**cfg["project"], "as_of": cut}}
         try:
-            res = compute(e, b, cfg)
+            res = compute(edges, backlog, vintage_cfg)
         except Exception as exc:
             LOG.warning("vintage %s failed: %s", cut, exc)
             continue
@@ -209,7 +207,8 @@ def build_vintages() -> list[dict]:
             "central": eco.get("CENTRAL", {}).get("rte"),
             "upper": eco.get("UPPER", {}).get("rte"),
             "backlog_total": eco.get("CENTRAL", {}).get("backlog_total"),
-            "edges": int(len(e)),
+            "edges": len(select_edges(edges, cut, cfg["tiers"]["headline_allowed"])),
+            "suppliers": sorted(res.rte.supplier),
         })
     LOG.info("reconstructed %d vintages from ledger evidence dates", len(out))
     return out

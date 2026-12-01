@@ -11,8 +11,8 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
-from .ledger import (DEMAND_TYPES, FUNDING_TYPES, filter_tiers, load_backlog,
-                     load_edges, status_weight, tcv, weighted_amount)
+from .ledger import (DEMAND_TYPES, FUNDING_TYPES, known_at, load_backlog,
+                     load_edges, select_edges, status_weight, tcv, weighted_amount)
 from .metrics import backlog_table, demand_matrix, funding_matrix, link_matrix
 from .util import ROOT, ensure_dirs, fmt_usd, get_logger, load_config
 
@@ -33,6 +33,7 @@ class Network:
     external: pd.Series    # node -> documented external funding dollars
     suppliers: list[str] = field(default_factory=list)
     buyers: list[str] = field(default_factory=list)
+    largest_contingent_funding: tuple[str, float] | None = None
 
     @property
     def n(self) -> int:
@@ -48,7 +49,9 @@ def build_network(edges: pd.DataFrame | None = None,
     cfg = cfg or load_config()
     edges = load_edges() if edges is None else edges
     backlog_rows = load_backlog() if backlog_rows is None else backlog_rows
-    e = filter_tiers(edges, cfg["tiers"]["headline_allowed"])
+    cutoff = cfg["project"]["as_of"]
+    e = select_edges(edges, cutoff, cfg["tiers"]["headline_allowed"])
+    backlog_rows = known_at(backlog_rows, cutoff)
 
     # Allow the Monte Carlo to override the status weights it samples over.
     if loi_weight is not None or conditional_weight is not None:
@@ -76,7 +79,15 @@ def build_network(edges: pd.DataFrame | None = None,
     external = F.sum(axis=0)
     suppliers = [i for i in nodes if backlog[i] > 0]
     buyers = [j for j in nodes if C.loc[j].sum() > 0]
-    return Network(nodes, C, F, backlog, external, suppliers, buyers)
+    contingent = tcv(e[e.status.isin(["conditional", "LOI_nonbinding"])
+                       & e.edge_type.isin(FUNDING_TYPES)], cfg)
+    contingent["weighted"] = weighted_amount(contingent, bound, cfg)
+    contingent = contingent.loc[contingent.weighted.gt(0)].sort_values(["weighted", "edge_id"])
+    largest = None
+    if not contingent.empty:
+        row = contingent.iloc[-1]
+        largest = (row.target_node, float(row.weighted))
+    return Network(nodes, C, F, backlog, external, suppliers, buyers, largest)
 
 
 # ---------------------------------------------------------------------------
@@ -267,21 +278,20 @@ def debt_rank(net: Network, shock: dict[str, float]) -> dict:
 # ---------------------------------------------------------------------------
 def scenario_library(net: Network, cfg: dict) -> dict:
     s = cfg["stress"]
-    labs = [n for n in ("OpenAI", "Anthropic", "xAI") if n in net.nodes]
+    labs = [n for n in ("OpenAI", "Anthropic") if n in net.nodes]
     hyperscalers = [n for n in ("Microsoft", "Amazon", "Alphabet", "Meta") if n in net.nodes]
     presets = {
         "lab_raise_falls_50": {
-            "label": "Lab raise falls 50%",
-            "description": "Every private AI lab in the ledger raises half of what it planned.",
+            "label": "OpenAI and Anthropic funding falls 50%",
+            "description": "OpenAI and Anthropic each lose half of modeled external funding.",
             "shock": {n: 0.50 for n in labs},
             "passthrough": s["passthrough"],
             "capacity_to_invest": s["capacity_to_invest"],
         },
         "single_tranche_fails": {
             "label": "Single tranche fails",
-            "description": ("One named conditional tranche does not close. Modelled as the "
-                            "largest conditional funding edge going to zero, which here is "
-                            "the loss of that share of the recipient's documented funding."),
+            "description": ("The largest weighted contingent funding commitment falls to zero. "
+                            "The shock is its share of the recipient's modeled funding."),
             "shock": _largest_conditional_shock(net),
             "passthrough": s["passthrough"],
             "capacity_to_invest": s["capacity_to_invest"],
@@ -318,6 +328,7 @@ def scenario_library(net: Network, cfg: dict) -> dict:
         res = cascade(net, p["shock"], p["passthrough"], p["capacity_to_invest"],
                       tol=s["fixed_point_tol"], max_iter=s["max_iter"])
         en = eisenberg_noe(net, p["shock"], p["passthrough"])
+        en_baseline = eisenberg_noe(net, {}, p["passthrough"])["ecosystem_at_risk_share"]
         dr = debt_rank(net, p["shock"])
         out[key] = {
             "label": p["label"], "description": p["description"],
@@ -327,12 +338,15 @@ def scenario_library(net: Network, cfg: dict) -> dict:
             "eisenberg_noe": {k: en[k] for k in
                               ("iterations", "converged", "backlog_at_risk_share",
                                "ecosystem_at_risk_share")},
+            "eisenberg_noe_no_shock": en_baseline,
             "debt_rank": {k: dr[k] for k in
                           ("rounds", "backlog_at_risk_share", "ecosystem_at_risk_share")},
             "method_disagreement": {
                 "cascade_vs_eisenberg_noe": (res["ecosystem_at_risk_share"]
                                              - en["ecosystem_at_risk_share"]),
-                "cascade_vs_eisenberg_noe_excess_over_baseline": None,
+                "eisenberg_noe_excess_over_baseline": en["ecosystem_at_risk_share"] - en_baseline,
+                "cascade_vs_eisenberg_noe_excess_over_baseline": (
+                    res["ecosystem_at_risk_share"] - en["ecosystem_at_risk_share"] + en_baseline),
                 "cascade_vs_debt_rank": (res["ecosystem_at_risk_share"]
                                          - dr["ecosystem_at_risk_share"]),
             },
@@ -341,17 +355,11 @@ def scenario_library(net: Network, cfg: dict) -> dict:
 
 
 def _largest_conditional_shock(net: Network) -> dict[str, float]:
-    e = filter_tiers(load_edges(), ["T1", "T2"])
-    cond = e[(e.status.isin(["conditional", "LOI_nonbinding"]))
-             & e.edge_type.isin(FUNDING_TYPES)].copy()
-    if cond.empty:
+    if net.largest_contingent_funding is None:
         return {}
-    cond["amt"] = pd.to_numeric(cond.amount_usd_high, errors="coerce").fillna(0.0)
-    row = cond.sort_values("amt").iloc[-1]
-    j = row.target_node
+    j, amount = net.largest_contingent_funding
     ext = float(net.external.get(j, 0.0))
-    share = min(1.0, float(row["amt"]) / ext) if ext > 0 else 1.0
-    return {j: share}
+    return {j: min(1.0, amount / ext)} if ext > 0 else {}
 
 
 def _most_dependent_lab_shock(net: Network) -> dict[str, float]:
@@ -535,12 +543,6 @@ def main() -> None:
         "own baseline when comparing.")
 
     scenarios = scenario_library(net, cfg)
-    for sc in scenarios.values():
-        sc["method_disagreement"]["eisenberg_noe_excess_over_baseline"] = (
-            sc["eisenberg_noe"]["ecosystem_at_risk_share"] - baseline["eisenberg_noe"])
-        sc["method_disagreement"]["cascade_vs_eisenberg_noe_excess_over_baseline"] = (
-            sc["cascade"]["ecosystem_at_risk_share"]
-            - sc["method_disagreement"]["eisenberg_noe_excess_over_baseline"])
     base_shock = scenarios["lab_raise_falls_50"]["shock"]
     LOG.info("monte carlo: %d draws", cfg["stress"]["monte_carlo_draws"])
     mc = monte_carlo(cfg, edges, backlog_rows, base_shock)

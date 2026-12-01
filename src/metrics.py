@@ -13,8 +13,9 @@ import numpy as np
 import pandas as pd
 
 from .entities import SEED
-from .ledger import (DEMAND_TYPES, FUNDING_TYPES, filter_tiers, load_backlog,
-                     load_edges, status_weight, tcv, validate, weighted_amount)
+from .ledger import (DEMAND_TYPES, FUNDING_TYPES, disclosure_dates,
+                     known_at, load_backlog, load_edges, select_edges, status_weight,
+                     tcv, validate, weighted_amount)
 from .util import ROOT, ensure_dirs, fmt_usd, get_logger, load_config
 
 LOG = get_logger("metrics")
@@ -50,7 +51,8 @@ def backlog_table(edges: pd.DataFrame, backlog: pd.DataFrame,
         for metric in pref:
             m = sub[sub.metric == metric]
             if len(m):
-                chosen = m.sort_values("as_of_date").iloc[-1]
+                chosen = m.assign(disclosed=disclosure_dates(m)).sort_values(
+                    ["as_of_date", "disclosed"]).iloc[-1]
                 break
         if chosen is not None:
             rows.append({
@@ -62,6 +64,8 @@ def backlog_table(edges: pd.DataFrame, backlog: pd.DataFrame,
                 "source_url": chosen["source_url"],
                 "accession_no": chosen["accession_no"],
                 "quote_snippet": chosen["quote_snippet"],
+                "notes": chosen.get("notes", ""),
+                "disclosed_date": chosen["disclosed"],
                 "flag": "", "confidence": "normal",
             })
         else:
@@ -75,11 +79,12 @@ def backlog_table(edges: pd.DataFrame, backlog: pd.DataFrame,
                 "backlog_low": lo, "backlog_high": hi,
                 "evidence_tier": "derived", "source_url": "", "accession_no": "",
                 "quote_snippet": "",
+                "notes": "", "disclosed_date": "",
                 "flag": "backlog_from_edges", "confidence": "low",
             })
     cols = ["node", "basis", "as_of_date", "backlog_low", "backlog_high",
             "evidence_tier", "source_url", "accession_no", "quote_snippet",
-            "flag", "confidence"]
+            "flag", "confidence", "notes", "disclosed_date"]
     return pd.DataFrame(rows, columns=cols)
 
 
@@ -99,6 +104,8 @@ class MetricResult:
     warnings: list[str] = field(default_factory=list)
     convergence: dict = field(default_factory=dict)
     network: pd.DataFrame | None = None
+    central_demand: pd.DataFrame | None = None
+    central_funding: pd.DataFrame | None = None
 
 
 def _matrix(nodes: list[str]) -> pd.DataFrame:
@@ -415,7 +422,9 @@ def compute(edges: pd.DataFrame | None = None,
     edges = load_edges() if edges is None else edges
     backlog_rows = load_backlog() if backlog_rows is None else backlog_rows
     tiers = tiers or cfg["tiers"]["headline_allowed"]
-    e = filter_tiers(edges, tiers)
+    cutoff = cfg["project"]["as_of"]
+    e = select_edges(edges, cutoff, tiers)
+    backlog_rows = known_at(backlog_rows, cutoff)
 
     # Nodes include every disclosed-backlog supplier even if no edge touches it.
     # Oracle is the case that matters: $664bn of RPO and not one named customer.
@@ -426,6 +435,8 @@ def compute(edges: pd.DataFrame | None = None,
     res = MetricResult(nodes=nodes)
     if not nodes:
         res.warnings.append("no edges survive the tier gate")
+        res.ecosystem = {label: {"rte": 0.0, "backlog_total": 0.0, "backlog_at_risk": 0.0}
+                         for label in BOUND_LABEL.values()}
         return res
 
     bl = backlog_table(e, backlog_rows, cfg)
@@ -451,14 +462,17 @@ def compute(edges: pd.DataFrame | None = None,
             rte.rename(columns={f"rte_{b}": "rte"}), bl, b)
         if b == "central":
             res.network = network_financed_share(D, link_matrix(e, nodes), P, bl, cfg)
+            res.central_demand, res.central_funding = C, Fm
 
     res.warnings = sorted(set(res.warnings))
     return res
 
 
 def to_json(res: MetricResult, edges: pd.DataFrame, cfg: dict) -> dict:
-    struct = structure(filter_tiers(edges, cfg["tiers"]["headline_allowed"]), cfg)
-    struct_sens = structure(filter_tiers(edges, cfg["tiers"]["sensitivity_allowed"]), cfg)
+    cutoff = cfg["project"]["as_of"]
+    active = select_edges(edges, cutoff, cfg["tiers"]["headline_allowed"])
+    struct = structure(active, cfg)
+    struct_sens = structure(select_edges(edges, cutoff, cfg["tiers"]["sensitivity_allowed"]), cfg)
     bl = res.backlog
     suppliers = []
     for _, r in (res.rte if res.rte is not None else pd.DataFrame()).iterrows():
@@ -467,9 +481,17 @@ def to_json(res: MetricResult, edges: pd.DataFrame, cfg: dict) -> dict:
         b = brow.iloc[0].to_dict() if len(brow) else {}
         tops = []
         contrib = r.get("contrib_central") or {}
+        denom = (float(b.get("backlog_low", 0)) + float(b.get("backlog_high", 0))) / 2
+        raw_demand = float(res.central_demand[i].sum())
+        attributed = denom * float(r.get("rte_central", 0))
+        uncapped_attributed = denom * sum(v["rte"] for v in contrib.values())
+        scale = attributed / uncapped_attributed if uncapped_attributed else 0
         for j, v in sorted(contrib.items(), key=lambda kv: -kv[1]["D"]):
             tops.append({"customer": j, "D": v["D"], "provenance": v["prov"],
-                         "rte": v["rte"], "is_private": j in NON_FILERS})
+                         "rte": v["rte"], "is_private": j in NON_FILERS,
+                         "weighted_purchase": float(res.central_demand.loc[j, i]),
+                         "backlog_used": v["D"] * denom,
+                         "attributed_usd": v["rte"] * denom * scale})
         suppliers.append({
             "supplier": i,
             "rte_low": float(r.get("rte_low", 0.0)),
@@ -482,7 +504,12 @@ def to_json(res: MetricResult, edges: pd.DataFrame, cfg: dict) -> dict:
             "backlog_source_url": b.get("source_url", ""),
             "backlog_accession": b.get("accession_no", ""),
             "backlog_quote": b.get("quote_snippet", ""),
+            "backlog_notes": b.get("notes", ""),
+            "backlog_disclosed": b.get("disclosed_date", ""),
             "backlog_flag": b.get("flag", ""),
+            "backlog_central": denom,
+            "attributed_usd": attributed,
+            "coverage_before_caps": raw_demand / denom if denom else None,
             "confidence": b.get("confidence", ""),
             "top_counterparties": tops,
         })
@@ -504,15 +531,16 @@ def to_json(res: MetricResult, edges: pd.DataFrame, cfg: dict) -> dict:
         sup["financiers_by_customer"] = (
             nrow["financiers_by_customer"] if nrow is not None else {})
 
-    bl_tot = sum(s["backlog_high"] for s in suppliers) or 1.0
+    bl_tot = sum(s["backlog_central"] for s in suppliers)
+    divisor = bl_tot or 1.0
     coverage = {
-        "backlog_total_high": bl_tot,
-        "named_share_weighted": sum(s["backlog_high"] * s["named_customer_share"]
-                                    for s in suppliers) / bl_tot,
-        "unattributable_weighted": sum(s["backlog_high"] * s["unattributable_share"]
-                                       for s in suppliers) / bl_tot,
-        "network_financed_weighted": sum(s["backlog_high"] * s["network_financed_share"]
-                                         for s in suppliers) / bl_tot,
+        "backlog_total_central": bl_tot,
+        "named_share_weighted": sum(s["backlog_central"] * s["named_customer_share"]
+                                    for s in suppliers) / divisor,
+        "unattributable_weighted": sum(s["backlog_central"] * s["unattributable_share"]
+                                       for s in suppliers) / divisor,
+        "network_financed_weighted": sum(s["backlog_central"] * s["network_financed_share"]
+                                         for s in suppliers) / divisor,
         "suppliers_with_no_named_customer": [s["supplier"] for s in suppliers
                                              if s["named_customer_share"] == 0.0],
     }
@@ -534,9 +562,33 @@ def to_json(res: MetricResult, edges: pd.DataFrame, cfg: dict) -> dict:
     eco_vals = [eco[b]["rte"] for b in ("LOWER", "CENTRAL", "UPPER")]
     eco["RANGE"] = {"min": min(eco_vals), "max": max(eco_vals),
                     "ordered": eco_vals == sorted(eco_vals)}
+    pairs = []
+    for supplier in suppliers:
+        seller = supplier["supplier"]
+        for part in supplier["top_counterparties"]:
+            buyer = part["customer"]
+            if part["attributed_usd"] <= 0:
+                continue
+            funding = res.central_funding[buyer]
+            purchases = active[active.source_node.eq(buyer) & active.target_node.eq(seller)
+                               & active.edge_type.isin(DEMAND_TYPES)]
+            incoming = active[active.target_node.eq(buyer) & active.edge_type.isin(FUNDING_TYPES)]
+            pairs.append({
+                **part, "seller": seller, "buyer": buyer,
+                "supplier_backlog": supplier["backlog_central"],
+                "funding_total": float(funding.sum()),
+                "funding_from_seller": float(funding[seller]),
+                "funding_by_source": {name: float(value) for name, value in funding.items() if value},
+                "purchase_ids": purchases.edge_id.tolist(),
+                "funding_ids": incoming.edge_id.tolist(),
+            })
+    pairs.sort(key=lambda row: -row["attributed_usd"])
     return {
         "coverage": coverage,
         "as_of": cfg["project"]["as_of"],
+        "latest_source_date": max([*disclosure_dates(active),
+                                   *(bl.disclosed_date if bl is not None else [])], default=""),
+        "pairs": pairs,
         "generated": pd.Timestamp.utcnow().isoformat(),
         "tier_gate": cfg["tiers"]["headline_allowed"],
         "ecosystem": eco,

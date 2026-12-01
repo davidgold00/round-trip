@@ -15,3 +15,4 @@ OpenAI,,,false,buyer,seed hypothesis list
 Oracle,0001341439,ORCL,true,both,seed hypothesis list
 SoftBank,,,false,investor,seed hypothesis list
 xAI,,,false,buyer,seed hypothesis list
+Other round investors,,,false,investor,Aggregate announced round residuals that may include strategic and financial investors.

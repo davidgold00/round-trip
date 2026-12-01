@@ -31,10 +31,14 @@ AGENT_FIELDS = [
     "announced_date", "evidence_quote", "confidence", "extraction_rationale",
     "agent_candidate_id", "document_sha256",
 ]
-EXTENDED_EDGE_FIELDS = EDGE_FIELDS + AGENT_FIELDS
+OBSERVATION_FIELDS = [
+    "disclosed_date", "effective_date", "observation_group", "source_section",
+    "amount_reading", "analysis_exclusion",
+]
+EXTENDED_EDGE_FIELDS = EDGE_FIELDS + AGENT_FIELDS + OBSERVATION_FIELDS
 BACKLOG_FIELDS = [
     "node", "as_of_date", "metric", "amount_usd_low", "amount_usd_high",
-    "evidence_tier", "source_url", "accession_no", "quote_snippet", "notes",
+    "evidence_tier", "source_url", "accession_no", "quote_snippet", "notes", "disclosed_date",
 ]
 
 FUNDING_TYPES = {"equity_investment", "convertible_or_debt", "loan_or_guarantee",
@@ -42,7 +46,7 @@ FUNDING_TYPES = {"equity_investment", "convertible_or_debt", "loan_or_guarantee"
 DEMAND_TYPES = {"purchase_commitment", "cloud_capacity_contract", "lease",
                 "offtake_or_rpo"}
 EDGE_TYPES = FUNDING_TYPES | DEMAND_TYPES
-STATUSES = {"definitive", "conditional", "LOI_nonbinding", "announced", "reported"}
+STATUSES = {"definitive", "committed", "conditional", "LOI_nonbinding", "announced", "reported"}
 TIERS = {"T1", "T2", "T3", "T4"}
 BASES = {"notional", "per-year", "cumulative", "RPO"}
 
@@ -155,6 +159,37 @@ def filter_tiers(df: pd.DataFrame, allowed: list[str]) -> pd.DataFrame:
     """Tier gate. T4 is dropped unconditionally, even if passed in `allowed`."""
     allowed = [t for t in allowed if t != "T4"]
     return df[df["evidence_tier"].isin(allowed)].copy()
+
+
+def disclosure_dates(rows: pd.DataFrame) -> pd.Series:
+    """Prefer publication dates over period/event dates, with a legacy fallback."""
+    dates = rows["as_of_date"].fillna("")
+    if "disclosed_date" in rows:
+        disclosed = rows["disclosed_date"].fillna("")
+        dates = disclosed.where(disclosed.ne(""), dates)
+    return dates
+
+
+def known_at(rows: pd.DataFrame, cutoff: str) -> pd.DataFrame:
+    dates = disclosure_dates(rows)
+    return rows.loc[dates.ne("") & dates.le(cutoff)].copy()
+
+
+def select_edges(rows: pd.DataFrame, cutoff: str, tiers: list[str]) -> pd.DataFrame:
+    """Select the latest known version of each amount before applying exclusions.
+
+    Multiple rows at the same disclosure date can describe disjoint components
+    of one replacement observation, such as two funded tranches in one filing.
+    """
+    rows = filter_tiers(known_at(rows, cutoff), tiers)
+    if "observation_group" in rows:
+        groups = rows["observation_group"].fillna("")
+        dates = disclosure_dates(rows)
+        latest = dates.groupby(groups).transform("max")
+        rows = rows.loc[groups.eq("") | dates.eq(latest)]
+    if "analysis_exclusion" in rows:
+        rows = rows.loc[rows["analysis_exclusion"].fillna("").eq("")]
+    return rows
 
 
 def weighted_amount(df: pd.DataFrame, bound: str, cfg: dict | None = None) -> pd.Series:

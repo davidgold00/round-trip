@@ -126,3 +126,24 @@ A reviewer who explicitly chooses a distinct NEW contract on the same day may
 produce an edge id with a stable candidate suffix after the usual date slug.
 This preserves distinct tranches without changing old ids or double-counting
 updates. No consumer should infer contract identity solely from the date slug.
+
+## Disclosure chronology and amount treatment
+
+`disclosed_date` is the public availability date used against the research cutoff.
+Legacy rows fall back to `as_of_date`. In backlog rows `as_of_date` is the reporting
+period, and the optional `disclosed_date` governs when it enters the model.
+
+`effective_date` gives the event or reporting date when known. For a closing known
+only to precede a filing, it is the latest disclosed-by date and the notes explain
+the uncertainty. `source_section` locates the amount in the evidence.
+`amount_reading` identifies an increment, cumulative funded amount, ceiling,
+remaining facility or derived residual. `analysis_exclusion` preserves the
+disclosure with its accounting reason while removing its model weight and link.
+
+`observation_group` ties mutually exclusive versions of an amount together.
+The model uses the newest disclosure by cutoff and tier. Rows in the same group
+with the same disclosure date must cover disjoint components. An independently
+additive tranche uses its own group or remains ungrouped. The Amazon–OpenAI
+additional commitment illustrates replacing one ceiling with two disjoint funded
+tranches. A later calibrated status, `committed`, denotes disclosed capital
+commitments without separately confirmed disbursement.

@@ -17,6 +17,7 @@ sec:
 # Status weights. Columns feed the LOWER / CENTRAL / UPPER bounds respectively.
 status_weights:
   definitive:     {low: 1.00, central: 1.00, high: 1.00}
+  committed:      {low: 0.00, central: 1.00, high: 1.00}
   conditional:    {low: 0.25, central: 0.50, high: 0.80}
   LOI_nonbinding: {low: 0.05, central: 0.25, high: 0.60}
   announced:      {low: 0.30, central: 0.60, high: 0.90}

@@ -1,0 +1,744 @@
+{
+  "cutoff": "2026-10-05",
+  "baseline_sha": "8776e7a91928ea7dfc0ab09bf4e96a4ff2ac8d08",
+  "previous": {
+    "readings": {
+      "LOWER": {
+        "rte": 0.013949392338773474,
+        "backlog_total": 2724133000000.0,
+        "backlog_at_risk": 38000000000.0
+      },
+      "CENTRAL": {
+        "rte": 0.01717456002679425,
+        "backlog_total": 2718333000000.0,
+        "backlog_at_risk": 46686173281.3157
+      },
+      "UPPER": {
+        "rte": 0.1821913318658243,
+        "backlog_total": 2712533000000.0,
+        "backlog_at_risk": 494200000000.0
+      }
+    },
+    "coverage": 0.20660929820557658,
+    "pairs": [
+      {
+        "seller": "Microsoft",
+        "buyer": "OpenAI",
+        "funding_total": 140100000000.0,
+        "funding_from_seller": 13000000000.0,
+        "weighted_purchase": 250000000000.0,
+        "provenance": 0.092790863668808,
+        "attributed_usd": 23197715917.202003
+      },
+      {
+        "seller": "Amazon",
+        "buyer": "OpenAI",
+        "funding_total": 140100000000.0,
+        "funding_from_seller": 23750000000.0,
+        "weighted_purchase": 82800000000.0,
+        "provenance": 0.16952177016416844,
+        "attributed_usd": 14036402569.593147
+      },
+      {
+        "seller": "Amazon",
+        "buyer": "Anthropic",
+        "funding_total": 91250000000.0,
+        "funding_from_seller": 13750000000.0,
+        "weighted_purchase": 60000000000.0,
+        "provenance": 0.1506849315068493,
+        "attributed_usd": 9041095890.41096
+      },
+      {
+        "seller": "Microsoft",
+        "buyer": "Anthropic",
+        "funding_total": 91250000000.0,
+        "funding_from_seller": 1250000000.0,
+        "weighted_purchase": 30000000000.0,
+        "provenance": 0.0136986301369863,
+        "attributed_usd": 410958904.10958904
+      }
+    ],
+    "coverage_denominator": 2724133000000.0
+  },
+  "bridge": [
+    {
+      "title": "Amazon\u2013OpenAI funding lifecycle",
+      "previous": "$15B funded plus conditional $0\u201335B. $23.75B weighted.",
+      "revised": "$15B plus funded $13.7B and $21.3B in the July 10-Q. $50B weighted.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.02364054912150031,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 64400000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.01981966932183347,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 53876461166.62755
+        },
+        "UPPER": {
+          "rte": 0.1821913318658243,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 494200000000.0
+        }
+      },
+      "coverage": 0.20653058326555282,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 166350000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 82800000000.0,
+          "provenance": 0.30057108506161706,
+          "attributed_usd": 24887285843.101894
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 166350000000.0,
+          "funding_from_seller": 13000000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.07814848211602043,
+          "attributed_usd": 19537120529.005108
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 91250000000.0,
+          "funding_from_seller": 13750000000.0,
+          "weighted_purchase": 60000000000.0,
+          "provenance": 0.1506849315068493,
+          "attributed_usd": 9041095890.41096
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 91250000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 30000000000.0,
+          "provenance": 0.0136986301369863,
+          "attributed_usd": 410958904.10958904
+        }
+      ]
+    },
+    {
+      "title": "Microsoft\u2013OpenAI funded balance",
+      "previous": "$13B treated as fully funded.",
+      "revised": "$11.9B funded in 10-K. Preserve earlier funded observations and undisbursed remainder.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.023236750922220023,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 63300000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.019316261322204337,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 52508030588.77168
+        },
+        "UPPER": {
+          "rte": 0.1821913318658243,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 494200000000.0
+        }
+      },
+      "coverage": 0.20653058326555282,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 165250000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 82800000000.0,
+          "provenance": 0.30257186081694404,
+          "attributed_usd": 25052950075.642963
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 165250000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.07201210287443267,
+          "attributed_usd": 18003025718.60817
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 91250000000.0,
+          "funding_from_seller": 13750000000.0,
+          "weighted_purchase": 60000000000.0,
+          "provenance": 0.1506849315068493,
+          "attributed_usd": 9041095890.41096
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 91250000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 30000000000.0,
+          "provenance": 0.0136986301369863,
+          "attributed_usd": 410958904.10958904
+        }
+      ]
+    },
+    {
+      "title": "OpenAI other funding",
+      "previous": "SoftBank $64.6B. Additive Nvidia LOI and guarantee weighted at $38.75B.",
+      "revised": "Nvidia $30B priced equity commitment. Remove $100B LOI and $105B guarantee from the current funding base. Use $60B SoftBank primary, $11B co-investors from 2025 and the $12B 2026 round residual.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.023236750922220023,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 63300000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.018442348155327876,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 50132443588.11689
+        },
+        "UPPER": {
+          "rte": 0.1821913318658243,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 494200000000.0
+        }
+      },
+      "coverage": 0.20653058326555282,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 82800000000.0,
+          "provenance": 0.2858776443682104,
+          "attributed_usd": 23670668953.68782
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.06803887935963408,
+          "attributed_usd": 17009719839.908522
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 91250000000.0,
+          "funding_from_seller": 13750000000.0,
+          "weighted_purchase": 60000000000.0,
+          "provenance": 0.1506849315068493,
+          "attributed_usd": 9041095890.41096
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 91250000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 30000000000.0,
+          "provenance": 0.0136986301369863,
+          "attributed_usd": 410958904.10958904
+        }
+      ]
+    },
+    {
+      "title": "Anthropic funding and overlap",
+      "previous": "$10B Amazon funded equity, $15B remaining facility, May and February residual balances.",
+      "revised": "Plus $8B note cost and $16.5B Series E/F. Preserve both Amazon tranches and the facility. Clarify residual scope and leave $10B unresolved.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.026173465098803913,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 71300000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.01923188252941243,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 52278660931.82528
+        },
+        "UPPER": {
+          "rte": 0.1821913318658243,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 494200000000.0
+        }
+      },
+      "coverage": 0.20653058326555282,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 82800000000.0,
+          "provenance": 0.2858776443682104,
+          "attributed_usd": 23670668953.68782
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.06803887935963408,
+          "attributed_usd": 17009719839.908522
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 21750000000.0,
+          "weighted_purchase": 60000000000.0,
+          "provenance": 0.1879049676025918,
+          "attributed_usd": 11274298056.155508
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 30000000000.0,
+          "provenance": 0.01079913606911447,
+          "attributed_usd": 323974082.0734341
+        }
+      ]
+    },
+    {
+      "title": "Purchase terms, dates and coverage base",
+      "previous": "Announced AWS weights, Nscale treated as definitive, coverage on high backlog.",
+      "revised": "AWS original plus conditional expansions. Nscale as conditional ceiling. Supply known-by dates, use the proportional denominator for coverage.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.029330432838631595,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 79900000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.019087497744578776,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 51886175006.51406
+        },
+        "UPPER": {
+          "rte": 0.17621905429353302,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 478000000000.0
+        }
+      },
+      "coverage": 0.19661641895970802,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 88000000000.0,
+          "provenance": 0.2858776443682104,
+          "attributed_usd": 25157232704.402515
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.06803887935963408,
+          "attributed_usd": 17009719839.908522
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 21750000000.0,
+          "weighted_purchase": 50000000000.0,
+          "provenance": 0.1879049676025918,
+          "attributed_usd": 9395248380.12959
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 30000000000.0,
+          "provenance": 0.01079913606911447,
+          "attributed_usd": 323974082.0734341
+        }
+      ]
+    }
+  ],
+  "revised": {
+    "readings": {
+      "LOWER": {
+        "rte": 0.029330432838631595,
+        "backlog_total": 2724133000000.0,
+        "backlog_at_risk": 79900000000.0
+      },
+      "CENTRAL": {
+        "rte": 0.019087497744578776,
+        "backlog_total": 2718333000000.0,
+        "backlog_at_risk": 51886175006.51406
+      },
+      "UPPER": {
+        "rte": 0.17621905429353302,
+        "backlog_total": 2712533000000.0,
+        "backlog_at_risk": 478000000000.0
+      }
+    },
+    "coverage": 0.19661641895970802,
+    "pairs": [
+      {
+        "seller": "Amazon",
+        "buyer": "OpenAI",
+        "funding_total": 174900000000.0,
+        "funding_from_seller": 50000000000.0,
+        "weighted_purchase": 88000000000.0,
+        "provenance": 0.2858776443682104,
+        "attributed_usd": 25157232704.402515
+      },
+      {
+        "seller": "Microsoft",
+        "buyer": "OpenAI",
+        "funding_total": 174900000000.0,
+        "funding_from_seller": 11900000000.0,
+        "weighted_purchase": 250000000000.0,
+        "provenance": 0.06803887935963408,
+        "attributed_usd": 17009719839.908522
+      },
+      {
+        "seller": "Amazon",
+        "buyer": "Anthropic",
+        "funding_total": 115750000000.0,
+        "funding_from_seller": 21750000000.0,
+        "weighted_purchase": 50000000000.0,
+        "provenance": 0.1879049676025918,
+        "attributed_usd": 9395248380.12959
+      },
+      {
+        "seller": "Microsoft",
+        "buyer": "Anthropic",
+        "funding_total": 115750000000.0,
+        "funding_from_seller": 1250000000.0,
+        "weighted_purchase": 30000000000.0,
+        "provenance": 0.01079913606911447,
+        "attributed_usd": 323974082.0734341
+      }
+    ],
+    "coverage_denominator": 2718333000000.0
+  },
+  "sensitivities": [
+    {
+      "title": "Funded and completed funding only",
+      "treatment": "Remove committed and contingent funding from the buyer denominator. Completed round totals remain where individual subscriptions are undisclosed.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.029330432838631595,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 79900000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.023508549806634374,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 63904066721.51784
+        },
+        "UPPER": {
+          "rte": 0.16515928101151212,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 448000000000.0
+        }
+      },
+      "coverage": 0.19661641895970802,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 132900000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 88000000000.0,
+          "provenance": 0.3762227238525207,
+          "attributed_usd": 33107599699.021824
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 132900000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.08954100827689992,
+          "attributed_usd": 22385252069.224983
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 107000000000.0,
+          "funding_from_seller": 18000000000.0,
+          "weighted_purchase": 50000000000.0,
+          "provenance": 0.16822429906542055,
+          "attributed_usd": 8411214953.271028
+        }
+      ]
+    },
+    {
+      "title": "Include contingent support and unresolved OpenAI overlap",
+      "treatment": "Treat the full old Nvidia LOI as additional on the model weights, include the guarantee as economic support, and use the Microsoft undisbursed and SoftBank cumulative differences.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.029330432838631595,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 79900000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.016405271826757016,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 44594991780.643875
+        },
+        "UPPER": {
+          "rte": 0.17621905429353302,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 478000000000.0
+        }
+      },
+      "coverage": 0.19661641895970802,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 219350000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 88000000000.0,
+          "provenance": 0.22794620469569182,
+          "attributed_usd": 20059266013.220882
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 219350000000.0,
+          "funding_from_seller": 13000000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.05926601322087987,
+          "attributed_usd": 14816503305.219967
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 21750000000.0,
+          "weighted_purchase": 50000000000.0,
+          "provenance": 0.1879049676025918,
+          "attributed_usd": 9395248380.12959
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 30000000000.0,
+          "provenance": 0.01079913606911447,
+          "attributed_usd": 323974082.0734341
+        }
+      ]
+    },
+    {
+      "title": "Alternative Anthropic overlap",
+      "treatment": "Reserve $5B in Series G for Amazon\u2019s April subscription and treat the other $10B of Series H as incremental.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.029330432838631595,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 79900000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.018939446613290733,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 51483722730.64644
+        },
+        "UPPER": {
+          "rte": 0.17621905429353302,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 478000000000.0
+        }
+      },
+      "coverage": 0.19661641895970802,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 88000000000.0,
+          "provenance": 0.2858776443682104,
+          "attributed_usd": 25157232704.402515
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.06803887935963408,
+          "attributed_usd": 17009719839.908522
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 120750000000.0,
+          "funding_from_seller": 21750000000.0,
+          "weighted_purchase": 50000000000.0,
+          "provenance": 0.18012422360248448,
+          "attributed_usd": 9006211180.124222
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 120750000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 30000000000.0,
+          "provenance": 0.010351966873706004,
+          "attributed_usd": 310559006.21118015
+        }
+      ]
+    },
+    {
+      "title": "Use nominal contract values",
+      "treatment": "Use the full announced AWS contract inputs before any reductions for delivery terms. Contract values remain distinct from buyer RPO.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.029330432838631595,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 79900000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.027802077819404088,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 75575305605.05417
+        },
+        "UPPER": {
+          "rte": 0.19096541866956088,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 518000000000.0
+        }
+      },
+      "coverage": 0.23340367055839,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 138000000000.0,
+          "provenance": 0.2858776443682104,
+          "attributed_usd": 39451114922.813034
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 21750000000.0,
+          "weighted_purchase": 100000000000.0,
+          "provenance": 0.1879049676025918,
+          "attributed_usd": 18790496760.25918
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 250000000000.0,
+          "provenance": 0.06803887935963408,
+          "attributed_usd": 17009719839.908522
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 30000000000.0,
+          "provenance": 0.01079913606911447,
+          "attributed_usd": 323974082.0734341
+        }
+      ]
+    },
+    {
+      "title": "Assume half the weighted value remains",
+      "treatment": "Halve the weighted purchases of all four featured deals as a remaining-backlog sensitivity. This is an illustrative fraction.",
+      "readings": {
+        "LOWER": {
+          "rte": 0.020520290308879925,
+          "backlog_total": 2724133000000.0,
+          "backlog_at_risk": 55900000000.0
+        },
+        "CENTRAL": {
+          "rte": 0.009543748872289388,
+          "backlog_total": 2718333000000.0,
+          "backlog_at_risk": 25943087503.25703
+        },
+        "UPPER": {
+          "rte": 0.08810952714676651,
+          "backlog_total": 2712533000000.0,
+          "backlog_at_risk": 239000000000.0
+        }
+      },
+      "coverage": 0.11973106311846267,
+      "pairs": [
+        {
+          "seller": "Amazon",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 50000000000.0,
+          "weighted_purchase": 44000000000.0,
+          "provenance": 0.2858776443682104,
+          "attributed_usd": 12578616352.201258
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "OpenAI",
+          "funding_total": 174900000000.0,
+          "funding_from_seller": 11900000000.0,
+          "weighted_purchase": 125000000000.0,
+          "provenance": 0.06803887935963408,
+          "attributed_usd": 8504859919.954261
+        },
+        {
+          "seller": "Amazon",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 21750000000.0,
+          "weighted_purchase": 25000000000.0,
+          "provenance": 0.1879049676025918,
+          "attributed_usd": 4697624190.064795
+        },
+        {
+          "seller": "Microsoft",
+          "buyer": "Anthropic",
+          "funding_total": 115750000000.0,
+          "funding_from_seller": 1250000000.0,
+          "weighted_purchase": 15000000000.0,
+          "provenance": 0.01079913606911447,
+          "attributed_usd": 161987041.03671706
+        }
+      ]
+    }
+  ],
+  "stress": {
+    "previous": {
+      "0.6": {
+        "ecosystem_at_risk_share": 0.05722011550410747,
+        "ecosystem_at_risk_usd": 155543328238.62698
+      },
+      "0.8": {
+        "ecosystem_at_risk_share": 0.07687903094315826,
+        "ecosystem_at_risk_usd": 208982806820.80823
+      }
+    },
+    "revised": {
+      "0.6": {
+        "ecosystem_at_risk_share": 0.05322193795426385,
+        "ecosystem_at_risk_usd": 144674950265.02792
+      },
+      "0.8": {
+        "ecosystem_at_risk_share": 0.07165516655634653,
+        "ecosystem_at_risk_usd": 194782603870.61313
+      }
+    }
+  }
+}

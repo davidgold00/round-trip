@@ -32,7 +32,7 @@ def backlog(node, amount, metric="rpo", low=None):
 
 def frames(edges, backlogs):
     e = pd.DataFrame(edges)[EDGE_FIELDS]
-    b = pd.DataFrame(backlogs)[BACKLOG_FIELDS]
+    b = pd.DataFrame(backlogs, columns=BACKLOG_FIELDS).fillna("")
     return e, b
 
 
