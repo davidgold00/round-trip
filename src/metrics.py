@@ -349,7 +349,7 @@ def ecosystem_total(rte: pd.DataFrame, backlog: pd.DataFrame, bound: str) -> dic
 # Structure
 # ----------------------------------------------------------------------------
 def structure(edges: pd.DataFrame, cfg: dict) -> dict:
-    e = tcv(edges, cfg)
+    e = tcv(edges.sort_values("edge_id"), cfg)
     e["amt"] = weighted_amount(e, "central", cfg)
     G = nx.MultiDiGraph()
     for _, r in e.iterrows():
@@ -365,13 +365,15 @@ def structure(edges: pd.DataFrame, cfg: dict) -> dict:
             simple.add_edge(u, v, amount=data["amount"],
                             edge_types={data["edge_type"]})
 
-    sccs = [sorted(c) for c in nx.strongly_connected_components(simple) if len(c) > 1]
+    sccs = sorted(sorted(c) for c in nx.strongly_connected_components(simple) if len(c) > 1)
 
     max_len = int(cfg["structure"]["max_cycle_len"])
     cycles = []
     for cyc in nx.simple_cycles(simple, length_bound=max_len):
         if len(cyc) < 2:
             continue
+        first = cyc.index(min(cyc))
+        cyc = cyc[first:] + cyc[:first]
         legs = []
         for k in range(len(cyc)):
             u, v = cyc[k], cyc[(k + 1) % len(cyc)]
@@ -387,7 +389,7 @@ def structure(edges: pd.DataFrame, cfg: dict) -> dict:
             "bottleneck_usd": bottleneck,
             "is_round_trip": bool(has_funding and has_demand),
         })
-    cycles.sort(key=lambda c: -c["bottleneck_usd"])
+    cycles.sort(key=lambda c: (-c["bottleneck_usd"], c["nodes"]))
 
     fund = nx.DiGraph()
     for u, v, data in G.edges(data=True):

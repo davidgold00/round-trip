@@ -162,7 +162,7 @@
       ]
     }
   ],
-  "generated": "2026-12-01T22:55:22.701888+00:00",
+  "generated": "2026-12-01T22:57:10.773237+00:00",
   "tier_gate": [
     "T1",
     "T2"
@@ -852,25 +852,25 @@
     "cycles": [
       {
         "nodes": [
-          "OpenAI",
-          "Amazon"
+          "Amazon",
+          "OpenAI"
         ],
         "length": 2,
         "legs": [
-          {
-            "source": "OpenAI",
-            "target": "Amazon",
-            "amount": 88000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "OpenAI",
             "amount": 50000000000.0,
             "edge_types": [
               "equity_investment"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Amazon",
+            "amount": 88000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
             ]
           }
         ],
@@ -879,19 +879,11 @@
       },
       {
         "nodes": [
-          "Anthropic",
-          "Amazon"
+          "Amazon",
+          "Anthropic"
         ],
         "length": 2,
         "legs": [
-          {
-            "source": "Anthropic",
-            "target": "Amazon",
-            "amount": 50000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "Anthropic",
@@ -900,6 +892,14 @@
               "convertible_or_debt",
               "equity_investment",
               "vendor_financing"
+            ]
+          },
+          {
+            "source": "Anthropic",
+            "target": "Amazon",
+            "amount": 50000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
             ]
           }
         ],
@@ -908,56 +908,13 @@
       },
       {
         "nodes": [
+          "Amazon",
+          "Anthropic",
           "Microsoft",
           "OpenAI"
         ],
-        "length": 2,
-        "legs": [
-          {
-            "source": "Microsoft",
-            "target": "OpenAI",
-            "amount": 11900000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Microsoft",
-            "amount": 250000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          }
-        ],
-        "bottleneck_usd": 11900000000.0,
-        "is_round_trip": true
-      },
-      {
-        "nodes": [
-          "Microsoft",
-          "OpenAI",
-          "Amazon",
-          "Anthropic"
-        ],
         "length": 4,
         "legs": [
-          {
-            "source": "Microsoft",
-            "target": "OpenAI",
-            "amount": 11900000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Amazon",
-            "amount": 88000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "Anthropic",
@@ -975,6 +932,22 @@
             "edge_types": [
               "cloud_capacity_contract"
             ]
+          },
+          {
+            "source": "Microsoft",
+            "target": "OpenAI",
+            "amount": 11900000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Amazon",
+            "amount": 88000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
           }
         ],
         "bottleneck_usd": 11900000000.0,
@@ -983,55 +956,39 @@
       {
         "nodes": [
           "Microsoft",
-          "Anthropic"
+          "OpenAI"
         ],
         "length": 2,
         "legs": [
           {
             "source": "Microsoft",
-            "target": "Anthropic",
-            "amount": 1250000000.0,
+            "target": "OpenAI",
+            "amount": 11900000000.0,
             "edge_types": [
               "equity_investment"
             ]
           },
           {
-            "source": "Anthropic",
+            "source": "OpenAI",
             "target": "Microsoft",
-            "amount": 30000000000.0,
+            "amount": 250000000000.0,
             "edge_types": [
               "cloud_capacity_contract"
             ]
           }
         ],
-        "bottleneck_usd": 1250000000.0,
+        "bottleneck_usd": 11900000000.0,
         "is_round_trip": true
       },
       {
         "nodes": [
-          "Microsoft",
-          "Anthropic",
           "Amazon",
-          "OpenAI"
+          "OpenAI",
+          "Microsoft",
+          "Anthropic"
         ],
         "length": 4,
         "legs": [
-          {
-            "source": "Microsoft",
-            "target": "Anthropic",
-            "amount": 1250000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "Anthropic",
-            "target": "Amazon",
-            "amount": 50000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "OpenAI",
@@ -1047,6 +1004,22 @@
             "edge_types": [
               "cloud_capacity_contract"
             ]
+          },
+          {
+            "source": "Microsoft",
+            "target": "Anthropic",
+            "amount": 1250000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          },
+          {
+            "source": "Anthropic",
+            "target": "Amazon",
+            "amount": 50000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
           }
         ],
         "bottleneck_usd": 1250000000.0,
@@ -1054,15 +1027,40 @@
       },
       {
         "nodes": [
-          "Microsoft",
           "Anthropic",
-          "AMD",
-          "OpenAI"
+          "Microsoft"
         ],
-        "length": 4,
+        "length": 2,
         "legs": [
           {
+            "source": "Anthropic",
+            "target": "Microsoft",
+            "amount": 30000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
+          },
+          {
             "source": "Microsoft",
+            "target": "Anthropic",
+            "amount": 1250000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          }
+        ],
+        "bottleneck_usd": 1250000000.0,
+        "is_round_trip": true
+      },
+      {
+        "nodes": [
+          "AMD",
+          "Anthropic"
+        ],
+        "length": 2,
+        "legs": [
+          {
+            "source": "AMD",
             "target": "Anthropic",
             "amount": 1250000000.0,
             "edge_types": [
@@ -1075,22 +1073,6 @@
             "amount": 0.0,
             "edge_types": [
               "purchase_commitment"
-            ]
-          },
-          {
-            "source": "AMD",
-            "target": "OpenAI",
-            "amount": 0.0,
-            "edge_types": [
-              "warrants"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Microsoft",
-            "amount": 250000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
             ]
           }
         ],
@@ -1147,12 +1129,30 @@
       {
         "nodes": [
           "AMD",
+          "OpenAI",
+          "Microsoft",
           "Anthropic"
         ],
-        "length": 2,
+        "length": 4,
         "legs": [
           {
             "source": "AMD",
+            "target": "OpenAI",
+            "amount": 0.0,
+            "edge_types": [
+              "warrants"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Microsoft",
+            "amount": 250000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
+          },
+          {
+            "source": "Microsoft",
             "target": "Anthropic",
             "amount": 1250000000.0,
             "edge_types": [
@@ -1175,25 +1175,25 @@
     "round_trip_cycles": [
       {
         "nodes": [
-          "OpenAI",
-          "Amazon"
+          "Amazon",
+          "OpenAI"
         ],
         "length": 2,
         "legs": [
-          {
-            "source": "OpenAI",
-            "target": "Amazon",
-            "amount": 88000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "OpenAI",
             "amount": 50000000000.0,
             "edge_types": [
               "equity_investment"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Amazon",
+            "amount": 88000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
             ]
           }
         ],
@@ -1202,19 +1202,11 @@
       },
       {
         "nodes": [
-          "Anthropic",
-          "Amazon"
+          "Amazon",
+          "Anthropic"
         ],
         "length": 2,
         "legs": [
-          {
-            "source": "Anthropic",
-            "target": "Amazon",
-            "amount": 50000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "Anthropic",
@@ -1223,6 +1215,14 @@
               "convertible_or_debt",
               "equity_investment",
               "vendor_financing"
+            ]
+          },
+          {
+            "source": "Anthropic",
+            "target": "Amazon",
+            "amount": 50000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
             ]
           }
         ],
@@ -1231,56 +1231,13 @@
       },
       {
         "nodes": [
+          "Amazon",
+          "Anthropic",
           "Microsoft",
           "OpenAI"
         ],
-        "length": 2,
-        "legs": [
-          {
-            "source": "Microsoft",
-            "target": "OpenAI",
-            "amount": 11900000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Microsoft",
-            "amount": 250000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          }
-        ],
-        "bottleneck_usd": 11900000000.0,
-        "is_round_trip": true
-      },
-      {
-        "nodes": [
-          "Microsoft",
-          "OpenAI",
-          "Amazon",
-          "Anthropic"
-        ],
         "length": 4,
         "legs": [
-          {
-            "source": "Microsoft",
-            "target": "OpenAI",
-            "amount": 11900000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Amazon",
-            "amount": 88000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "Anthropic",
@@ -1298,6 +1255,22 @@
             "edge_types": [
               "cloud_capacity_contract"
             ]
+          },
+          {
+            "source": "Microsoft",
+            "target": "OpenAI",
+            "amount": 11900000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Amazon",
+            "amount": 88000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
           }
         ],
         "bottleneck_usd": 11900000000.0,
@@ -1306,55 +1279,39 @@
       {
         "nodes": [
           "Microsoft",
-          "Anthropic"
+          "OpenAI"
         ],
         "length": 2,
         "legs": [
           {
             "source": "Microsoft",
-            "target": "Anthropic",
-            "amount": 1250000000.0,
+            "target": "OpenAI",
+            "amount": 11900000000.0,
             "edge_types": [
               "equity_investment"
             ]
           },
           {
-            "source": "Anthropic",
+            "source": "OpenAI",
             "target": "Microsoft",
-            "amount": 30000000000.0,
+            "amount": 250000000000.0,
             "edge_types": [
               "cloud_capacity_contract"
             ]
           }
         ],
-        "bottleneck_usd": 1250000000.0,
+        "bottleneck_usd": 11900000000.0,
         "is_round_trip": true
       },
       {
         "nodes": [
-          "Microsoft",
-          "Anthropic",
           "Amazon",
-          "OpenAI"
+          "OpenAI",
+          "Microsoft",
+          "Anthropic"
         ],
         "length": 4,
         "legs": [
-          {
-            "source": "Microsoft",
-            "target": "Anthropic",
-            "amount": 1250000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "Anthropic",
-            "target": "Amazon",
-            "amount": 50000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "OpenAI",
@@ -1370,6 +1327,22 @@
             "edge_types": [
               "cloud_capacity_contract"
             ]
+          },
+          {
+            "source": "Microsoft",
+            "target": "Anthropic",
+            "amount": 1250000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          },
+          {
+            "source": "Anthropic",
+            "target": "Amazon",
+            "amount": 50000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
           }
         ],
         "bottleneck_usd": 1250000000.0,
@@ -1377,15 +1350,40 @@
       },
       {
         "nodes": [
-          "Microsoft",
           "Anthropic",
-          "AMD",
-          "OpenAI"
+          "Microsoft"
         ],
-        "length": 4,
+        "length": 2,
         "legs": [
           {
+            "source": "Anthropic",
+            "target": "Microsoft",
+            "amount": 30000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
+          },
+          {
             "source": "Microsoft",
+            "target": "Anthropic",
+            "amount": 1250000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          }
+        ],
+        "bottleneck_usd": 1250000000.0,
+        "is_round_trip": true
+      },
+      {
+        "nodes": [
+          "AMD",
+          "Anthropic"
+        ],
+        "length": 2,
+        "legs": [
+          {
+            "source": "AMD",
             "target": "Anthropic",
             "amount": 1250000000.0,
             "edge_types": [
@@ -1398,22 +1396,6 @@
             "amount": 0.0,
             "edge_types": [
               "purchase_commitment"
-            ]
-          },
-          {
-            "source": "AMD",
-            "target": "OpenAI",
-            "amount": 0.0,
-            "edge_types": [
-              "warrants"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Microsoft",
-            "amount": 250000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
             ]
           }
         ],
@@ -1470,12 +1452,30 @@
       {
         "nodes": [
           "AMD",
+          "OpenAI",
+          "Microsoft",
           "Anthropic"
         ],
-        "length": 2,
+        "length": 4,
         "legs": [
           {
             "source": "AMD",
+            "target": "OpenAI",
+            "amount": 0.0,
+            "edge_types": [
+              "warrants"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Microsoft",
+            "amount": 250000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
+          },
+          {
+            "source": "Microsoft",
             "target": "Anthropic",
             "amount": 1250000000.0,
             "edge_types": [
@@ -1501,11 +1501,11 @@
       "CoreWeave": 0.064896442911075,
       "Nebius": 0.064896442911075,
       "Nscale": 0.06408940826445594,
-      "Microsoft": 0.06211193252009042,
-      "Nvidia": 0.06211193252009042,
-      "AMD": 0.06211193252009042,
-      "Other round investors": 0.06211193252009042,
       "Amazon": 0.06211193252009042,
+      "AMD": 0.06211193252009042,
+      "Microsoft": 0.06211193252009042,
+      "Other round investors": 0.06211193252009042,
+      "Nvidia": 0.06211193252009042,
       "SoftBank": 0.06211193252009042
     },
     "betweenness": {
@@ -1515,13 +1515,13 @@
       "AMD": 0.050213675213675216,
       "Amazon": 0.029380341880341884,
       "Meta": 0.011217948717948718,
-      "Broadcom": 0.0,
-      "CoreWeave": 0.0,
       "Alphabet": 0.0,
+      "Broadcom": 0.0,
       "Nscale": 0.0,
+      "CoreWeave": 0.0,
       "Nebius": 0.0,
-      "Nvidia": 0.0,
       "Other round investors": 0.0,
+      "Nvidia": 0.0,
       "SoftBank": 0.0
     },
     "n_edges": 29,
@@ -1531,25 +1531,25 @@
     "cycles": [
       {
         "nodes": [
-          "OpenAI",
-          "Amazon"
+          "Amazon",
+          "OpenAI"
         ],
         "length": 2,
         "legs": [
-          {
-            "source": "OpenAI",
-            "target": "Amazon",
-            "amount": 88000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "OpenAI",
             "amount": 50000000000.0,
             "edge_types": [
               "equity_investment"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Amazon",
+            "amount": 88000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
             ]
           }
         ],
@@ -1558,19 +1558,11 @@
       },
       {
         "nodes": [
-          "Anthropic",
-          "Amazon"
+          "Amazon",
+          "Anthropic"
         ],
         "length": 2,
         "legs": [
-          {
-            "source": "Anthropic",
-            "target": "Amazon",
-            "amount": 50000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "Anthropic",
@@ -1579,6 +1571,14 @@
               "convertible_or_debt",
               "equity_investment",
               "vendor_financing"
+            ]
+          },
+          {
+            "source": "Anthropic",
+            "target": "Amazon",
+            "amount": 50000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
             ]
           }
         ],
@@ -1587,56 +1587,13 @@
       },
       {
         "nodes": [
+          "Amazon",
+          "Anthropic",
           "Microsoft",
           "OpenAI"
         ],
-        "length": 2,
-        "legs": [
-          {
-            "source": "Microsoft",
-            "target": "OpenAI",
-            "amount": 11900000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Microsoft",
-            "amount": 250000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          }
-        ],
-        "bottleneck_usd": 11900000000.0,
-        "is_round_trip": true
-      },
-      {
-        "nodes": [
-          "Microsoft",
-          "OpenAI",
-          "Amazon",
-          "Anthropic"
-        ],
         "length": 4,
         "legs": [
-          {
-            "source": "Microsoft",
-            "target": "OpenAI",
-            "amount": 11900000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Amazon",
-            "amount": 88000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "Anthropic",
@@ -1654,6 +1611,22 @@
             "edge_types": [
               "cloud_capacity_contract"
             ]
+          },
+          {
+            "source": "Microsoft",
+            "target": "OpenAI",
+            "amount": 11900000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Amazon",
+            "amount": 88000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
           }
         ],
         "bottleneck_usd": 11900000000.0,
@@ -1662,55 +1635,39 @@
       {
         "nodes": [
           "Microsoft",
-          "Anthropic"
+          "OpenAI"
         ],
         "length": 2,
         "legs": [
           {
             "source": "Microsoft",
-            "target": "Anthropic",
-            "amount": 1250000000.0,
+            "target": "OpenAI",
+            "amount": 11900000000.0,
             "edge_types": [
               "equity_investment"
             ]
           },
           {
-            "source": "Anthropic",
+            "source": "OpenAI",
             "target": "Microsoft",
-            "amount": 30000000000.0,
+            "amount": 250000000000.0,
             "edge_types": [
               "cloud_capacity_contract"
             ]
           }
         ],
-        "bottleneck_usd": 1250000000.0,
+        "bottleneck_usd": 11900000000.0,
         "is_round_trip": true
       },
       {
         "nodes": [
-          "Microsoft",
-          "Anthropic",
           "Amazon",
-          "OpenAI"
+          "OpenAI",
+          "Microsoft",
+          "Anthropic"
         ],
         "length": 4,
         "legs": [
-          {
-            "source": "Microsoft",
-            "target": "Anthropic",
-            "amount": 1250000000.0,
-            "edge_types": [
-              "equity_investment"
-            ]
-          },
-          {
-            "source": "Anthropic",
-            "target": "Amazon",
-            "amount": 50000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
-            ]
-          },
           {
             "source": "Amazon",
             "target": "OpenAI",
@@ -1726,6 +1683,22 @@
             "edge_types": [
               "cloud_capacity_contract"
             ]
+          },
+          {
+            "source": "Microsoft",
+            "target": "Anthropic",
+            "amount": 1250000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          },
+          {
+            "source": "Anthropic",
+            "target": "Amazon",
+            "amount": 50000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
           }
         ],
         "bottleneck_usd": 1250000000.0,
@@ -1733,15 +1706,40 @@
       },
       {
         "nodes": [
-          "Microsoft",
           "Anthropic",
-          "AMD",
-          "OpenAI"
+          "Microsoft"
         ],
-        "length": 4,
+        "length": 2,
         "legs": [
           {
+            "source": "Anthropic",
+            "target": "Microsoft",
+            "amount": 30000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
+          },
+          {
             "source": "Microsoft",
+            "target": "Anthropic",
+            "amount": 1250000000.0,
+            "edge_types": [
+              "equity_investment"
+            ]
+          }
+        ],
+        "bottleneck_usd": 1250000000.0,
+        "is_round_trip": true
+      },
+      {
+        "nodes": [
+          "AMD",
+          "Anthropic"
+        ],
+        "length": 2,
+        "legs": [
+          {
+            "source": "AMD",
             "target": "Anthropic",
             "amount": 1250000000.0,
             "edge_types": [
@@ -1754,22 +1752,6 @@
             "amount": 0.0,
             "edge_types": [
               "purchase_commitment"
-            ]
-          },
-          {
-            "source": "AMD",
-            "target": "OpenAI",
-            "amount": 0.0,
-            "edge_types": [
-              "warrants"
-            ]
-          },
-          {
-            "source": "OpenAI",
-            "target": "Microsoft",
-            "amount": 250000000000.0,
-            "edge_types": [
-              "cloud_capacity_contract"
             ]
           }
         ],
@@ -1826,12 +1808,30 @@
       {
         "nodes": [
           "AMD",
+          "OpenAI",
+          "Microsoft",
           "Anthropic"
         ],
-        "length": 2,
+        "length": 4,
         "legs": [
           {
             "source": "AMD",
+            "target": "OpenAI",
+            "amount": 0.0,
+            "edge_types": [
+              "warrants"
+            ]
+          },
+          {
+            "source": "OpenAI",
+            "target": "Microsoft",
+            "amount": 250000000000.0,
+            "edge_types": [
+              "cloud_capacity_contract"
+            ]
+          },
+          {
+            "source": "Microsoft",
             "target": "Anthropic",
             "amount": 1250000000.0,
             "edge_types": [
@@ -1858,11 +1858,11 @@
       "CoreWeave": 0.064896442911075,
       "Nebius": 0.064896442911075,
       "Nscale": 0.06408940826445594,
-      "Microsoft": 0.06211193252009042,
-      "Nvidia": 0.06211193252009042,
-      "AMD": 0.06211193252009042,
-      "Other round investors": 0.06211193252009042,
       "Amazon": 0.06211193252009042,
+      "AMD": 0.06211193252009042,
+      "Microsoft": 0.06211193252009042,
+      "Other round investors": 0.06211193252009042,
+      "Nvidia": 0.06211193252009042,
       "SoftBank": 0.06211193252009042
     }
   },

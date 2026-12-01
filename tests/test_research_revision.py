@@ -3,7 +3,7 @@ import json
 import pytest
 
 from src.ledger import FUNDING_TYPES, load_backlog, load_edges, select_edges, tcv, weighted_amount
-from src.metrics import compute, to_json
+from src.metrics import compute, structure, to_json
 from src.util import ROOT, load_config
 
 
@@ -64,3 +64,10 @@ def test_public_export_omits_local_pending_agent_data(tmp_path, monkeypatch):
                           "amazon__openai__equity_investment__20260227")
     assert not old_commitment["analysis_eligible"]
     assert old_commitment["weighted_central"] == 0
+
+
+def test_cycle_export_has_a_canonical_start_and_order():
+    edges, cfg = load_edges(), load_config()
+    original = structure(edges, cfg)["cycles"]
+    assert structure(edges.sample(frac=1, random_state=7), cfg)["cycles"] == original
+    assert all(cycle["nodes"][0] == min(cycle["nodes"]) for cycle in original)
