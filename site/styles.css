@@ -377,6 +377,7 @@ body { font-variant-numeric: tabular-nums; }
   white-space: nowrap;
 }
 .top { padding-top: 11px; background: var(--surface-1); }
+.top .inner { position: relative; }
 .brand { display: inline-block; color: var(--text-primary); font-size: 1.05rem; font-weight: 750; text-decoration: none; }
 .tabs { gap: 5px; margin-top: 4px; }
 .tabs a, .evidence-nav a {
@@ -427,9 +428,11 @@ body { font-variant-numeric: tabular-nums; }
 .research-actions { display: flex; flex-wrap: wrap; gap: 10px 19px; align-items: center; }
 .primary-action { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 15px; background: var(--research-blue); color: white; text-decoration: none; border-radius: 5px; font-weight: 700; }
 .primary-action:hover { color: white; text-decoration: underline; }
-.reading { display: grid; grid-template-columns: 205px 175px minmax(0, 1fr); align-items: baseline; gap: 3px 8px; padding: 10px 0; border-top: 1px solid var(--border); }
-.reading p { grid-column: 1 / -1; margin: 0; color: var(--text-secondary); }
+.assumption-row { display: grid; grid-template-columns: 205px 175px minmax(0, 1fr); align-items: baseline; gap: 3px 8px; padding: 10px 0; border-top: 1px solid var(--border); }
+.assumption-row p { grid-column: 1 / -1; margin: 0; color: var(--text-secondary); }
 .reading-value { font-weight: 700; }
+.measurement-gap { padding: 7px 0; border-bottom: 1px solid var(--border); }
+.measurement-gap p { margin: 3px 0 0; }
 .deal-selector { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
 .deal-selector a { text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
 .deal-selector [aria-current] { border-color: var(--series-1); background: var(--band); }
@@ -484,8 +487,8 @@ body { font-variant-numeric: tabular-nums; }
   .ranking-data { grid-row: 2; grid-column: 1 / -1; }
   .ranking-amount { grid-row: 1; grid-column: 2; }
   .rank-track { margin-top: 0; }
-  .reading { grid-template-columns: 1fr auto; }
-  .reading .denom { grid-column: 1 / -1; }
+  .assumption-row { grid-template-columns: 1fr auto; }
+  .assumption-row .denom { grid-column: 1 / -1; }
   .reading-value { text-align: right; }
   .deal-equation { grid-template-columns: 1fr; gap: 7px; padding: 12px; }
   .deal-equation > span { display: none; }

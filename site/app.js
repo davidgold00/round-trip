@@ -155,7 +155,7 @@ function renderHeadline() {
   ];
   byId("assumptionReadings").innerHTML = readings.map(([name, key, description]) => {
     const result = m.ecosystem[key];
-    return `<div class="reading"><strong>${name}</strong><span class="reading-value">${billions(result.backlog_at_risk)} · ${pct(result.rte, 2)}</span>
+    return `<div class="assumption-row"><strong>${name}</strong><span class="reading-value">${billions(result.backlog_at_risk)} · ${pct(result.rte, 2)}</span>
       <span class="note denom">${billions(result.backlog_total)} denominator</span><p>${description}</p></div>`;
   }).join("");
   renderCannotSee();
@@ -303,14 +303,10 @@ function renderHistory() {
 
 function renderCannotSee() {
   const items = S.ledger.cannot_see || [];
-  document.getElementById("cannotSee").innerHTML = items.map(g =>
-    `<div style="border-left:3px solid var(--grid);padding:6px 0 6px 12px;margin-bottom:12px">
-      <strong>${esc(g.gap)}</strong>
-      ${g.size_usd ? ` <span class="chip">${usd(g.size_usd)}</span>` : ""}
-      <div class="note" style="color:var(--text-secondary);margin-top:3px">${esc(g.detail)}</div>
-      <div class="chiprow" style="margin-top:6px">${(g.affects || []).map(a =>
-        `<span class="chip">${esc(a)}</span>`).join("")}</div>
-    </div>`).join("");
+  byId("cannotSee").innerHTML = items.map(g =>
+    '<div class="measurement-gap"><strong>' + esc(g.gap) + '</strong>' +
+    (g.size_usd ? ' <span class="note">' + usd(g.size_usd) + '</span>' : "") +
+    '<p class="note">' + esc(g.detail) + '</p></div>').join("");
 }
 
 /* ================= GRAPH ================= */
