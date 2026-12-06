@@ -4,6 +4,7 @@ Round-Trip AI traces how much AI infrastructure backlog comes from customers the
 
 Microsoft and Amazon account for all **$51.89B** of modeled proportional attribution in the revised October 5, 2026 snapshot. That is **1.91%** of **$2.718T** in tracked backlog across eight suppliers. This model can assign **19.66%** of that backlog to named buyers. [Financial audit and revision bridge](docs/FINANCIAL_AUDIT.md)
 
+**What the estimate means.** For each measurable buyer–supplier pair, the model multiplies the weighted purchase commitment by the share of the buyer's documented financing attributed to that supplier, subject to backlog caps. [Calculation details](docs/03-metrics-and-stress.md#attribution) It does not trace how individual dollars were spent. The 19.66% figure is named-buyer coverage, not a confidence level; backlog outside that coverage is unmeasured, not necessarily unexposed.
 
 ## Open the dashboard
 
@@ -39,6 +40,8 @@ flowchart TD
 ```
 
 The model proposes evidence to read and relationships to verify. The review boundary is what makes those proposals usable for research. A copied quote can still support the wrong payer, instrument, or amount basis. A later filing can restate a commitment the ledger already tracks. The workflow gives a reviewer the source, quote, failed checks and potential matches before publication.
+
+**What the AI adds.** On a 15-passage development set, the local Qwen model recovered 3 of 10 expected relationships versus 1 of 10 for the original rules. Only 3 of its 9 proposed relationships matched the expected set. That's evidence for a complementary way to find leads, not an accuracy estimate on unseen filings. The published exposure still comes from the reviewed ledger, not model output. [Development scorecard](eval/RESULTS-dev.md)
 
 Read the [implementation map](docs/04-deal-agent.md#implementation-map), [recorded trace](docs/TRACE_EXAMPLE.md), and [development results](eval/RESULTS-dev.md). The [research docs](docs/README.md) cover the financial methods and design decisions.
 
