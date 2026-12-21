@@ -1,0 +1,97 @@
+{
+  "cases": 10,
+  "families": 6,
+  "positive_cases": 8,
+  "scores": {
+    "baseline": {
+      "correct_links": 1,
+      "false_links": 0,
+      "missed_links": 7,
+      "abstentions": 9,
+      "recall": 0.125,
+      "precision": 1.0
+    },
+    "timeline": {
+      "correct_links": 5,
+      "false_links": 0,
+      "missed_links": 3,
+      "abstentions": 5,
+      "recall": 0.625,
+      "precision": 1.0
+    }
+  },
+  "recall_gain": 0.5,
+  "numerical_gate_met": true,
+  "cases_detail": [
+    {
+      "id": "fermi-amendment",
+      "family": "TensorWave / Fermi",
+      "gold": "fermi-base",
+      "baseline": "fermi-base",
+      "timeline": "fermi-base"
+    },
+    {
+      "id": "fermi-termination",
+      "family": "TensorWave / Fermi",
+      "gold": "fermi-base",
+      "baseline": null,
+      "timeline": "fermi-base"
+    },
+    {
+      "id": "riot-option",
+      "family": "AMD / Riot",
+      "gold": "riot-base",
+      "baseline": null,
+      "timeline": "riot-base"
+    },
+    {
+      "id": "apld-building2",
+      "family": "CoreWeave / Applied Digital",
+      "gold": "apld-02",
+      "baseline": null,
+      "timeline": "apld-02"
+    },
+    {
+      "id": "apld-building3",
+      "family": "CoreWeave / Applied Digital",
+      "gold": "apld-03",
+      "baseline": null,
+      "timeline": null
+    },
+    {
+      "id": "cipher-restatement",
+      "family": "Fluidstack / Cipher",
+      "gold": "cipher-original",
+      "baseline": null,
+      "timeline": "cipher-original"
+    },
+    {
+      "id": "cipher-later-amendment",
+      "family": "Fluidstack / Cipher",
+      "gold": "cipher-restated",
+      "baseline": null,
+      "timeline": null
+    },
+    {
+      "id": "wulf-new-contract",
+      "family": "Fluidstack / TeraWulf",
+      "gold": null,
+      "baseline": null,
+      "timeline": null
+    },
+    {
+      "id": "wulf-multi-contract-ambiguous",
+      "family": "Fluidstack / TeraWulf",
+      "gold": null,
+      "baseline": null,
+      "timeline": null
+    },
+    {
+      "id": "sharon-restated-basis",
+      "family": "NVIDIA / Sharon AI",
+      "gold": "sharon-nvidia-base",
+      "baseline": null,
+      "timeline": null
+    }
+  ]
+}

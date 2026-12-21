@@ -1,0 +1,12 @@
+{
+  "fermi-amendment": "fermi-base",
+  "fermi-termination": "fermi-base",
+  "riot-option": "riot-base",
+  "apld-building2": "apld-02",
+  "apld-building3": "apld-03",
+  "cipher-restatement": "cipher-original",
+  "cipher-later-amendment": "cipher-restated",
+  "wulf-new-contract": null,
+  "wulf-multi-contract-ambiguous": null,
+  "sharon-restated-basis": "sharon-nvidia-base"
+}

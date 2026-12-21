@@ -6,6 +6,8 @@ Microsoft and Amazon account for all **$51.89B** of modeled proportional attribu
 
 **What the estimate means.** For each measurable buyer–supplier pair, the model multiplies the weighted purchase commitment by the share of the buyer's documented financing attributed to that supplier, subject to backlog caps. [Calculation details](docs/03-metrics-and-stress.md#attribution) It does not trace how individual dollars were spent. The 19.66% figure is named-buyer coverage, not a confidence level; backlog outside that coverage is unmeasured, not necessarily unexposed.
 
+**Research extension: deal disclosure timeline.** Compare earlier agreements with new disclosures before treating a changed reported value as new financial exposure. On a small real-filing challenge, the timeline linked 5 of 8 material revisions versus 1 of 8 for the existing matcher, with no false links among the five proposals. This is not an independent holdout or evidence of 95% future precision. The published ledger is unchanged. [Worked example, results and local review tool](docs/deal-timeline.md)
+
 ## Open the dashboard
 
 - [Dashboard](https://davidgold00.github.io/round-trip/) opens on the findings and links directly to the Amazon–OpenAI deal, financing network, reviewed ledger and stress test.

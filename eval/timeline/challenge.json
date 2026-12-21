@@ -1,0 +1,412 @@
+[
+  {
+    "id": "fermi-amendment",
+    "family": "TensorWave / Fermi",
+    "current": {
+      "id": "fermi-amend",
+      "source_entity": "TensorWave",
+      "target_entity": "Fermi",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2026-10-09",
+      "published_date": "2026-11-12",
+      "date_basis": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2071778/000207177826000058/frmi-20260930.htm",
+      "evidence_quote": "the Landlord and the Tenant amended and restated the TensorWave Lease",
+      "summary": "Amendment allowed the parties to extend the October closing deadline to the end of December.",
+      "contract_label": "",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "fermi-base",
+        "source_entity": "TensorWave",
+        "target_entity": "Fermi",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2026-08-09",
+        "published_date": "2026-08-14",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2071778/000207177826000051/frmi-20260630.htm",
+        "evidence_quote": "entered into a lease agreement (the “TensorWave Lease”)",
+        "summary": "Project Matador build-to-suit lease, subject to closing.",
+        "contract_label": "TensorWave Lease",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "fermi-termination",
+    "family": "TensorWave / Fermi",
+    "current": {
+      "id": "fermi-termination",
+      "source_entity": "TensorWave",
+      "target_entity": "Fermi",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2026-11-10",
+      "published_date": "2026-11-12",
+      "date_basis": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2071778/000207177826000058/frmi-20260930.htm",
+      "evidence_quote": "the TensorWave Lease was terminated in accordance with its terms",
+      "summary": "Closing deadline passed without an extension; agreement terminated. The amendment was disclosed in the same filing, not earlier.",
+      "contract_label": "",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "fermi-base",
+        "source_entity": "TensorWave",
+        "target_entity": "Fermi",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2026-08-09",
+        "published_date": "2026-08-14",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2071778/000207177826000051/frmi-20260630.htm",
+        "evidence_quote": "entered into a lease agreement (the “TensorWave Lease”)",
+        "summary": "Project Matador build-to-suit lease, subject to closing.",
+        "contract_label": "TensorWave Lease",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "riot-option",
+    "family": "AMD / Riot",
+    "current": {
+      "id": "riot-option",
+      "source_entity": "AMD",
+      "target_entity": "Riot Platforms",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2026-04-30",
+      "published_date": "2026-04-30",
+      "date_basis": "disclosure",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926053120/riot-20260331x10q.htm",
+      "evidence_quote": "an amendment to the AMD Lease (the “AMD Lease Amendment”) to exercise a portion of the existing expansion option",
+      "summary": "April option exercise adds 25 MW. Exact April event day not specified in this excerpt; reference date is filing date.",
+      "contract_label": "",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "riot-base",
+        "source_entity": "AMD",
+        "target_entity": "Riot Platforms",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2026-01-16",
+        "published_date": "2026-03-02",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926022322/riot-20251231x10k.htm",
+        "evidence_quote": "long-term data center lease agreement (the “AMD Lease”)",
+        "summary": "January lease covering Rockdale data center; announcement January 16, not an independently verified execution date. The annual report names the contract.",
+        "contract_label": "AMD Lease",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "apld-building2",
+    "family": "CoreWeave / Applied Digital",
+    "current": {
+      "id": "apld-02-amend",
+      "source_entity": "CoreWeave",
+      "target_entity": "Applied Digital",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2026-03-30",
+      "published_date": "2026-04-01",
+      "date_basis": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226014498/form8-ka.htm",
+      "evidence_quote": "amended the ELN-02 Parent Lease to suspend the term",
+      "summary": "Building 2 parent lease partially suspended and a separate SPV lease entered; guaranty/credit support are distinct.",
+      "contract_label": "",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "apld-02",
+        "source_entity": "CoreWeave",
+        "target_entity": "Applied Digital",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-05-28",
+        "published_date": "2025-06-02",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000164117225013199/form8-k.htm",
+        "evidence_quote": "Building 2 Datacenter Lease, dated May 28, 2025",
+        "summary": "100 MW lease for Building 2, APLD ELN-02 LLC; expected initial-term contract value approximately $3B.",
+        "contract_label": "ELN-02",
+        "amount_usd": null
+      },
+      {
+        "id": "apld-03",
+        "source_entity": "CoreWeave",
+        "target_entity": "Applied Digital",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-05-28",
+        "published_date": "2025-06-02",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000164117225013199/form8-k.htm",
+        "evidence_quote": "Building 3 Datacenter Lease, dated May 28, 2025",
+        "summary": "150 MW lease for Building 3, APLD ELN-03 LLC; expected initial-term contract value approximately $4B.",
+        "contract_label": "ELN-03",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "apld-building3",
+    "family": "CoreWeave / Applied Digital",
+    "current": {
+      "id": "apld-03-assignment",
+      "source_entity": "CoreWeave",
+      "target_entity": "Applied Digital",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2026-03-30",
+      "published_date": "2026-04-01",
+      "date_basis": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226014498/form8-ka.htm",
+      "evidence_quote": "assigning all of CoreWeave Parent’s rights and obligations under the ELN-03 Parent Lease",
+      "summary": "Building 3 parent lease assigned to SPV and parent released; additional guaranty does not equal new cloud rent.",
+      "contract_label": "",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "apld-02",
+        "source_entity": "CoreWeave",
+        "target_entity": "Applied Digital",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-05-28",
+        "published_date": "2025-06-02",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000164117225013199/form8-k.htm",
+        "evidence_quote": "Building 2 Datacenter Lease, dated May 28, 2025",
+        "summary": "100 MW lease for Building 2, APLD ELN-02 LLC; expected initial-term contract value approximately $3B.",
+        "contract_label": "ELN-02",
+        "amount_usd": null
+      },
+      {
+        "id": "apld-03",
+        "source_entity": "CoreWeave",
+        "target_entity": "Applied Digital",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-05-28",
+        "published_date": "2025-06-02",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1144879/000164117225013199/form8-k.htm",
+        "evidence_quote": "Building 3 Datacenter Lease, dated May 28, 2025",
+        "summary": "150 MW lease for Building 3, APLD ELN-03 LLC; expected initial-term contract value approximately $4B.",
+        "contract_label": "ELN-03",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "cipher-restatement",
+    "family": "Fluidstack / Cipher",
+    "current": {
+      "id": "cipher-restated",
+      "source_entity": "Fluidstack",
+      "target_entity": "Cipher",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2025-11-20",
+      "published_date": "2025-11-20",
+      "date_basis": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_8k.htm",
+      "evidence_quote": "an amendment and restatement to the previously announced Datacenter Lease (the “Original Fluidstack Lease”",
+      "summary": "Lease amended and restated in connection with a revised recognition agreement; no additive contract value established here.",
+      "contract_label": "A&R Fluidstack Lease",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "cipher-original",
+        "source_entity": "Fluidstack",
+        "target_entity": "Cipher",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-09-24",
+        "published_date": "2025-09-25",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325012168/dp234624_8k.htm",
+        "evidence_quote": "had entered into a Datacenter Lease (the “Fluidstack Lease”)",
+        "summary": "Initial Barber Lake data center lease. Google backstop is a distinct instrument.",
+        "contract_label": "Fluidstack Lease",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "cipher-later-amendment",
+    "family": "Fluidstack / Cipher",
+    "current": {
+      "id": "cipher-amend-2026",
+      "source_entity": "Fluidstack",
+      "target_entity": "Cipher",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2026-09-24",
+      "published_date": "2026-09-25",
+      "date_basis": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/cifr-20260924.htm",
+      "evidence_quote": "entered into an amendment (the “Amendment”) to its lease (the “Barber Lake Lease”)",
+      "summary": "Existing lease amended; additional 10-year commitment with a different customer follows it. No automatic total applied to Fluidstack.",
+      "contract_label": "",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "cipher-restated",
+        "source_entity": "Fluidstack",
+        "target_entity": "Cipher",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-11-20",
+        "published_date": "2025-11-20",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_8k.htm",
+        "evidence_quote": "an amendment and restatement to the previously announced Datacenter Lease (the “Original Fluidstack Lease”",
+        "summary": "Lease amended and restated in connection with a revised recognition agreement; no additive contract value established here.",
+        "contract_label": "A&R Fluidstack Lease",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "wulf-new-contract",
+    "family": "Fluidstack / TeraWulf",
+    "current": {
+      "id": "wulf-cb5",
+      "source_entity": "Fluidstack",
+      "target_entity": "TeraWulf",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2025-08-17",
+      "published_date": "2025-08-18",
+      "date_basis": "event",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925079463/tm2523651d3_8k.htm",
+      "evidence_quote": "entered into a Datacenter Lease Agreement for colocation building number 5",
+      "summary": "A separate third lease, not a restatement of CB-3 or CB-4.",
+      "contract_label": "CB-5",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "wulf-cb3",
+        "source_entity": "Fluidstack",
+        "target_entity": "TeraWulf",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-08-13",
+        "published_date": "2025-08-14",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925078084/tm2523008d2_8k.htm",
+        "evidence_quote": "entered into two Datacenter Lease Agreements",
+        "summary": "Initial two leases; this record is CB-3.",
+        "contract_label": "CB-3",
+        "amount_usd": null
+      },
+      {
+        "id": "wulf-cb4",
+        "source_entity": "Fluidstack",
+        "target_entity": "TeraWulf",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-08-13",
+        "published_date": "2025-08-14",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925078084/tm2523008d2_8k.htm",
+        "evidence_quote": "entered into two Datacenter Lease Agreements",
+        "summary": "Initial two leases; this record is CB-4.",
+        "contract_label": "CB-4",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "wulf-multi-contract-ambiguous",
+    "family": "Fluidstack / TeraWulf",
+    "current": {
+      "id": "wulf-aggregate-change",
+      "source_entity": "Fluidstack",
+      "target_entity": "TeraWulf",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2026-08-05",
+      "published_date": "2026-08-05",
+      "date_basis": "disclosure",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000166/R16.htm",
+      "evidence_quote": "amended certain of the Fluidstack HPC Leases to increase the aggregate contracted critical IT load under two leases",
+      "summary": "July 2026 amendment affects two leases in aggregate (162 to 168 MW); this passage does not identify the individual rows. Exact event date not disclosed here.",
+      "contract_label": "",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "wulf-cb3",
+        "source_entity": "Fluidstack",
+        "target_entity": "TeraWulf",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-08-13",
+        "published_date": "2025-08-14",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925078084/tm2523008d2_8k.htm",
+        "evidence_quote": "entered into two Datacenter Lease Agreements",
+        "summary": "Initial two leases; this record is CB-3.",
+        "contract_label": "CB-3",
+        "amount_usd": null
+      },
+      {
+        "id": "wulf-cb4",
+        "source_entity": "Fluidstack",
+        "target_entity": "TeraWulf",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-08-13",
+        "published_date": "2025-08-14",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925078084/tm2523008d2_8k.htm",
+        "evidence_quote": "entered into two Datacenter Lease Agreements",
+        "summary": "Initial two leases; this record is CB-4.",
+        "contract_label": "CB-4",
+        "amount_usd": null
+      },
+      {
+        "id": "wulf-cb5",
+        "source_entity": "Fluidstack",
+        "target_entity": "TeraWulf",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2025-08-17",
+        "published_date": "2025-08-18",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1083301/000110465925079463/tm2523651d3_8k.htm",
+        "evidence_quote": "entered into a Datacenter Lease Agreement for colocation building number 5",
+        "summary": "A separate third lease, not a restatement of CB-3 or CB-4.",
+        "contract_label": "CB-5",
+        "amount_usd": null
+      }
+    ]
+  },
+  {
+    "id": "sharon-restated-basis",
+    "family": "NVIDIA / Sharon AI",
+    "current": {
+      "id": "sharon-nvidia-update",
+      "source_entity": "NVIDIA",
+      "target_entity": "Sharon AI",
+      "deal_type": "cloud_services_contract",
+      "announced_date": "2026-11-16",
+      "published_date": "2026-11-16",
+      "date_basis": "disclosure",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226052382/form10-q.htm",
+      "evidence_quote": "previously disclosed six-year AI infrastructure compute collaboration with NVIDIA Corporation",
+      "summary": "Later disclosure says consideration depends on utilization and other adjustments; not a fixed aggregate contractual value. Filing-date proxy; no separate revision date specified.",
+      "contract_label": "",
+      "amount_usd": null
+    },
+    "prior": [
+      {
+        "id": "sharon-nvidia-base",
+        "source_entity": "NVIDIA",
+        "target_entity": "Sharon AI",
+        "deal_type": "cloud_services_contract",
+        "announced_date": "2026-06-08",
+        "published_date": "2026-06-12",
+        "date_basis": "event",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2068385/000149315226028370/form8-k.htm",
+        "evidence_quote": "six-year strategic compute collaboration with NVIDIA Corporation",
+        "summary": "Commercial compute collaboration with revenue sharing/minimum revenue terms; disclosed upper contract value $4.88B.",
+        "contract_label": "NVIDIA Agreement",
+        "amount_usd": 4880000000
+      }
+    ]
+  }
+]
