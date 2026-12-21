@@ -45,6 +45,7 @@
     <p class="headline-total" id="heroSentence"></p>
     <div class="research-actions">
       <a class="primary-action" id="featuredDeal" href="#evidence">Trace the largest deal</a>
+      <a href="#how">Explore the AI workflow</a>
       <a href="#method">Methodology and history</a>
     </div>
   </div>
@@ -69,6 +70,17 @@
 </section>
 
 <section class="panel" id="panel-how" aria-label="AI workflow">
+  <div class="card">
+    <p class="snapshot">Evidence-led decision support</p>
+    <h1>From public disclosure to reviewed deal</h1>
+    <p class="lede">The local language model proposes structured relationships. Python checks the evidence and compares prior records. An analyst decides what enters the published ledger.</p>
+    <div class="workflow-paths">
+      <article><h2>1. Extract and verify</h2><p>Follow the recorded Qwen proposal, failed check and repair below.</p><a href="guide/trace.html">Open the exact model trace →</a></article>
+      <article><h2>2. Resolve prior disclosures</h2><p>Compare earlier agreements with new filings to avoid double-counting amendments.</p><a href="guide/timeline.html">Open the deal timeline →</a></article>
+      <article><h2>3. Review and publish</h2><p>Inspect proposed terms, apply approved changes, and rebuild the exposure.</p><a href="https://github.com/davidgold00/round-trip/blob/main/docs/04-deal-agent.md#human-review-and-publication">Run the review workflow →</a></article>
+    </div>
+    <p class="timeline-note">This public dashboard shows saved evidence and read-only replays. Running fresh model inference or reviewing a private queue requires a local checkout and Ollama; no credentials are needed to explore these examples.</p>
+  </div>
   <div class="card workflow-intro">
     <p class="snapshot">Recorded replay · Qwen 2.5 7B Instruct · Prompt v1</p>
     <h1>How the agent handled Microsoft’s $1B OpenAI disclosure</h1>
@@ -92,6 +104,11 @@
     </table></div>
     <p>Qwen passed the deterministic quote, amount, entity and source URL checks on 8 of 9 proposals. Edge matching requires the expected payer, recipient and instrument. Amount accuracy is scored separately on matched edges, including the published numeric tolerance. Review still has to distinguish drawdowns, ceilings, amendments and cumulative amounts.</p>
     <p><a href="guide/development.html">Read the 15-passage evaluation and replay commands</a> · <a href="https://github.com/davidgold00/round-trip/blob/main/eval/RESULTS-october-disclosures.md">See the separate full-disclosure check</a></p>
+  </div>
+  <div class="card">
+    <h2>Deal timeline evaluation</h2>
+    <p>On ten curated real-filing cases, the deterministic timeline retrieved five of eight exact prior links versus one of eight for the original matcher. It proposed no false links, but this small challenge is not independent validation or a measured LLM improvement.</p>
+    <p><a class="primary-action" href="guide/timeline.html">Explore the worked example and replay</a></p>
   </div>
   <div class="card">
     <h2>Review and publication</h2>

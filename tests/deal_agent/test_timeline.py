@@ -92,3 +92,45 @@ def test_source_packets_have_no_direct_overlap_with_old_corpora():
     sources = {e["source_url"] for c in CASES for e in [*c["prior"], c["current"]]}
     assert not sources & old
     assert len(sources) == 14
+
+
+def test_dashboard_exposes_both_timeline_pages():
+    from html.parser import HTMLParser
+    from deal_agent.guide import assets
+
+    class Page(HTMLParser):
+        def __init__(self, body):
+            super().__init__()
+            self.ids = set()
+            self.hrefs = set()
+            self.feed(body)
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if "id" in attrs:
+                assert attrs["id"] not in self.ids
+                self.ids.add(attrs["id"])
+            if tag == "a" and "href" in attrs:
+                self.hrefs.add(attrs["href"])
+
+    index = Page((ROOT / "site/index.html").read_text())
+    assert "guide/timeline.html" in index.hrefs
+    assert "panel-how" in index.ids
+    bodies = assets()
+    demo = Page(bodies["site/guide/timeline.html"])
+    challenge = Page(bodies["site/guide/timeline-challenge.html"])
+    assert "timeline-challenge.html" in demo.hrefs
+    assert "../index.html#how" in demo.hrefs
+    assert "timeline.html" in challenge.hrefs
+    for c in CASES:
+        case_id = "case-" + c["id"]
+        assert case_id in challenge.ids
+        assert "#" + case_id in challenge.hrefs
+        assert c["current"]["source_url"] in challenge.hrefs
+    assert "not an independent holdout" in bodies["site/guide/timeline.html"]
+    assert "No human speed trial" in bodies["site/guide/timeline.html"]
+
+
+def test_saved_standalone_reports_match_generator():
+    for name, cases in (("walkthrough", DEMO), ("challenge", CASES)):
+        assert (ROOT / f"eval/timeline/{name}.html").read_text() == report(cases)

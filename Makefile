@@ -7,6 +7,7 @@ PORT ?= 8765
 help:
 	@echo "Run"
 	@echo "  demo          replay a real extraction offline in a temporary queue"
+	@echo "  timeline      score the saved real-filing reconciliation challenge"
 	@echo "  serve         serve the dashboard on 127.0.0.1:$(PORT)"
 	@echo "  refresh       networked acquisition and analysis (requires SEC_USER_AGENT)"
 	@echo "  ingest        cache SEC filings and company facts"
@@ -29,13 +30,16 @@ help:
 	@echo "  links         check local Markdown links, anchors and workflow guide assets"
 	@echo "  clean         delete generated interim data and exports"
 
-.PHONY: demo explain links guide research-audit
+.PHONY: demo explain links guide research-audit timeline
 guide:
 	@$(PY) -m deal_agent.guide
 
 research-audit:
 	@$(PY) -m src.research_audit
 	@$(PY) -m deal_agent.guide
+
+timeline:
+	@$(PY) -m deal_agent.timeline eval/timeline/challenge.json --gold eval/timeline/gold.json
 
 demo:
 	@$(PY) -m deal_agent demo

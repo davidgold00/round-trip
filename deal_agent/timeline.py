@@ -170,7 +170,8 @@ def evaluate(cases, gold):
             "cases_detail": details}
 
 
-def report(cases):
+def case_sections(cases):
+    """Render review cards for both the standalone report and dashboard guide."""
     e = html.escape
     blocks = []
     for c in cases:
@@ -181,12 +182,16 @@ def report(cases):
         for row in sorted(prior, key=lambda x: x["published_date"]):
             label = "Proposed match" if row["id"] == p["match_id"] else "Prior record"
             cards.append(card(row, label))
-        blocks.append(f'<section><h2>{e(c["family"])} · {e(c["id"])}</h2>'
+        blocks.append(f'<section class="timeline-case" id="case-{e(c["id"], quote=True)}"><h2>{e(c["family"])} · {e(c["id"])}</h2>'
                       f'<p class="status">{e(p["relation"].title())}: {e(p["reason"])}</p>'
                       f'<p>Existing matcher: {e(b["classification"])} · {e(str(b.get("match_id") or "no link"))}</p>'
                       f'<div class="columns"><div><h3>Earlier disclosures</h3>{"".join(cards) or "<p>None available</p>"}</div>'
                       f'<div><h3>New disclosure</h3>{card(current, "Current evidence")}</div></div>'
                       f'<footer>{e(p["amount_treatment"])}</footer></section>')
+    return "".join(blocks)
+
+
+def report(cases):
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Round-Trip · Deal timeline</title><style>'
             'body{font:16px/1.55 system-ui,sans-serif;background:#f3f5f7;color:#172935;margin:0}'
@@ -197,7 +202,7 @@ def report(cases):
             '.match{border-left:5px solid #226c65}.status{color:#155c56;font-weight:700}small{color:#485a68}footer{background:#faf2d8;padding:12px;border-radius:6px}'
             'a{color:#135c89}blockquote{margin:12px 0;font-style:italic}@media(max-width:680px){.columns{grid-template-columns:1fr}main{padding:14px}}'
             '</style><main><h1>Deal disclosure timeline</h1><p>Read-only evidence comparison. Proposed links require review. Amounts can overlap; no financial estimate is changed.</p>'
-            + "".join(blocks) + '</main></html>\n')
+            + case_sections(cases) + '</main></html>\n')
 
 
 def card(row, label):

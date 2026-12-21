@@ -8,6 +8,7 @@ from markdown_it import MarkdownIt
 from .config import ROOT
 from .explain import render
 from .pending import review_item
+from .timeline import case_sections, evaluate
 
 
 def audit_tables(data):
@@ -68,7 +69,7 @@ def assets():
     item = review_item(story["id"], story["deal"], story["verification"], story["reconcile"])
     parser = MarkdownIt("commonmark").enable("table")
 
-    def page(title, content):
+    def page(title, content, wide=False):
         return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -79,7 +80,7 @@ def assets():
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-<main class="reading">
+<main class="reading{" timeline-reading" if wide else ""}">
 <p><a href="../index.html#how">← AI workflow</a> · <a href="../index.html">Dashboard</a></p>
 <h1>{escape(title)}</h1>
 {content}</main>
@@ -106,7 +107,43 @@ def assets():
     audit = audit.replace("../site/data/revision.json", "../data/revision.json")
     audit = audit.replace(" · [Dashboard audit](../site/guide/audit.html)", "")
     revision = json.loads((ROOT / "site/data/revision.json").read_text())
+    timeline_dir = ROOT / "eval/timeline"
+    example_cases = json.loads((timeline_dir / "walkthrough.json").read_text())
+    challenge = json.loads((timeline_dir / "challenge.json").read_text())
+    gold = json.loads((timeline_dir / "gold.json").read_text())
+    score = evaluate(challenge, gold)
+    old, new = score["scores"]["baseline"], score["scores"]["timeline"]
+    timeline_intro = (
+        '<p class="snapshot">Read-only reconciliation · Real SEC disclosures · No model required</p>'
+        '<p class="lede">The extraction agent finds potential commitments. The timeline helps a reviewer '
+        'decide whether a new disclosure refers to previously reported terms before applying any ledger change.</p>'
+        '<p>In the example below, a $21B order includes an option exercise. The source does not quantify the split '
+        'or identify the exact earlier order. Neither subtraction nor addition is justified.</p>'
+        '<div class="timeline-metrics">'
+        f'<div><small>Original matcher</small><strong>{old["correct_links"]}/{score["positive_cases"]}</strong><span>Exact links retrieved</span></div>'
+        f'<div><small>Timeline matcher</small><strong>{new["correct_links"]}/{score["positive_cases"]}</strong><span>Exact links retrieved</span></div>'
+        f'<div><small>Incorrect timeline links</small><strong>{new["false_links"]}/{new["correct_links"] + new["false_links"]}</strong><span>Among proposed links</span></div></div>'
+        '<p class="timeline-note">A curated ten-decision, six-family challenge, not an independent holdout. '
+        'Five correct links do not establish 95% future precision. No human speed trial, measured LLM gain, '
+        'or change to the published financial estimate.</p>'
+        '<p><a class="primary-action" href="timeline-challenge.html">Explore all ten cases</a> · '
+        f'<a href="{repo}docs/deal-timeline.md">Method, limitations and local commands</a></p>'
+    )
+    challenge_nav = '<ul class="timeline-index">' + "".join(
+        f'<li><a href="#case-{escape(c["id"], quote=True)}">{escape(c["family"])}: {escape(c["id"])}</a></li>'
+        for c in challenge
+    ) + "</ul>"
+    challenge_intro = (
+        '<p><a href="timeline.html">← Worked example and scorecard</a></p>'
+        '<p>These annotated review packets use real excerpts from primary filings. Compare two matchers '
+        'on identical evidence. A proposed link never establishes an incremental commitment.</p>'
+        f'<p><a href="{repo}eval/timeline/README.md">Case labels and sources</a> · '
+        f'<a href="{repo}eval/timeline/results.json">Machine-readable results</a></p>'
+        + challenge_nav
+    )
     return {
+        "site/guide/timeline.html": page("Deal disclosure timeline", timeline_intro + case_sections(example_cases), wide=True),
+        "site/guide/timeline-challenge.html": page("Timeline challenge replay", challenge_intro + case_sections(challenge), wide=True),
         "site/guide/audit.html": page("Financial audit and revision", audit_tables(revision) + parser.render(audit)),
         "site/guide/walkthrough.html": page("Five-minute walkthrough", parser.render(five_minutes)),
         "site/guide/development.html": result,

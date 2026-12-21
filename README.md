@@ -6,13 +6,20 @@ Microsoft and Amazon account for all **$51.89B** of modeled proportional attribu
 
 **What the estimate means.** For each measurable buyer–supplier pair, the model multiplies the weighted purchase commitment by the share of the buyer's documented financing attributed to that supplier, subject to backlog caps. [Calculation details](docs/03-metrics-and-stress.md#attribution) It does not trace how individual dollars were spent. The 19.66% figure is named-buyer coverage, not a confidence level; backlog outside that coverage is unmeasured, not necessarily unexposed.
 
-**Research extension: deal disclosure timeline.** Compare earlier agreements with new disclosures before treating a changed reported value as new financial exposure. On a small real-filing challenge, the timeline linked 5 of 8 material revisions versus 1 of 8 for the existing matcher, with no false links among the five proposals. This is not an independent holdout or evidence of 95% future precision. The published ledger is unchanged. [Worked example, results and local review tool](docs/deal-timeline.md)
+## Start here: one project, one branch
 
-## Open the dashboard
+All published research, the extraction agent, evidence checks, timeline, reproducible evaluations and dashboard are in `main`.
 
-- [Dashboard](https://davidgold00.github.io/round-trip/) opens on the findings and links directly to the Amazon–OpenAI deal, financing network, reviewed ledger and stress test.
-- [AI workflow](https://davidgold00.github.io/round-trip/#how) follows a real Qwen run from source disclosure through structured extraction, a failed evidence check, repair, and review.
-- [Dashboard walkthrough](docs/WALKTHROUGH.md) connects that run to what changes the published numbers and how to reproduce the work.
+| Explore | What it shows |
+|---|---|
+| [Live research dashboard](https://davidgold00.github.io/round-trip/) | Exposure, source-backed deal ledger, financing network and stress tests |
+| [AI workflow](https://davidgold00.github.io/round-trip/#how) | Recorded Qwen extraction, failed evidence check, repair and human review |
+| [Deal disclosure timeline](https://davidgold00.github.io/round-trip/guide/timeline.html) | Compare earlier and newer SEC disclosures without assuming incremental exposure |
+| [Timeline challenge replay](https://davidgold00.github.io/round-trip/guide/timeline-challenge.html) | Ten real-filing decisions with exact excerpts and links |
+| [Local agent and reviewer guide](docs/04-deal-agent.md) | Run fresh model inference, inspect candidates, approve and rebuild |
+| [Evaluation and limitations](docs/05-evaluation.md) | Development results, comparisons and reproducibility |
+
+The public dashboard shows saved model responses and read-only evidence; fresh model inference and review run locally with Ollama. [Dashboard walkthrough](docs/WALKTHROUGH.md)
 
 To open the bundled dashboard offline, serve it with Python 3.12 and Make. This step uses the standard library and committed data.
 
@@ -35,6 +42,8 @@ flowchart TD
     V -->|Pass| C["Compare against existing deals"]
     B --> C
     C --> Q["Pending review"]
+    Q --> L["Read-only timeline when a prior deal may overlap"]
+    L --> H
     R --> Q
     Q --> H["Reviewer confirms payment roles, terms and evidence"]
     H --> P["Apply an audited promotion to the ledger"]
@@ -44,6 +53,8 @@ flowchart TD
 The model proposes evidence to read and relationships to verify. The review boundary is what makes those proposals usable for research. A copied quote can still support the wrong payer, instrument, or amount basis. A later filing can restate a commitment the ledger already tracks. The workflow gives a reviewer the source, quote, failed checks and potential matches before publication.
 
 **What the AI adds.** On a 15-passage development set, the local Qwen model recovered 3 of 10 expected relationships versus 1 of 10 for the original rules. Only 3 of its 9 proposed relationships matched the expected set. That's evidence for a complementary way to find leads, not an accuracy estimate on unseen filings. The published exposure still comes from the reviewed ledger, not model output. [Development scorecard](eval/RESULTS-dev.md)
+
+**Reconciliation adds a separate safeguard.** The timeline compares dates, contract identifiers and directed parties against earlier public disclosures. On a curated ten-case challenge, it retrieved 5 of 8 exact prior links versus 1 of 8 for the existing matcher, with no false links among the five proposals. This is not an independent holdout, proof of 95% future precision, or an incremental LLM gain. The published ledger is unchanged. [Timeline method and results](docs/deal-timeline.md)
 
 Read the [implementation map](docs/04-deal-agent.md#implementation-map), [recorded trace](docs/TRACE_EXAMPLE.md), and [development results](eval/RESULTS-dev.md). The [research docs](docs/README.md) cover the financial methods and design decisions.
 
@@ -61,6 +72,7 @@ make setup
 |---|---|
 | Replay three real Qwen responses offline in a temporary queue | `make demo` |
 | Read the raw responses, checks, retry and final status | `make explain ID=a_81cddd0804260229a87a` |
+| Replay disclosure matching on real filings | `make timeline` |
 | Inspect the combined filing, news and agent review inbox | `python -m deal_agent inbox` |
 | Propose deals from bundled sources using Ollama | `python -m deal_agent run --source news` |
 | Compare rules and prompt variants on development data | `make agent-bench AGENT_BENCH_ARGS="--models qwen2.5:7b-instruct --prompt-versions v1 roles span"` |

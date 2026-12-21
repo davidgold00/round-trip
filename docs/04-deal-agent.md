@@ -119,6 +119,15 @@ hashes remain recorded separately. Successful chunks are cached; unfinished chun
 retry. A processed document is not re-extracted merely because the model/config
 changes; use eval or a separate state database to compare a changed configuration.
 
+## Disclosure timeline
+
+For a proposal that may overlap a previous commitment, open the
+[read-only deal timeline](deal-timeline.md). Prepare the candidate and prior
+source excerpts in the documented packet format, then run the timeline
+matcher. The public dashboard links to a worked example and the ten-case
+challenge. This is an optional second review step, not an automatic ledger
+mutation or a replacement for the existing reconciliation queue.
+
 ## Human review and publication
 
 The agent queue stores extraction and verification history. All ledger changes

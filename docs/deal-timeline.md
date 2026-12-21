@@ -43,7 +43,7 @@ contains material amendments and confusing disclosures, is not randomly
 sampled, and labels were assigned by one curator. Some examples were
 encountered during source discovery before the rule was frozen. Treat this as
 a new-family challenge replay, **not a blind independent holdout**. Independent
-labeling and a larger untouched set remain prerequisites for promotion.
+labeling and a larger untouched set remain prerequisites for relying on its proposals without this review safeguard.
 Neither method was tested on raw complete filing extraction or timed human
 review.
 
@@ -55,6 +55,14 @@ Neither was forced into the ledger. See [case labels and sources](../eval/timeli
 and [machine-readable results](../eval/timeline/results.json).
 
 ## Try the review workflow
+
+Open the [live timeline](https://davidgold00.github.io/round-trip/guide/timeline.html)
+or [all ten challenge cases](https://davidgold00.github.io/round-trip/guide/timeline-challenge.html).
+Both are part of the dashboard's AI workflow. They show saved evidence without
+requiring Ollama, credentials or a local installation. With `make serve`, the
+same pages are available in the offline dashboard. Run `make timeline` to
+recalculate the challenge score.
+
 
 From a checkout with the existing project environment installed:
 
