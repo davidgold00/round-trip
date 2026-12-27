@@ -58,6 +58,10 @@ The model proposes evidence to read and relationships to verify. The review boun
 
 Read the [implementation map](docs/04-deal-agent.md#implementation-map), [recorded trace](docs/TRACE_EXAMPLE.md), and [development results](eval/RESULTS-dev.md). The [research docs](docs/README.md) cover the financial methods and design decisions.
 
+### Separate context diagnostic
+
+[Issuer context and legal-role diagnostic](docs/context-extraction.md) tests a research-only registry and bounded filing evidence. Registry expansion explains the observed admission gain; no independent model extraction gain has been demonstrated. No ledger or published results changed.
+
 ## Run the agent
 
 Set up the pinned dependencies once. Install Node.js to include the JavaScript/Python stress parity tests.

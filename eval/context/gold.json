@@ -1,0 +1,49 @@
+{
+  "iren_nvidia_rights": {
+    "relationship": [
+      "Nvidia",
+      "IREN Limited",
+      "warrants_or_options",
+      2100000000
+    ],
+    "note": "conditional ceiling"
+  },
+  "iren_cloud_group": {
+    "relationship": null,
+    "note": "group-level supplier not necessarily parent"
+  },
+  "iren_microsoft_bank": {
+    "relationship": null,
+    "note": "Microsoft is customer not lender"
+  },
+  "cerebras_loan": {
+    "relationship": [
+      "OpenAI",
+      "Cerebras Systems Inc.",
+      "debt_or_loan",
+      1000000000
+    ],
+    "note": "funded principal"
+  },
+  "cerebras_receipt": {
+    "relationship": [
+      "OpenAI",
+      "Cerebras Systems Inc.",
+      "debt_or_loan",
+      1000000000
+    ],
+    "note": "same loan family; not independent"
+  },
+  "coreweave_lease": {
+    "relationship": null,
+    "note": "unnamed lessor and group term"
+  },
+  "coreweave_subsidiary": {
+    "relationship": null,
+    "note": "named subsidiary is not parent; agent not lender"
+  },
+  "iren_subsidiary": {
+    "relationship": null,
+    "note": "named borrower is subsidiary"
+  }
+}
