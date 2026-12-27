@@ -74,3 +74,35 @@ latency/tokens and family-cluster uncertainty; require at least +20 percentage
 points of exact directed relationship recall and 90% precision without a material
 increase in the inference budget. Require human confirmation of all material
 terms. The eight hand-curated excerpts do not satisfy that gate.
+
+## Additional unseen-family check (same frozen method)
+
+After fixing the implementation at commit `9e15c75`, a second, separately
+locked [protocol](../eval/context/heldout/PROTOCOL.md) selected 12 distinct
+financing families from ten additional real SEC filings. Two packets support
+exact named-party historical principal; ten are abstention traps. All ten
+original HTML files returned HTTP 200 and their SHA-256, inline CIK, registered
+name and paragraph coordinates were verified without changing the runtime registry.
+
+| Same 10,000-character budget | Admission TP / FP / FN | Exact TP / FP / FN | Exact recall | Exact precision |
+|---|---:|---:|---:|---:|
+| Existing registry/filter | 0 / 0 / 2 | 0 / 0 / 2 | 0% | Undefined |
+| Research registry only | 0 / 0 / 2 | 0 / 0 / 2 | 0% | Undefined |
+| Context adapter | 0 / 0 / 2 | 0 / 0 / 2 | 0% | Undefined |
+
+All three arms abstain, which misses both supported cases. No extra context gain
+is demonstrated; zero proposals cannot establish 90% precision. The targeted,
+single-reviewer set contains mostly out-of-registry issuers and both positives are outside the frozen registry. It is a stress test of admission coverage, not a fair within-registry context comparison or a robust estimate of extraction accuracy. It is distinct from the curated development packets, but is not
+independent human annotation. The exact result uses the *same narrow proof*
+after each arm's admission, not a run of the original LLM. No model inference
+was run for this follow-up. The base resolver remains frozen.
+
+Reproduce with:
+
+    python -m eval.context.heldout.replay
+
+For the authoritative source check, add `--source-dir PATH` with each original
+filing named by its 18-digit accession plus .htm. The stored [freeze manifest](../eval/context/heldout/freeze.json)
+binds the source packet, annotation and protocol; [replay output](../eval/context/heldout/results.json)
+contains all per-case outcomes. The independent full-filing model promotion
+criterion remains unmet and untested.

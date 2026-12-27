@@ -1,0 +1,318 @@
+{
+  "packets": 12,
+  "source_urls": 10,
+  "positive_packets": 2,
+  "negative_packets": 10,
+  "evidence_budget_chars_per_packet": 10000,
+  "gold_sha256": "f12c45b145061c4ae71e63faadeaac7c813a064b681f0e921ebe81fd34c5d848",
+  "arms": {
+    "existing": {
+      "admission": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "recall": 0.0,
+        "precision": null
+      },
+      "exact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "recall": 0.0,
+        "precision": null
+      },
+      "rows": [
+        {
+          "id": "corvex_primus_series_a",
+          "positive": true,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "corvex_duo_series_a",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "galaxy_helios_2025",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "riot_coinbase_facility",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "bitdigital_nc1_facility",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "terawulf_justified_bridge",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "rumble_customer_warrant",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_beacon_notes",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "cerebras_revolver",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "coreweave_ddtl55",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_falconx_term",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_coatue_note",
+          "positive": true,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        }
+      ]
+    },
+    "registry_only": {
+      "admission": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "recall": 0.0,
+        "precision": null
+      },
+      "exact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "recall": 0.0,
+        "precision": null
+      },
+      "rows": [
+        {
+          "id": "corvex_primus_series_a",
+          "positive": true,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "corvex_duo_series_a",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "galaxy_helios_2025",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "riot_coinbase_facility",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "bitdigital_nc1_facility",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "terawulf_justified_bridge",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "rumble_customer_warrant",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_beacon_notes",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "cerebras_revolver",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "coreweave_ddtl55",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_falconx_term",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_coatue_note",
+          "positive": true,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        }
+      ]
+    },
+    "context": {
+      "admission": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "recall": 0.0,
+        "precision": null
+      },
+      "exact": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "recall": 0.0,
+        "precision": null
+      },
+      "rows": [
+        {
+          "id": "corvex_primus_series_a",
+          "positive": true,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "corvex_duo_series_a",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "galaxy_helios_2025",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "riot_coinbase_facility",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "bitdigital_nc1_facility",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "terawulf_justified_bridge",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "rumble_customer_warrant",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_beacon_notes",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "cerebras_revolver",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "coreweave_ddtl55",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_falconx_term",
+          "positive": false,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        },
+        {
+          "id": "hut_coatue_note",
+          "positive": true,
+          "admitted": false,
+          "candidate": null,
+          "exact": false
+        }
+      ]
+    }
+  },
+  "model_inference": "not run",
+  "scope": "unseen-family targeted single-reviewer diagnostic; not independent human or model validation"
+}

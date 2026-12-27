@@ -1,0 +1,72 @@
+{
+  "corvex_primus_series_a": {
+    "relationship": [
+      "GPU Finance Ltd.",
+      "Corvex Primus LLC",
+      "debt_or_loan",
+      7500000
+    ],
+    "basis": "funded principal",
+    "note": "Named initial lender and specific legal borrower, original Series A draw, not parent or guarantee."
+  },
+  "corvex_duo_series_a": {
+    "relationship": null,
+    "basis": null,
+    "note": "Separate Dec 2026 borrower and facility; $38.25m funded into escrow but named lender plus various other lenders; no individual lender allocation."
+  },
+  "galaxy_helios_2025": {
+    "relationship": null,
+    "basis": null,
+    "note": "Initial named credit agreement counterparty Deutsche Bank AG, but $1.3bn outstanding aggregate and credit agreement permits other lenders; exact individual funded amount unconfirmed."
+  },
+  "riot_coinbase_facility": {
+    "relationship": null,
+    "basis": null,
+    "note": "Named Coinbase Credit but $200m is ceiling; utilization described without exact drawn principal in packet."
+  },
+  "bitdigital_nc1_facility": {
+    "relationship": null,
+    "basis": null,
+    "note": "Morgan Stanley is agent, borrower subsidiary, undrawn $300m commitments."
+  },
+  "terawulf_justified_bridge": {
+    "relationship": null,
+    "basis": null,
+    "note": "$100m borrowed under bridge facility; no named lender in packet."
+  },
+  "rumble_customer_warrant": {
+    "relationship": null,
+    "basis": null,
+    "note": "Undisclosed customer, strike per share is not aggregate proceeds."
+  },
+  "hut_beacon_notes": {
+    "relationship": null,
+    "basis": null,
+    "note": "Named subsidiary issued $4.25bn senior secured notes at par; noteholders undisclosed."
+  },
+  "cerebras_revolver": {
+    "relationship": null,
+    "basis": null,
+    "note": "Separate from OpenAI loan; named administrative/collateral agent, unnamed lenders, initial facility ceiling for letters of credit."
+  },
+  "coreweave_ddtl55": {
+    "relationship": null,
+    "basis": null,
+    "note": "Separate from DDTL 5.0; JPMorgan as agent, other lenders, $1.2bn aggregate draw cannot be allocated to agent or attributed to parent."
+  },
+  "hut_falconx_term": {
+    "relationship": null,
+    "basis": null,
+    "note": "Q3 group-level reference cannot establish legal borrower; corroborating original Q1 report (https://www.sec.gov/Archives/edgar/data/1964789/000110465926055891/hut-20260331x10q.htm, Item 5) identifies Hut 8 Mining Corp. as borrower, not parent. The Q3 packet alone does not support the exact legal pair and funded amount."
+  },
+  "hut_coatue_note": {
+    "relationship": [
+      "Coatue Tactical Solutions Lending Holdings AIV 3 LP",
+      "Hut 8 Corp.",
+      "debt_or_loan",
+      150000000
+    ],
+    "basis": "issued note principal",
+    "note": "Separate 2024 issued parent senior unsecured convertible note; subsidiary guarantor, historical original principal, not 2026 accreted balance or current exposure."
+  }
+}
