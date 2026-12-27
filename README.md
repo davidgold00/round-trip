@@ -56,6 +56,8 @@ The model proposes evidence to read and relationships to verify. The review boun
 
 **Reconciliation adds a separate safeguard.** The timeline compares dates, contract identifiers and directed parties against earlier public disclosures. On a curated ten-case challenge, it retrieved 5 of 8 exact prior links versus 1 of 8 for the existing matcher, with no false links among the five proposals. This is not an independent holdout, proof of 95% future precision, or an incremental LLM gain. The published ledger is unchanged. [Timeline method and results](docs/deal-timeline.md)
 
+**Research extension: issuer context and coverage.** A [separate diagnostic](https://github.com/davidgold00/round-trip/pull/3) tested explicit issuer identity and adjacent source evidence. The current publisher-aware filter admitted none of three positive curated packets; expanding a research registry admitted all three, with no incremental admission gain from context. A frozen scope stress test of 12 additional financing families missed both positives, which were outside the registry (0% recall; precision undefined because no proposals were made). This exposes a coverage limitation, not a demonstrated context-extraction gain. The local model was unavailable for this evaluation; the +20 percentage point recall and 90% precision gate remains untested. Main extraction logic, ledger and exposure are unchanged.
+
 Read the [implementation map](docs/04-deal-agent.md#implementation-map), [recorded trace](docs/TRACE_EXAMPLE.md), and [development results](eval/RESULTS-dev.md). The [research docs](docs/README.md) cover the financial methods and design decisions.
 
 ## Run the agent
