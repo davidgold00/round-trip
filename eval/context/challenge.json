@@ -1,0 +1,154 @@
+[
+  {
+    "id": "iren_nvidia_rights",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/iren-20260331.htm",
+      "cik": "0001878848",
+      "name": "IREN Limited",
+      "sha256": "0a94dec75550a6d789b876f33fdcb58fec81647e05cf9ce032078b41b23a579b",
+      "definition": "• Company : IREN Limited.",
+      "definition_index": 175
+    },
+    "anchor": 1165,
+    "paragraphs": [
+      {
+        "index": 1165,
+        "text": "On May 7, 2026, the Company entered into a securities purchase agreement (the “Securities Purchase Agreement”) with NVIDIA Corporation (the “Purchaser”). Pursuant to the Securities Purchase Agreement, the Company agreed to sell (the “Private Placement”) investment rights to purchase an aggregate of 30,000,000 Ordinary shares (the “Investment Rights”), subject to certain adjustments in accordance with the terms of the Investment Rights, in a private placement for aggregate gross proceeds of up to approximately $2.1 billion (if fully exercised and subject to any regulatory limitations). The Investment Rights will be exercisable at a purchase price of $70.00 per Ordinary share (the “Exercise Price”)."
+      },
+      {
+        "index": 1166,
+        "text": "The Investment Rights will be exercisable in tranches that vest based on achieving certain volumes of deliveries of up to 600,000 NVIDIA GPUs, and may be exercised by the Purchaser at any time and from time to time on or after the issue date, subject to certain conditions, and will expire on May 7, 2031. Until the date that is six (6) months following the issue date, the Purchaser agrees that, without the prior written consent of the Company, it will not offer, sell, contract to sell, pledge or otherwise dispose of, directly or indirectly, either the Investment Rights or the Ordinary shares that may be purchased pursuant to those Investment Rights."
+      }
+    ]
+  },
+  {
+    "id": "iren_cloud_group",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/iren-20260331.htm",
+      "cik": "0001878848",
+      "name": "IREN Limited",
+      "sha256": "0a94dec75550a6d789b876f33fdcb58fec81647e05cf9ce032078b41b23a579b",
+      "definition": "• Company : IREN Limited.",
+      "definition_index": 175
+    },
+    "anchor": 1170,
+    "paragraphs": [
+      {
+        "index": 1170,
+        "text": "On May 7, 2026, the Group entered into an agreement with NVIDIA Corporation (the “NVIDIA Cloud Services Agreement”), pursuant to which we will provide NVIDIA Corporation with dedicated GPU services at the Group’s data center facilities located in Childress, Texas over a five-year term. The GPU services will be made available to NVIDIA Corporation in three tranches targeted for deployment during 2027 (subject to extension in certain circumstances). The total contract value is approximately $3.4 billion through 2032. The GPU quantity and the estimated monthly payments are expected to be approximately equal across all three tranches."
+      }
+    ]
+  },
+  {
+    "id": "iren_microsoft_bank",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/iren-20260331.htm",
+      "cik": "0001878848",
+      "name": "IREN Limited",
+      "sha256": "0a94dec75550a6d789b876f33fdcb58fec81647e05cf9ce032078b41b23a579b",
+      "definition": "• Company : IREN Limited.",
+      "definition_index": 175
+    },
+    "anchor": 871,
+    "paragraphs": [
+      {
+        "index": 871,
+        "text": "On February 4, 2026, the Group entered into a binding commitment letter pursuant to which Goldman Sachs Bank USA and JPMorgan Chase Bank, N.A. have, subject to certain conditions, committed to underwrite a delayed draw financing of approximately $3.6 billion to support satisfaction of the Group’s obligations under the Microsoft Agreement. The proposed facility is expected to be secured by the GPUs the Group proposes to utilize to service, and the cash flows to be generated from, the Microsoft Agreement, with phased drawdowns through 2026, and remains subject to execution of definitive agreements and customary closing conditions. No assurances can be given that the delayed draw term loan facility will be entered into in the amount indicated above or at all."
+      }
+    ]
+  },
+  {
+    "id": "cerebras_loan",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm",
+      "cik": "0002021728",
+      "name": "Cerebras Systems Inc.",
+      "sha256": "f05f87fd563c2246aa37e63aedd6bd9144010c19ccbc57c9d0789c32105fc14f",
+      "definition": "Cerebras Systems Inc. (the “Company” or “Cerebras”) was incorporated in Delaware in April 2016. Cerebras is an artificial intelligence (“AI”) infrastructure company that designs and manufactures an AI compute platform comprised of proprietary systems and software that is delivered in standard racks for deployment in our and our customers’ data centers up to supercomputer scale. The Company’s pioneering Wafer-Scale Engine (“WSE”), a chip encompassing an entire silicon wafer, was specifically designed to enable higher performance and speeds than Graphics Processing Units (“GPUs”) for the computational demands of inference, Generative AI (“GenAI”), and other AI applications. Since its inception, Cerebras has dedicated resources to research and development activities that support its current projects and future development efforts. The Company is headquartered in Sunnyvale, California.",
+      "definition_index": 333
+    },
+    "anchor": 390,
+    "paragraphs": [
+      {
+        "index": 390,
+        "text": "In December 2025, the Company entered into a Master Relationship Agreement (the “MRA”) with OpenAI OpCo, LLC (“OpenAI”) to provide 750 MW of AI inference compute capacity that OpenAI is contractually committed to purchase (the “Committed Capacity”) and related services over a multi-year term. The MRA includes (i) a services arrangement pursuant to which the Company will provide the Committed Capacity and related services over a term of three or four years that is extendable by OpenAI to a maximum of five years in total, (ii) a secured promissory note of approximately $ 1.0 billion (the “Working Capital Loan”) funded by OpenAI in January 2026 to support the build-out of infrastructure and related capabilities required to deliver such services, and (iii) a warrant to purchase shares of the Company’s Class N common stock. Refer to Note 10 - Debt and Note 12 - Common Stock for further discussion. For the three and nine months ended September 30, 2026, the Company recognized revenue of $ 72.4 million and $ 146.8 million, respectively, under the arrangement, which is net of amortization of the customer warrant asset of $ 3.2 million and $ 6.5 million, respectively. In addition to the Committed Capacity, OpenAI has the option to purchase an additional 1.25 GW of AI inference compute capacity (the “Additional Capacity”) for deployment in tranches by the end of 2030 for up to a total of 2.0 GW."
+      }
+    ]
+  },
+  {
+    "id": "cerebras_receipt",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm",
+      "cik": "0002021728",
+      "name": "Cerebras Systems Inc.",
+      "sha256": "f05f87fd563c2246aa37e63aedd6bd9144010c19ccbc57c9d0789c32105fc14f",
+      "definition": "Cerebras Systems Inc. (the “Company” or “Cerebras”) was incorporated in Delaware in April 2016. Cerebras is an artificial intelligence (“AI”) infrastructure company that designs and manufactures an AI compute platform comprised of proprietary systems and software that is delivered in standard racks for deployment in our and our customers’ data centers up to supercomputer scale. The Company’s pioneering Wafer-Scale Engine (“WSE”), a chip encompassing an entire silicon wafer, was specifically designed to enable higher performance and speeds than Graphics Processing Units (“GPUs”) for the computational demands of inference, Generative AI (“GenAI”), and other AI applications. Since its inception, Cerebras has dedicated resources to research and development activities that support its current projects and future development efforts. The Company is headquartered in Sunnyvale, California.",
+      "definition_index": 333
+    },
+    "anchor": 1016,
+    "paragraphs": [
+      {
+        "index": 1016,
+        "text": "In addition, pursuant to the MRA with OpenAI, we received the $1.0 billion Working Capital Loan (as defined in Note 3 - Revenue). The Working Capital Loan has a maturity date of no later than December 31, 2032, and is scheduled to be repaid in amortized installments over a three-year term, commencing after the delivery of the final tranche of the initial 250 MW of capacity. Interest accrues on the outstanding principal balance at a rate of 6% per annum; provided that interest may be waived under certain circumstances. If the MRA is terminated for any reason other than OpenAI’s material uncured breach, or if certain trigger events occur, OpenAI may direct the bank to cease complying with our instructions regarding the Working Capital Loan funds and may instead control the disposition of funds in the account, and we may be required to immediately repay the outstanding principal balance of the Working Capital Loan together with accrued interest. Our failure to perform under the MRA, or any delays, withholding or cessation of payments or claims for credits or refunds on OpenAI’s part, would harm our business, financial condition, results of operations, and prospects."
+      }
+    ]
+  },
+  {
+    "id": "coreweave_lease",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "cik": "0001769628",
+      "name": "CoreWeave, Inc.",
+      "sha256": "0860abef219434469f33393a23ed5e3b6952c60dc65782e11c7b68c3d48e227b",
+      "definition": "CoreWeave, Inc. (together with its subsidiaries, the \"Company\" or \"CoreWeave\"), was originally formed as a Delaware limited liability company in 2017 and then converted to a Delaware corporation in 2018. The Company is headquartered in Livingston, New Jersey. The Company is a modern cloud infrastructure technology company that offers the CoreWeave Cloud Platform that consists of proprietary software and cloud services that deliver the automation and efficiency needed to manage complex artificial intelligence (\"AI\") infrastructure at scale.",
+      "definition_index": 247
+    },
+    "anchor": 436,
+    "paragraphs": [
+      {
+        "index": 436,
+        "text": "The Company also entered into an equipment lease with a group of special-purpose entities (the \"Equipment Lessor\") sponsored by a third-party financial investor related to the mechanical, electrical, and plumbing infrastructure for a data center. The Equipment Lessor is a VIE and the Company obtains substantially all of the economic benefits of the leased equipment but lacks the power to direct the activities that most significantly impact the Equipment Lessor's economic performance. Accordingly, the Company is not the primary beneficiary and does not consolidate the Equipment Lessor. The Company's maximum exposure to loss under this lease consists of its committed future payments of $ 1.2 billion and lease liability of $ 432 million as of September 30, 2026 and are included within aggregate estimated future undiscounted lease payments, as disclosed in the Leases Not Yet Commenced section. The lease liability of $ 432 million is included in finance lease liabilities in the Company's condensed consolidated balance sheet."
+      }
+    ]
+  },
+  {
+    "id": "coreweave_subsidiary",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+      "cik": "0001769628",
+      "name": "CoreWeave, Inc.",
+      "sha256": "0860abef219434469f33393a23ed5e3b6952c60dc65782e11c7b68c3d48e227b",
+      "definition": "CoreWeave, Inc. (together with its subsidiaries, the \"Company\" or \"CoreWeave\"), was originally formed as a Delaware limited liability company in 2017 and then converted to a Delaware corporation in 2018. The Company is headquartered in Livingston, New Jersey. The Company is a modern cloud infrastructure technology company that offers the CoreWeave Cloud Platform that consists of proprietary software and cloud services that deliver the automation and efficiency needed to manage complex artificial intelligence (\"AI\") infrastructure at scale.",
+      "definition_index": 247
+    },
+    "anchor": 496,
+    "paragraphs": [
+      {
+        "index": 496,
+        "text": "In May 2026, one of the Company's subsidiaries, CoreWeave Financing DDTL V, LLC (\"CFD V\") entered into a DDTL facility agreement with various lenders and Morgan Stanley Senior Funding, Inc., as the administrative agent. The agreement provides a $ 3.1 billion DDTL facility (the \"DDTL 5.0 Facility\") available in one or more draws through September 30, 2026, the commitment termination date. The principal amount of the DDTL 5.0 Facility is required to be repaid in monthly installments, beginning in November 2026, with the expected final payment due in May 2031. The Company is required to pay a fee of 0.50 % per annum on the undrawn commitment. In conjunction with the issuance of the DDTL 5.0 Facility, the Company capitalized $ 54 million in deferred financing costs. Under the DDTL 5.0 Facility, the Company is required to enter into interest rate swap agreements within specified time periods following the commitment termination date covering a notional amount of not less than 95 % of the reasonably anticipated outstanding floating-rate loans until the maturity date."
+      }
+    ]
+  },
+  {
+    "id": "iren_subsidiary",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+      "cik": "0001878848",
+      "name": "IREN Limited",
+      "sha256": "510a87fcf267ad47959e0a542dbdf3be00280eb823918f8f2c35fdc6ee078817",
+      "definition": "Unless otherwise indicated or the context otherwise requires, all references in this Annual Report to the terms “IREN,” “the Company,” “the Group,” “our,” “us,” and “we” refer to IREN Limited and its subsidiaries.",
+      "definition_index": 304
+    },
+    "anchor": 3024,
+    "paragraphs": [
+      {
+        "index": 3024,
+        "text": "On August 25, 2026, IE Mackenzie Compute Ltd. (the “Borrower”), a British Columbia corporation and wholly owned subsidiary of IREN Limited, entered into certain financing agreements (collectively, the “August 2026 Financing Agreements”) for aggregate financing of up to $ 2.4 billion, comprised of (i) an approximately $ 1.2 billion master financing and security agreement (the “MFSA”) and (ii) an approximately $ 1.2 billion aggregate principal amount of the Borrower’s Notes (the “Notes”) pursuant to a note purchase agreement."
+      },
+      {
+        "index": 3025,
+        "text": "The August 2026 Financing Agreements finance GPU servers and ancillary equipment owned by the Borrower and located at the Mackenzie data center facilities in British Columbia, Canada, which the Borrower expects to take delivery of in stages through to December 31, 2026. Borrowings under the MFSA and issuances of Notes will be made in stages and mature 30 months after the relevant funding date. Borrowings under the MFSA and the Notes bear interest at a fixed rate of 9.0 % per annum, and principal amounts outstanding amortize in accordance with applicable amortization schedules."
+      }
+    ]
+  }
+]

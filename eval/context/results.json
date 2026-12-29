@@ -1,0 +1,132 @@
+{
+  "scope": "exploratory curated excerpts, single annotator, no model inference",
+  "rows": [
+    {
+      "id": "iren_nvidia_rights",
+      "positive": true,
+      "baseline_admitted": false,
+      "registry_only_admitted": true,
+      "context_admitted": true,
+      "baseline_chars": 1363,
+      "context_chars": 1416,
+      "candidate": {
+        "relationship": [
+          "Nvidia",
+          "IREN Limited",
+          "warrants_or_options",
+          2100000000
+        ],
+        "basis": "conditional ceiling",
+        "quote": "the Company entered into a securities purchase agreement (the \u201cSecurities Purchase Agreement\u201d) with NVIDIA Corporation (the \u201cPurchaser\u201d). Pursuant to the Securities Purchase Agreement, the Company agreed to sell (the \u201cPrivate Placement\u201d) investment rights to purchase an aggregate of 30,000,000 Ordinary shares (the \u201cInvestment Rights\u201d), subject to certain adjustments in accordance with the terms of the Investment Rights, in a private placement for aggregate gross proceeds of up to approximately $2.1 billion",
+        "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000026/iren-20260331.htm"
+      },
+      "correct_exact": true
+    },
+    {
+      "id": "iren_cloud_group",
+      "positive": false,
+      "baseline_admitted": false,
+      "registry_only_admitted": true,
+      "context_admitted": true,
+      "baseline_chars": 638,
+      "context_chars": 691,
+      "candidate": null,
+      "correct_exact": false
+    },
+    {
+      "id": "iren_microsoft_bank",
+      "positive": false,
+      "baseline_admitted": false,
+      "registry_only_admitted": true,
+      "context_admitted": true,
+      "baseline_chars": 766,
+      "context_chars": 819,
+      "candidate": null,
+      "correct_exact": false
+    },
+    {
+      "id": "cerebras_loan",
+      "positive": true,
+      "baseline_admitted": false,
+      "registry_only_admitted": true,
+      "context_admitted": true,
+      "baseline_chars": 1408,
+      "context_chars": 2330,
+      "candidate": {
+        "relationship": [
+          "OpenAI",
+          "Cerebras Systems Inc.",
+          "debt_or_loan",
+          1000000000
+        ],
+        "basis": "funded principal",
+        "quote": "secured promissory note of approximately $ 1.0 billion (the \u201cWorking Capital Loan\u201d) funded by OpenAI",
+        "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm"
+      },
+      "correct_exact": true
+    },
+    {
+      "id": "cerebras_receipt",
+      "positive": true,
+      "baseline_admitted": false,
+      "registry_only_admitted": true,
+      "context_admitted": true,
+      "baseline_chars": 1181,
+      "context_chars": 2103,
+      "candidate": {
+        "relationship": [
+          "OpenAI",
+          "Cerebras Systems Inc.",
+          "debt_or_loan",
+          1000000000
+        ],
+        "basis": "funded principal",
+        "quote": "pursuant to the MRA with OpenAI, we received the $1.0 billion Working Capital Loan",
+        "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm"
+      },
+      "correct_exact": true
+    },
+    {
+      "id": "coreweave_lease",
+      "positive": false,
+      "baseline_admitted": false,
+      "registry_only_admitted": false,
+      "context_admitted": false,
+      "baseline_chars": 1035,
+      "context_chars": 1608,
+      "candidate": null,
+      "correct_exact": false
+    },
+    {
+      "id": "coreweave_subsidiary",
+      "positive": false,
+      "baseline_admitted": false,
+      "registry_only_admitted": false,
+      "context_admitted": false,
+      "baseline_chars": 1077,
+      "context_chars": 1650,
+      "candidate": null,
+      "correct_exact": false
+    },
+    {
+      "id": "iren_subsidiary",
+      "positive": false,
+      "baseline_admitted": false,
+      "registry_only_admitted": false,
+      "context_admitted": false,
+      "baseline_chars": 1113,
+      "context_chars": 1354,
+      "candidate": null,
+      "correct_exact": false
+    }
+  ],
+  "positive_packets": 3,
+  "baseline_positive_admitted": 0,
+  "registry_only_positive_admitted": 3,
+  "context_positive_admitted": 3,
+  "narrow_rule_exact": 3,
+  "rule_proposals": 3,
+  "rule_precision": 1.0,
+  "rule_recall": 1.0,
+  "model_gate": "not evaluated; no independent full-filing holdout or local model available"
+}

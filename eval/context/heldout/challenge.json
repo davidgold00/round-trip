@@ -1,0 +1,230 @@
+[
+  {
+    "id": "corvex_primus_series_a",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1734750/000121390026118794/ea0309925-10q_corvex.htm",
+      "cik": "0001734750",
+      "name": "CORVEX, INC.",
+      "sha256": "0d8a4932324081ac7951bdf1497124a0d2fcd54d58b096e03bb7a8a81833378b",
+      "definition_index": 236,
+      "definition": "Corvex, Inc. (formerly Movano Inc., dba Movano Health) (the “Company”, “Corvex”, “we”, “us” or “our”), was incorporated in Delaware on January 30, 2018 as Maestro Sensors Inc., changed its name to Movano Inc. (“Movano”) on August 3, 2018, and changed its name to Corvex, Inc. on March 23, 2026 following its previously announced merger (the “Merger”) with Corvex Legacy Holdings, Inc. (formerly known as Corvex, Inc.) (“Corvex OpCo”) as further described below."
+    },
+    "anchor": 703,
+    "paragraphs": [
+      {
+        "index": 703,
+        "text": "On August 3, 2026, Corvex Primus LLC, a subsidiary of the Company, entered into a Loan and Security Agreement (the “GPU Loan Agreement”) with GPU Finance Ltd., a subsidiary of the USD.AI Foundation, as initial lender, and Corvex Primus Holdco LLC, as parent, establishing a secured equipment financing facility to fund the purchase of GPU servers and related infrastructure for the Company’s AI Factory data centers. Corvex OpCo provided a limited guaranty of the borrower’s obligations pursuant to a Limited Guaranty Agreement. Under the initial draw (Series A), funded on August 3, 2026 and secured by substantially all of the assets of Corvex Primus LLC, including GPU servers, related equipment and its customer contract, the Company borrowed $ 7.5 million in principal, bearing interest at 10.0 % per annum ( 15.0 % upon default), amortizing on a mortgage-style basis over a three-year term maturing September 1, 2029 . The Company funded a Required Reserve Deposit of approximately $ 725 thousand (stepping down over the term absent a continuing event of default) and paid an upfront fee of $ 150 thousand. The GPU Loan Agreement permits the Company to request additional draws (Series) in the future, subject to the lender’s consent and satisfaction of specified conditions, with all draws (Series) cross-collateralized."
+      }
+    ]
+  },
+  {
+    "id": "corvex_duo_series_a",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1734750/000121390026130574/ea0315771-8k_corvex.htm",
+      "cik": "0001734750",
+      "name": "CORVEX, INC.",
+      "sha256": "1d37830c5705db632800b19412e7dc64400a62d81e77e182ece43eb7720a319a",
+      "definition_index": 46,
+      "definition": "On December 11, 2026, Corvex Duo LLC (the “ Borrower ”), a Delaware limited liability company and an indirect subsidiary of Corvex, Inc. (the “ Company ”), entered into a Loan and Security Agreement (the “ Loan Agreement ”) with GPU Finance Ltd. (the “ Lender ”), a subsidiary of the USD.AI Foundation, and various other lenders, establishing a secured equipment financing facility to fund the purchase of GPU servers and related infrastructure for the Company’s AI Factory data centers. Corvex Legacy Holdings, Inc. provided a limited guaranty of the Borrower’s obligations pursuant to a Limited Guaranty Agreement. Under the initial draw (Series A), funded into escrow on December 14, 2026 and secured by substantially all of the assets of Corvex Duo LLC, including GPU servers, related equipment and its customer contract, the Company borrowed $38,250,000 in principal, bearing interest at 15.0% per annum, amortizing on a mortgage-style basis over a three-year term."
+    },
+    "anchor": 46,
+    "paragraphs": [
+      {
+        "index": 46,
+        "text": "On December 11, 2026, Corvex Duo LLC (the “ Borrower ”), a Delaware limited liability company and an indirect subsidiary of Corvex, Inc. (the “ Company ”), entered into a Loan and Security Agreement (the “ Loan Agreement ”) with GPU Finance Ltd. (the “ Lender ”), a subsidiary of the USD.AI Foundation, and various other lenders, establishing a secured equipment financing facility to fund the purchase of GPU servers and related infrastructure for the Company’s AI Factory data centers. Corvex Legacy Holdings, Inc. provided a limited guaranty of the Borrower’s obligations pursuant to a Limited Guaranty Agreement. Under the initial draw (Series A), funded into escrow on December 14, 2026 and secured by substantially all of the assets of Corvex Duo LLC, including GPU servers, related equipment and its customer contract, the Company borrowed $38,250,000 in principal, bearing interest at 15.0% per annum, amortizing on a mortgage-style basis over a three-year term."
+      }
+    ]
+  },
+  {
+    "id": "galaxy_helios_2025",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000112/glxy-20260930.htm",
+      "cik": "0001859392",
+      "name": "Galaxy Digital Inc.",
+      "sha256": "74446a88d8dbdd805f47bd726977ddca865706ac35e1ebdb2b0a3613489a66d1",
+      "definition_index": 1592,
+      "definition": "Galaxy Digital Inc. (“GDI”) was formed in Delaware on April 23, 2021 for the purpose of serving as the U.S. public company entity upon the redomiciliation of Galaxy Digital Holdings Ltd. (“GDH Ltd.”) and Galaxy Digital Holdings LP (“GDH LP”) to Delaware. On May 13, 2025, the Company (as defined below), GDH Ltd. and GDH LP consummated a series of transactions resulting in the reorganization of the Company’s corporate structure (the “Reorganization Transactions”). Pursuant to the Reorganization Transactions, GDH Ltd. and GDH LP changed their jurisdiction of incorporation from the Cayman Islands to the state of Delaware and GDH Ltd. merged with and into the Company, with the Company surviving as the successor public company entity. All outstanding GDH Ltd. ordinary shares were converted into shares of Class A common stock of GDI."
+    },
+    "anchor": 3874,
+    "paragraphs": [
+      {
+        "index": 3874,
+        "text": "On August 15, 2025, Galaxy Helios I LLC (“Galaxy Helios I”), an indirect wholly owned subsidiary of GDH LP, entered into a credit agreement (the “Credit Agreement”) with Deutsche Bank AG providing for a senior secured term loan facility in an aggregate principal amount of up to $ 1.4 billion. The intended use for this facility is to finance the construction and development of a data center project in Dickens County, Texas and related costs. As of September 30, 2026, the outstanding amount drawn on this facility was $ 1.3 billion, which is recognized within Notes payable in the Company’s condensed consolidated interim statements of financial position."
+      }
+    ]
+  },
+  {
+    "id": "riot_coinbase_facility",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+      "cik": "0001167419",
+      "name": "RIOT PLATFORMS, INC.",
+      "sha256": "19e566d26c6357443660536a64981ec849c43162d891121ff0d0d6c3306848c0",
+      "definition_index": 156,
+      "definition": "As used in this Quarterly Report on Form 10-Q for the quarterly period ended September 30, 2026 (this “Quarterly Report”), the terms “we,” “us,” “our,” the “Company,” the “Registrant,” “Riot Platforms,” and “Riot” mean Riot Platforms, Inc., a Nevada corporation, and its consolidated subsidiaries, unless otherwise indicated."
+    },
+    "anchor": 3938,
+    "paragraphs": [
+      {
+        "index": 3938,
+        "text": "On April 22, 2025, the Company entered into a $ 100.0 million credit facility with Coinbase Credit, Inc., which was subsequently upsized on May 20, 2025 to a total commitment of $ 200.0 million (the “$200 Million Credit Facility”). Under the $200 Million Credit Facility, a multiple drawdown term loan facility in an aggregate principal amount of up to $200.0 million was made available to the Company. The Company utilized the proceeds for key strategic initiatives and general corporate purposes, including capital expenditures related to data center development."
+      },
+      {
+        "index": 3939,
+        "text": "​"
+      }
+    ]
+  },
+  {
+    "id": "bitdigital_nc1_facility",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1710350/000121390026118350/ea0310144-10q_bitdigital.htm",
+      "cik": "0001710350",
+      "name": "BIT     DIGITAL, INC.",
+      "sha256": "f89c5547f733216e6bd8731179c5906a23f6793f387455fd0db78d3a1aff4549",
+      "definition_index": 192,
+      "definition": "Bit Digital, Inc. (“BTBT” or the “Company”), is a holding company incorporated on February 17, 2017 , under the laws of the Cayman Islands. The Company is a strategic asset company (“SAC”) owning productive infrastructure which is focused on long-term net asset value (“NAV”) per share growth by generating yield, usage and participation, and building operating capabilities around those assets as they compound over time. Through its majority ownership in WhiteFiber, Inc. (Nasdaq: WYFI), the Company engages in artificial intelligence (“AI”) compute and data center infrastructure. WhiteFiber provides scalable energy and dense capacity for AI and high performance computing (“HPC”) workloads. The Company continues to wind down the digital asset mining business."
+    },
+    "anchor": 1577,
+    "paragraphs": [
+      {
+        "index": 1577,
+        "text": "On November 9, 2026, WhiteFiber’s indirect wholly owned subsidiaries, Enovum NC-1 Midco, LLC (“Holdings”) and Enovum NC-1 Bidco, LLC (the “Borrower”), entered into a Term Loan Credit Agreement (the “NC-1 Credit Agreement”) with Morgan Stanley Senior Funding, Inc., as administrative agent and collateral agent, and a consortium of lenders party thereto, providing a $ 200.0 million initial term loan facility and a $ 100.0 million delayed-draw term loan facility for the NC-1 project. No loans had been funded as of the date of issuance of these financial statements. Initial funding is subject to satisfaction or waiver of conditions relating to readiness and customer acceptance of the first 40 megawatts of capacity at NC-1 and other customary conditions. Delayed draws are subject to final completion of the first 40-megawatt phase of NC-1, pro forma financial tests and other conditions."
+      }
+    ]
+  },
+  {
+    "id": "terawulf_justified_bridge",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/wulf-20260930.htm",
+      "cik": "0001083301",
+      "name": "TERAWULF INC.",
+      "sha256": "928993e47485bbff37a96a54578992b8a4b4f800b1a04400979318c392850cd4",
+      "definition_index": 185,
+      "definition": "TeraWulf Inc. (“TeraWulf” or the “Company”) is a vertically integrated owner, developer and operator of digital infrastructure supporting high-performance computing (“HPC”) and artificial intelligence workloads, as well as bitcoin mining operations. The Company develops and operates large-scale data center campuses with access to reliable, cost-effective power infrastructure."
+    },
+    "anchor": 595,
+    "paragraphs": [
+      {
+        "index": 595,
+        "text": "In March 2026, the Company entered into a Delayed-Draw Bridge Credit Agreement (the “Bridge Credit Agreement”). The Bridge Credit Agreement provided the Company with financing under a 364-day $ 500.0 million delayed draw senior secured bridge facility (the “Bridge Credit Facility”), the proceeds of which may be used to finance the construction and development of the Justified Data Campus. During the nine months ended September 30, 2026, the Company borrowed $ 100.0 million under the Bridge Credit Facility under the Term Secured Overnight Financing Rate (“Term SOFR”) and elected an interest rate of the secured overnight financing rate published by an administrator plus an applicable margin of 2.75 % per annum pursuant to the Bridge Credit Agreement."
+      }
+    ]
+  },
+  {
+    "id": "rumble_customer_warrant",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1830081/000121390026118479/ea0311405-10q_rum.htm",
+      "cik": "0001830081",
+      "name": "RUM Group Inc.",
+      "sha256": "927b502d156e24929a5fe425a55eb21ea98e5b7f5e1e17664fc0114fd9542264",
+      "definition_index": 306,
+      "definition": "RUM Group Inc. (formerly known as Rumble Inc., “RUM” or the “Company”) is a holding company that operates an online video platform and a cloud and AI infrastructure business. The Company’s video platform enables creators to manage, distribute, and monetize their content by connecting them with brands, publishers, and directly to their subscribers and followers. The Company’s cloud and AI infrastructure business provides compute, data center capacity, and related blockchain infrastructure services. The Company’s registered office is located at 444 Gulf of Mexico Drive, Longboat Key, Florida, 34228. The Company’s shares of Class A Common Stock and warrants are traded on The Nasdaq Global Market (“Nasdaq”) under the symbols “RUM” and “RUMBW”, respectively."
+    },
+    "anchor": 1443,
+    "paragraphs": [
+      {
+        "index": 1443,
+        "text": "As described in Item 3.02 of our Current Report on Form 8-K filed with the SEC on August 24, 2026, on August 23, 2026, in connection with a commercial agreement (the “Commercial Agreement”) between an affiliate of the Company and an unaffiliated U.S.-based cloud customer (the “Customer”) for the Customer’s purchase of GPU services at the Company’s Maysville, Georgia site, the Company and the Customer entered into a binding term sheet, which was later documented in a warrant dated September 30, 2026, providing for the issuance by the Company to the Customer of a warrant (the “Customer Warrant”) to purchase up to 50,808,408 shares of the Company’s Class A Common Stock at an exercise price of $0.01 per share. Fifty percent of the shares subject to the Customer Warrant vest in three equal tranches upon the Customer’s purchase of the three tranches of GPU services under the Commercial Agreement, and the remaining 50% are eligible to vest in five tranches of 10% each upon the Customer’s purchase of additional GPU services under one or more expansion agreements that may be entered into between the parties. The unvested portion of the Customer Warrant will terminate upon the expiration or termination of the Commercial Agreement or the applicable expansion agreement, or upon a material uncured payment breach by the Customer. The Customer Warrant will be exercisable for cash only until the tenth anniversary of its issuance. The Customer Warrant is being issued, and the shares issuable upon its exercise are expected to be issued, in reliance on the exemption from registration provided by Section 4(a)(2) of the Securities Act of 1933, as amended (the “Securities Act”). The foregoing description of the Customer Warrant does not purport to be complete and is subject to, and qualified in its entirety by, the full text of the Customer Warrant, which is filed as Exhibit 4.1 to this Quarterly Report."
+      }
+    ]
+  },
+  {
+    "id": "hut_beacon_notes",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+      "cik": "0001964789",
+      "name": "Hut 8 Corp.",
+      "sha256": "511989fd5871a999d9ab6b0f184efc3d162006bba9f0fc3ed3ea9562bfc41504",
+      "definition_index": 5638,
+      "definition": "Note 1. Organization Nature of operations and corporate information Hut 8 Corp. (together with its consolidated subsidiaries, the \"Company\" or \"Hut 8\") is an energy infrastructure platform integrating power, digital infrastructure, and compute at scale to fuel next-generation, energy-intensive technologies. The Company develops, commercializes, and operates industrial-scale energy and data center infrastructure through a power-first, innovation-driven approach. The Company was incorporated in Delaware in January 2023."
+    },
+    "anchor": 9008,
+    "paragraphs": [
+      {
+        "index": 9008,
+        "text": "On June 9, 2026, Beacon Point DC LLC (\"Beacon Point DC\"), an indirect wholly owned subsidiary of the Company, issued $ 4.25 billion aggregate principal amount of 6.129 % senior secured notes due November 30, 2042 (the \"Beacon Point Notes\") in a private offering. The Beacon Point Notes were issued at par."
+      }
+    ]
+  },
+  {
+    "id": "cerebras_revolver",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026056357/cbrs-20260630.htm",
+      "cik": "0002021728",
+      "name": "Cerebras Systems Inc.",
+      "sha256": "4b5c6b6b82da70c6ec7fc6a4958216ad0af24a46c0618181adb033748ec8c2b0",
+      "definition_index": 336,
+      "definition": "Cerebras Systems Inc. (the “Company” or “Cerebras”) was incorporated in Delaware in April 2016. Cerebras is an artificial intelligence (“AI”) infrastructure company that designs and manufactures an AI compute platform comprised of proprietary systems and software that is delivered in standard racks for deployment in our, and our customers’ data centers up to supercomputer scale. The Company’s pioneering Wafer-Scale Engine (“WSE”), a chip encompassing an entire silicon wafer, was specifically designed to enable higher performance and speeds than GPUs for the computational demands of inference, Generative AI (“GenAI”), and other AI applications. Since its inception, Cerebras has dedicated resources to research and development activities that support its current projects and future development efforts. The Company is headquartered in Sunnyvale, California."
+    },
+    "anchor": 891,
+    "paragraphs": [
+      {
+        "index": 891,
+        "text": "On April 14, 2026, we entered into a revolving credit and guaranty agreement (the “Revolving Credit Agreement”) with Morgan Stanley Senior Funding, Inc., as administrative agent and collateral agent, the letter of credit issuers from time to time party thereto, and the lenders from time to time party thereto, which provides for a revolving credit facility (the “Revolving Credit Facility”) of up to $250.0 million that may initially be used solely for standby letters of credit to data center landlords and developers. Prior to the Phase Two Effective Date (as defined below), loans under the Revolving Credit Facility will incur interest, at our option, at a rate per annum equal to either (i) a base rate or (ii) term secured overnight interest rate (“SOFR”) plus 1.50%. Additionally, prior to the Phase Two Effective Date, we were required to pay commitment fees of 0.250% per annum on the undrawn portion of the commitments under the Revolving Credit Facility. Prior to the Phase Two Effective Date, the obligations under the Revolving Credit Facility were secured by cash collateral only, with no guarantees required."
+      }
+    ]
+  },
+  {
+    "id": "coreweave_ddtl55",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+      "cik": "0001769628",
+      "name": "CoreWeave, Inc.",
+      "sha256": "6d5c0a38d97413cea5a7752b875d46434fdc2a04aaf843466cc7e0443dbbec34",
+      "definition_index": 242,
+      "definition": "CoreWeave, Inc. (together with its subsidiaries, the \"Company\" or \"CoreWeave\"), was originally formed as a Delaware limited liability company in 2017 and then converted to a Delaware corporation in 2018. The Company is headquartered in Livingston, New Jersey. The Company is a modern cloud infrastructure technology company that offers the CoreWeave Cloud Platform that consists of proprietary software and cloud services that deliver the automation and efficiency needed to manage complex artificial intelligence (\"AI\") infrastructure at scale."
+    },
+    "anchor": 637,
+    "paragraphs": [
+      {
+        "index": 637,
+        "text": "In August 2026, one of the Company's indirect subsidiaries, CoreWeave Financing DDTL V-V, LLC entered into a delayed draw term loan facility agreement with various lenders and JPMorgan Chase Bank, N.A., as the administrative agent. The agreement provides a $ 2.6 billion delayed draw term loan facility (the “DDTL 5.5 Facility”) available in one or more draws through the commitment termination date in December 2026. Interest on outstanding borrowings on the DDTL 5.5 Facility accrues for SOFR loans at an interest rate per annum equal to the Term SOFR plus an applicable margin of 5.5 % or for base rate loans at the applicable base rate plus 4.5 % per annum, at the Company's election. The DDTL 5.5 Facility matures in September 2031. Subsequent to the closing, the Company has drawn $ 1.2 billion."
+      }
+    ]
+  },
+  {
+    "id": "hut_falconx_term",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+      "cik": "0001964789",
+      "name": "Hut 8 Corp.",
+      "sha256": "511989fd5871a999d9ab6b0f184efc3d162006bba9f0fc3ed3ea9562bfc41504",
+      "definition_index": 5638,
+      "definition": "Note 1. Organization Nature of operations and corporate information Hut 8 Corp. (together with its consolidated subsidiaries, the \"Company\" or \"Hut 8\") is an energy infrastructure platform integrating power, digital infrastructure, and compute at scale to fuel next-generation, energy-intensive technologies. The Company develops, commercializes, and operates industrial-scale energy and data center infrastructure through a power-first, innovation-driven approach. The Company was incorporated in Delaware in January 2023."
+    },
+    "anchor": 8972,
+    "paragraphs": [
+      {
+        "index": 8972,
+        "text": "On May 1, 2026, the Company entered into a $ 200.0 million Bitcoin-collateralized term loan with FalconX Charlie, Inc. (the \"FalconX Term Loan\"). The FalconX Term Loan bears a fixed interest rate of 7.0 % per annum and matures on April 30, 2027 . Proceeds from the FalconX Term Loan were used to repay in full the outstanding obligation and terminate the Fourth Amended and Restated Credit Agreement with Coinbase, which bore a fixed interest rate of 9.0 % at the time of repayment."
+      },
+      {
+        "index": 8973,
+        "text": "The Company may prepay the FalconX Term Loan, in whole or in part, at any time after the date that is six months following the closing date without penalty. Any prepayment or termination effected prior to that date is subject to an early termination fee ranging from 0.125 % to 0.25 % of the principal amount returned prior to maturity."
+      }
+    ]
+  },
+  {
+    "id": "hut_coatue_note",
+    "source": {
+      "url": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/hut-20260930.htm",
+      "cik": "0001964789",
+      "name": "Hut 8 Corp.",
+      "sha256": "511989fd5871a999d9ab6b0f184efc3d162006bba9f0fc3ed3ea9562bfc41504",
+      "definition_index": 5638,
+      "definition": "Note 1. Organization Nature of operations and corporate information Hut 8 Corp. (together with its consolidated subsidiaries, the \"Company\" or \"Hut 8\") is an energy infrastructure platform integrating power, digital infrastructure, and compute at scale to fuel next-generation, energy-intensive technologies. The Company develops, commercializes, and operates industrial-scale energy and data center infrastructure through a power-first, innovation-driven approach. The Company was incorporated in Delaware in January 2023."
+    },
+    "anchor": 8986,
+    "paragraphs": [
+      {
+        "index": 8986,
+        "text": "On June 21, 2024, the Company entered into a Convertible Note Purchase Agreement (the \"Purchase Agreement\") with Coatue Tactical Solutions Lending Holdings AIV 3 LP (the \"Coatue Fund\"), and a subsidiary of the Company (the \"Guarantor\") providing for the purchase and sale of a convertible note (the \"convertible note\") in the principal amount of $ 150.0 million (such amount, together with any PIK interest accrued from time to time, the \"Accreted Principal Amount\"). The convertible note was a senior unsecured obligation of the Company and guaranteed by the Guarantor pursuant to a Guaranty Agreement. On June 28, 2024, the Company issued the convertible note to the Coatue Fund (the \"Coatue Note\")."
+      },
+      {
+        "index": 8987,
+        "text": "The convertible note bore interest at a rate of 8.00 % per year, payable quarterly in arrears on each March 31, June 30, September 30, and December 31, commencing September 30, 2024. Interest could be PIK or paid in cash, at the Company's option. The convertible note had an initial term of five years and could be extended, at the Company's option, for up to three additional one-year terms. At maturity (unless earlier converted, redeemed, or repurchased), the Company would have been required to pay the Coatue Fund the Accreted Principal Amount, together with any accrued and unpaid interest thereon."
+      }
+    ]
+  }
+]
