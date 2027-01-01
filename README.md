@@ -81,6 +81,8 @@ make setup
 | Rebuild from the reviewed ledger | `python -m deal_agent publish` |
 | Run the test suite | `make test` |
 
+The full test suite compares pinned historical commits as well as the current tree. Use a full Git clone, not a source ZIP or shallow clone. For an existing shallow clone, run `git fetch --unshallow` before `make test`.
+
 Live inference uses a downloaded model over loopback. Start [Ollama](https://ollama.com/download) and run `ollama pull qwen2.5:7b-instruct` before the live commands. The [agent guide](docs/04-deal-agent.md) includes a one-source run and the approval, application and publication commands. The [evaluation guide](docs/05-evaluation.md) explains the corpora, the original rules comparison and how to replay the published 15-passage model run.
 
 For new public sources, copy `.env.example` to `.env`, set your SEC contact and run `make refresh`. The manual [refresh workflow](.github/workflows/refresh.yml) takes the same contact from the `SEC_USER_AGENT` repository secret. Its schedule is disabled.

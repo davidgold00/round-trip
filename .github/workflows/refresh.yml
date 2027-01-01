@@ -31,6 +31,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The test suite archives pinned historical commits for parity checks.
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
